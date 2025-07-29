@@ -11,6 +11,8 @@ public partial class DetallePensum
 
     public int IdPensum { get; set; }
 
+    public bool EstadoDetallePensum { get; set; }
+
     public virtual ICollection<AsignacionCurso> AsignacionCursos { get; set; } = new List<AsignacionCurso>();
 
     public virtual Curso IdCursoNavigation { get; set; } = null!;

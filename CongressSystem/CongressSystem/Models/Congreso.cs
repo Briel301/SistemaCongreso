@@ -25,6 +25,10 @@ public partial class Congreso
 
     public DateTime FechaFin { get; set; }
 
+    public string DetalleFecha { get; set; } = null!;
+
+    public byte[]? FotoDescripcion { get; set; }
+
     public virtual ICollection<Exposicion> Exposicions { get; set; } = new List<Exposicion>();
 
     public virtual Ciclo IdCicloNavigation { get; set; } = null!;

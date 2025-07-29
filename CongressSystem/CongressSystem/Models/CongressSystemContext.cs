@@ -183,6 +183,7 @@ public partial class CongressSystemContext : DbContext
             entity.Property(e => e.DescripcionCongreso)
                 .HasColumnType("text")
                 .HasColumnName("descripcion_congreso");
+            entity.Property(e => e.DetalleFecha).HasColumnName("detalle_fecha");
             entity.Property(e => e.EstadoCongreso).HasColumnName("estado_congreso");
             entity.Property(e => e.FechaFin)
                 .HasColumnType("datetime")
@@ -190,6 +191,9 @@ public partial class CongressSystemContext : DbContext
             entity.Property(e => e.FechaInicio)
                 .HasColumnType("datetime")
                 .HasColumnName("fecha_inicio");
+            entity.Property(e => e.FotoDescripcion)
+                .HasColumnType("image")
+                .HasColumnName("foto_descripcion");
             entity.Property(e => e.IdCiclo).HasColumnName("id_ciclo");
             entity.Property(e => e.LogoCongreso)
                 .HasColumnType("image")
@@ -230,6 +234,7 @@ public partial class CongressSystemContext : DbContext
             entity.ToTable("Detalle_Pensum");
 
             entity.Property(e => e.IdDetallePensum).HasColumnName("id_detalle_pensum");
+            entity.Property(e => e.EstadoDetallePensum).HasColumnName("estado_detalle_pensum");
             entity.Property(e => e.IdCurso).HasColumnName("id_curso");
             entity.Property(e => e.IdPensum).HasColumnName("id_pensum");
 
