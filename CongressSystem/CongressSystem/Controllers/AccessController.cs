@@ -11,17 +11,37 @@ namespace CongressSystem.Controllers
             return View();
         }
 
+        /*
+        [HttpPost]
+        public IActionResult Login()
+        {
+            return View();
+        }*/
+
+
         [HttpGet]
-        public IActionResult Atentication()
+        public IActionResult Authentication()
         {
             return View();
         }
 
+        //[HttpPost]
+        //public IActionResult Authentication ()
+        //{
+        //    return View();
+        //}
+
         [HttpGet]
-        public IActionResult Registrer()
+        public IActionResult Record()
         {
             return View();
         }
+
+        //[HttpGet]
+        //public IActionResult Record()
+        //{
+        //    return View();
+        //}
 
 
 
