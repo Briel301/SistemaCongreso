@@ -6,9 +6,9 @@ namespace CongressSystem.ViewModels
     {
 
         public Congreso Congreso { get; set; }
-        public List<Congresistum> Congresistas { get; set; }
+        public List<Exposicion> Congresistas { get; set; }
         public List<ExposicionCarrera> ExposicionCarreras { get; set; }
-        public List<ExposicionCarrera> ListaExpo { get; set; }
+        public List<ExposicionCarrera> Exposiciones { get; set; }
 
     }
 }

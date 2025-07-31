@@ -20,29 +20,45 @@ namespace CongressSystem.Controllers
         [HttpGet]
         public IActionResult Index()
         {
+            //informacion de congreso activo
             var congreso = _DBContext.Congresos
                     .Where(c => c.EstadoCongreso == true)
                     .OrderByDescending(c => c.FechaInicio)
                     .FirstOrDefault();
 
-            var congresistas = _DBContext.Congresista
-                                    .Where(c => c.EstadoCongresista == true)
-                                    .ToList();
+            //lista de congresistas con exposciciones
+            var congresistas = _DBContext.Exposicions
+                    .Include(e => e.CodigoCongresistaNavigation)
+                    .Where(e => e.EstadoExposicion == true && e.CodigoCongresistaNavigation.EstadoCongresista == true)
+                    .GroupBy(e => e.CodigoCongresista)
+                    .Select(g => g.First())
+                    .ToList();
 
+            //lista de carreras que participan en exposiciones
             var expoCarreras = _DBContext.ExposicionCarreras
                     .Include(e => e.IdCarreraNavigation)
+                    .Where(e => e.EstadoExpoCarrera == true)
                     .GroupBy(e => e.IdCarrera)
                     .Select(g => g.First())
                     .ToList();
 
-           
+            //lista de expociciones activas
+            var exposiciones = _DBContext.ExposicionCarreras
+                     .Include(e => e.CodigoExposicionNavigation) 
+                         .ThenInclude(expo => expo.CodigoCongresistaNavigation)
+                     .Where(e => e.EstadoExpoCarrera == true && e.CodigoExposicionNavigation.EstadoExposicion == true)
+                     .OrderBy(e => e.CodigoExposicionNavigation.FechaExposicion)
+                     .ToList();
+
+
 
             var modelo = new HomePageVM
             {
                 Congreso = congreso,
                 Congresistas = congresistas,
                 ExposicionCarreras = expoCarreras,
-                
+                Exposiciones = exposiciones
+
             };
 
             return View(modelo);
