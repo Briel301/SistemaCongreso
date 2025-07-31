@@ -239,10 +239,25 @@
             var modalId = "modalConferencista_" + c.CodigoCongresistaNavigation.CodigoCongresista;
 
             <div class="col-md-6 col-lg-4 col-sm-12 text-center my-4">
-                <svg data-bs-toggle="modal" data-bs-target="#@modalId" xmlns="http://www.w3.org/2000/svg" width="210" height="210" fill="currentColor" class="bi bi-person-fill text-white fondoConferencista" viewBox="0 0 16 16">
-                    <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6" />
-                </svg>
-                <div class="subti   tuloConferencista mt-2">
+                @if (c.CodigoCongresistaNavigation.FotoCongresista != null && c.CodigoCongresistaNavigation.FotoCongresista.Length > 0)
+                {
+                    var base64 = Convert.ToBase64String(c.CodigoCongresistaNavigation.FotoCongresista);
+                    var imgSrc = $"data:image/jpeg;base64,{base64}";
+                    <img src="@imgSrc"
+                         alt="Foto de @c.CodigoCongresistaNavigation.NombresCongresista"
+                         class="rounded-circle fondoConferencista"
+                         style="width: 210px; height: 210px; object-fit: cover; cursor: pointer;"
+                         data-bs-toggle="modal"
+                         data-bs-target="#@modalId" />
+                }
+                else
+                {
+                    <svg data-bs-toggle="modal" data-bs-target="#@modalId" xmlns="http://www.w3.org/2000/svg" width="210" height="210" fill="currentColor" class="bi bi-person-fill text-white fondoConferencista" viewBox="0 0 16 16">
+                        <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6" />
+                    </svg>
+                }
+
+                <div class="subtituloConferencista mt-2">
                     <p>@c.CodigoCongresistaNavigation.NombresCongresista</p>
                     <p>@c.CodigoCongresistaNavigation.ProfesionConferencista</p>
                 </div>
@@ -258,9 +273,23 @@
                         </div>
                         <div class="modal-body">
                             <div class="text-center mb-3">
-                                <svg data-bs-toggle="modal" data-bs-target="#@modalId" xmlns="http://www.w3.org/2000/svg" width="210" height="210" fill="currentColor" class="bi bi-person-fill text-white fondoConferencista" viewBox="0 0 16 16">
-                                    <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6" />
-                                </svg>
+                                @if (c.CodigoCongresistaNavigation.FotoCongresista != null && c.CodigoCongresistaNavigation.FotoCongresista.Length > 0)
+                                {
+                                    var base64 = Convert.ToBase64String(c.CodigoCongresistaNavigation.FotoCongresista);
+                                    var imgSrc = $"data:image/jpeg;base64,{base64}";
+                                    <img src="@imgSrc"
+                                         alt="Foto de @c.CodigoCongresistaNavigation.NombresCongresista"
+                                         class="rounded-circle fondoConferencista"
+                                         style="width: 210px; height: 210px; object-fit: cover; cursor: pointer;"
+                                         data-bs-toggle="modal"
+                                         data-bs-target="#@modalId" />
+                                }
+                                else
+                                {
+                                    <svg data-bs-toggle="modal" data-bs-target="#@modalId" xmlns="http://www.w3.org/2000/svg" width="210" height="210" fill="currentColor" class="bi bi-person-fill text-white fondoConferencista" viewBox="0 0 16 16">
+                                        <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6" />
+                                    </svg>
+                                }
                             </div>
                             <p class="text-center fw-semibold">@c.CodigoCongresistaNavigation.ProfesionConferencista</p>
                             <p class="text-start">@c.CodigoCongresistaNavigation.BiografiaCongresista</p>
