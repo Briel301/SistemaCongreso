@@ -1,0 +1,65 @@
+﻿﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - CongressSystem</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/CongressSystem.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        /* Contenedor para la imagen y la superposición */
+        .fondo-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+            
+        /* Pseudo-elemento para la capa de color rojo */
+            
+        .fondo-container::after {
+                
+            content: '';
+               
+            position: absolute;   
+            top: 0;               
+            left: 0;             
+            width: 100%;            
+            height: 100%;           
+            background-color: rgb(170, 26, 45, 0.5); /* Rojo con 50% de transparencia */       
+        }
+
+        .fondo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    </style>
+
+    <div class="fondo-container">
+        <img src="~/imagenes/Fondo_Congreso_1.JPG" class="fondo" alt="Fondo">
+    </div>
+    <div class="container-fluid fondo-login vh-100 d-flex align-items-center justify-content-center px-0">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

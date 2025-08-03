@@ -27,12 +27,13 @@ namespace CongressSystem.Controllers
                     .FirstOrDefault();
 
             //lista de congresistas con exposciciones
-            var congresistas = _DBContext.Exposicions
-                    .Include(e => e.CodigoCongresistaNavigation)
-                    .Where(e => e.EstadoExposicion == true && e.CodigoCongresistaNavigation.EstadoCongresista == true)
-                    .GroupBy(e => e.CodigoCongresista)
-                    .Select(g => g.First())
-                    .ToList();
+                    var congresistas = _DBContext.Exposicions
+             .Include(e => e.CodigoCongresistaNavigation)             
+                 .ThenInclude(c => c.CodigoAbreviaturaNavigation)   
+             .Where(e => e.EstadoExposicion == true && e.CodigoCongresistaNavigation.EstadoCongresista == true)
+             .GroupBy(e => e.CodigoCongresista)
+             .Select(g => g.First())
+             .ToList();
 
             //lista de carreras que participan en exposiciones
             var expoCarreras = _DBContext.ExposicionCarreras
@@ -46,6 +47,7 @@ namespace CongressSystem.Controllers
             var exposiciones = _DBContext.ExposicionCarreras
                      .Include(e => e.CodigoExposicionNavigation) 
                          .ThenInclude(expo => expo.CodigoCongresistaNavigation)
+                         .ThenInclude(c => c.CodigoAbreviaturaNavigation)
                      .Where(e => e.EstadoExpoCarrera == true && e.CodigoExposicionNavigation.EstadoExposicion == true)
                      .OrderBy(e => e.CodigoExposicionNavigation.FechaExposicion)
                      .ToList();

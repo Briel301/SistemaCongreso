@@ -30,7 +30,7 @@
                         <a class="nav-link elementoNav" href="#">CONFERENCISTAS</a>
                     </li>
                 </ul>
-                <a asp-controller="Login" asp-action="Login" class="btn botonInicio">
+                <a asp-controller="Access" asp-action="Login" class="btn botonInicio">
                     Ingresar
                 </a>
             </div>
@@ -170,7 +170,6 @@
 <div class="container mt-5">
     @foreach (var carreraAgrupada in Model.ExposicionCarreras)
     {
-        // Asignar clase cíclicamente
         string claseColor = clasesColor[colorIndex % clasesColor.Count];
         colorIndex++;
 
@@ -184,6 +183,7 @@
                 {
                     var exposicion = expo.CodigoExposicionNavigation;
                     var congresista = exposicion.CodigoCongresistaNavigation;
+                    var abreviatura = congresista.CodigoAbreviaturaNavigation;
 
                     <div class="card me-3 text-white @claseColor"
                          style="flex: 0 0 400px; display: flex; flex-direction: column; height: 100%;">
@@ -196,6 +196,7 @@
                             </h5>
                         </div>
                         <div class="card-footer">
+                            @abreviatura.Abreviatura1
                             @congresista.NombresCongresista
                         </div>
                     </div>
@@ -258,7 +259,10 @@
                 }
 
                 <div class="subtituloConferencista mt-2">
-                    <p>@c.CodigoCongresistaNavigation.NombresCongresista</p>
+                    <p>
+                        @c.CodigoCongresistaNavigation.CodigoAbreviaturaNavigation.Abreviatura1
+                        @c.CodigoCongresistaNavigation.NombresCongresista
+                    </p>
                     <p>@c.CodigoCongresistaNavigation.ProfesionConferencista</p>
                 </div>
             </div>
@@ -268,7 +272,10 @@
                 <div class="modal-dialog">
                     <div class="modal-content">
                         <div class="modal-header">
-                            <h1 class="modal-title fs-5" id="tituloModal_@c.CodigoCongresistaNavigation.CodigoCongresista">@c.CodigoCongresistaNavigation.NombresCongresista</h1>
+                            <h1 class="modal-title fs-5" id="tituloModal_@c.CodigoCongresistaNavigation.CodigoCongresista">
+                                @c.CodigoCongresistaNavigation.CodigoAbreviaturaNavigation.Abreviatura1
+                                @c.CodigoCongresistaNavigation.NombresCongresista
+                                </h1>
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
                         <div class="modal-body">
