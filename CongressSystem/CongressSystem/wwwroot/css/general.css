@@ -80,3 +80,39 @@
         color:white !important;
     }
 
+.botonLogin {
+    text-decoration:none;
+    padding: 10px 70px;
+    font-size: 40px;
+    background-color: #3D405B;
+    color: white;
+    border-radius: 55px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+    .botonLogin:hover {
+        background-color: #417B5A;
+        
+    }
+
+.labelCustom{
+    font-size:25px
+}
+
+@media (max-width: 768px) {
+    .record-container {
+        max-width: 90%; /* Ocupa el 90% del ancho de la pantalla en móviles */
+        padding: 20px; /* Reduce el padding para pantallas más pequeñas */
+        margin: 20px; /* Añade un pequeño margen para que no se pegue a los bordes */
+    }
+}
+.form-control {
+    border-radius: 8px;
+    border-color: black;
+    border-width: 2px;
+}
+.selectCustom {
+    border-radius: 8px;
+    border-color: black;
+    border-width: 2px;
+}
