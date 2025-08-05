@@ -2,12 +2,11 @@
 {
     public class EmailDTO
     {
+        public string To { get; set; }
 
-        public string Para { get; set; }
+        public string Subject { get; set; }
 
-        public string Asunto { get; set; }
-
-        public string Contenido { get; set; }
+        public string Body { get; set; }
 
     }
 }

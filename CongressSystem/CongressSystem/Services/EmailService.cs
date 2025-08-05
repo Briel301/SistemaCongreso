@@ -31,9 +31,9 @@ namespace CongressSystem.Services
                 string password = _config["SmtpSettings:Password"];
 
                 email.From.Add(new MailboxAddress(senderName, senderEmail));
-                email.To.Add(MailboxAddress.Parse(correo.Para));
-                email.Subject = correo.Asunto;
-                email.Body = new TextPart(TextFormat.Html) { Text = correo.Contenido };
+                email.To.Add(MailboxAddress.Parse(correo.To));
+                email.Subject = correo.Subject;
+                email.Body = new TextPart(TextFormat.Html) { Text = correo.Body };
 
                 using var smtp = new SmtpClient();
                 smtp.Connect(server, port, SecureSocketOptions.StartTls);

@@ -1,0 +1,34 @@
+﻿@model CongressSystem.ViewModels.AuthenticationVM;
+@{
+    ViewData["Title"] = "Authentication";
+    Layout = "~/Views/Shared/_LayoutAccess.cshtml";
+}
+
+<div class="bg-body p-5">
+
+    <h3 class="text-center">Registro</h3>
+
+    <form asp-controller="Access" asp-action="Authentication" method="post">
+
+        @Html.AntiForgeryToken()
+
+        <div class="mb-3">
+            <label class="form-label">Codigo de ticket:</label>
+            <input class="form-control" type="text" asp-for="Ticket" />
+        </div>
+
+        @if (ViewData["Message"] != null)
+        {
+            <div class="alert  mt-3 mb-3 alert-danger" role="alert">
+                @ViewData["Message"]
+            </div>
+        }
+
+        <div class="mb-3">
+            <a asp-controller="Access" asp-action="Login" class="nav-link text-primary mb-3">login</a>
+            <button class="btn btn-primary w-100">VALIDAR CODIGO</button>
+        </div>
+
+    </form> 
+
+</div>
