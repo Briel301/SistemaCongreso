@@ -1,0 +1,63 @@
+﻿@{
+    ViewData["Title"] = "Login";
+    Layout = "~/Views/Shared/_LayoutAccess.cshtml";
+}
+<div class="container bg-white p-5 rounded-4 shadow record-container">
+    <div class="row">
+        <div class="col-md-12 text-center">
+            <img src="~/imagenes/EmprendeTecNegro.png" style="width:150px;" />
+        </div>
+    </div>
+    <div class="row text-center">
+        <div class="col-md-12 fs-1 fw-bold">
+            Autenticación
+        </div>
+    </div>
+    <form>
+        <div class="row my-2">
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label class="fw-bold labelCustom mb-2">Ingrese un ticket válido</label>
+                    <div class="input-group mb-3">
+                        <input type="text" class="form-control">
+                        <button class="btn btn-outline-secondary border-black" data-bs-toggle="modal" data-bs-target="#modalInfo" type="button" id="button-addon2">i</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-3">
+            <div class="col-md-12 text-center fw-bold">
+                <a asp-controller="Access" asp-action="Record" class="botonLogin" style="">Auntenticar</a> <!--Boton Autenticarse-->
+            </div>
+        </div>
+    </form>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="modalInfo" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="exampleModalLabel">¿Dónde ubicar mi Ticket?</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="container">
+                    <div class="row my-2">
+                        <div class="col-md-12">
+                            <img class="w-100" src="~/imagenes/Ejemplo Ticket.png" />
+                        </div>
+                    </div>
+                    <div class="row my-2">
+                        <div class="col-md-12">
+                            <p>El número de tu ticket está ubicado en la parte frontal, no lo confundas con el correlativo!</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

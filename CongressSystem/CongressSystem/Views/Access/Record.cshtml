@@ -2,3 +2,78 @@
     ViewData["Title"] = "Login";
     Layout = "~/Views/Shared/_LayoutAccess.cshtml";
 }
+
+<div class="container bg-white p-5 rounded-4 shadow record-container">
+    <div class="row">
+        <div class="col-md-12 text-center">
+            <img src="~/imagenes/EmprendeTecNegro.png" style="width:150px;" />
+        </div>
+    </div>
+    <div class="row text-center">
+        <div class="col-md-12 fs-1 fw-bold">
+            Registro
+        </div>
+    </div>
+    <form>
+        <div class="row my-2">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="fw-bold labelCustom mb-2">Carnet</label>
+                    <input class="form-control form-control-lg labelCustom" /> <!--Para ingresar Carnet-->
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="fw-bold labelCustom mb-2">Correo Electrónico <strong class="text-danger fw-bold">*</strong></label>
+                    <input class="form-control form-control-lg labelCustom" /> <!--Para ingresar Correo-->
+                </div>
+            </div>
+        </div>
+        <div class="row my-2">
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label class="fw-bold labelCustom mb-2">Nombre (s) <strong class="text-danger fw-bold">*</strong></label>
+                    <input class="form-control form-control-lg labelCustom" /> <!--Para ingresar Correo-->
+                </div>
+            </div>
+        </div>
+        <div class="row my-2">
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label class="fw-bold labelCustom mb-2">Apellido (s) <strong class="text-danger fw-bold">*</strong></label>
+                    <input class="form-control form-control-lg labelCustom" /> <!--Para ingresar Apellidos-->
+                </div>
+            </div>
+        </div>
+        <div class="row my-2">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="fw-bold labelCustom mb-2">Facultad <strong class="text-danger fw-bold">*</strong></label>
+                    <select class="form-select form-control-lg labelCustom selectCustom" aria-label="Default select example">
+                        <!--Para seleccionar Facultad-->
+                        <option selected>Seleccione facultad:</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="fw-bold labelCustom mb-2">Carrera <strong class="text-danger fw-bold">*</strong></label>
+                    <select class="form-select form-control-lg labelCustom selectCustom" aria-label="Default select example">
+                        <!--Para seleccionar Carrera-->
+                        <option selected>Seleccione carrera:</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 text-center text-danger fw-bold">
+                *Campos Obligatorios
+            </div>
+        </div>
+        <div class="row mt-3">
+            <div class="col-md-12 text-center fw-bold">
+                <a class="botonLogin" style="">Registrarse</a> <!--Boton Registrarse-->
+            </div>
+        </div>
+    </form>
+</div>
