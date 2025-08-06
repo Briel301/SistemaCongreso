@@ -1,22 +1,26 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\",
+  "WorkspaceRootPath": "F:\\Programacion III\\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\\CongressSystem\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|d:\\usuarios\\ronal\\escritorio\\sistemacongreso\\congresssystem\\congresssystem\\views\\access\\authentication .cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|solutionrelative:congresssystem\\views\\access\\authentication .cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|f:\\programacion iii\\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\\congresssystem\\congresssystem\\views\\ciclos\\lista.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|solutionrelative:congresssystem\\views\\ciclos\\lista.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|d:\\usuarios\\ronal\\escritorio\\sistemacongreso\\congresssystem\\congresssystem\\views\\access\\record.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|solutionrelative:congresssystem\\views\\access\\record.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|f:\\programacion iii\\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\\congresssystem\\congresssystem\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|solutionrelative:congresssystem\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|d:\\usuarios\\ronal\\escritorio\\sistemacongreso\\congresssystem\\congresssystem\\views\\access\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|solutionrelative:congresssystem\\views\\access\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|f:\\programacion iii\\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\\congresssystem\\congresssystem\\views\\ciclos\\nuevo.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|solutionrelative:congresssystem\\views\\ciclos\\nuevo.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|d:\\usuarios\\ronal\\escritorio\\sistemacongreso\\congresssystem\\congresssystem\\controllers\\homepagecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|solutionrelative:congresssystem\\controllers\\homepagecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|f:\\programacion iii\\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\\congresssystem\\congresssystem\\controllers\\ciclocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|solutionrelative:congresssystem\\controllers\\ciclocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|f:\\programacion iii\\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\\congresssystem\\congresssystem\\views\\ciclos\\editar.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|solutionrelative:congresssystem\\views\\ciclos\\editar.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     }
   ],
   "DocumentGroupContainers": [
@@ -26,73 +30,72 @@
       "DocumentGroups": [
         {
           "DockedWidth": 73,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 4,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "Authentication .cshtml",
-              "DocumentMoniker": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\Views\\Access\\Authentication .cshtml",
-              "RelativeDocumentMoniker": "CongressSystem\\Views\\Access\\Authentication .cshtml",
-              "ToolTip": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\Views\\Access\\Authentication .cshtml",
-              "RelativeToolTip": "CongressSystem\\Views\\Access\\Authentication .cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-08-03T06:14:51.091Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "Record.cshtml",
-              "DocumentMoniker": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\Views\\Access\\Record.cshtml",
-              "RelativeDocumentMoniker": "CongressSystem\\Views\\Access\\Record.cshtml",
-              "ToolTip": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\Views\\Access\\Record.cshtml",
-              "RelativeToolTip": "CongressSystem\\Views\\Access\\Record.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAA==",
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "F:\\Programacion III\\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\\CongressSystem\\CongressSystem\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "CongressSystem\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "F:\\Programacion III\\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\\CongressSystem\\CongressSystem\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "CongressSystem\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAACQAAAAAAAAAAAAAAC8AAAAmAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-08-03T06:14:44.367Z",
+              "WhenOpened": "2025-08-06T23:04:45.793Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "Login.cshtml",
-              "DocumentMoniker": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\Views\\Access\\Login.cshtml",
-              "RelativeDocumentMoniker": "CongressSystem\\Views\\Access\\Login.cshtml",
-              "ToolTip": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\Views\\Access\\Login.cshtml",
-              "RelativeToolTip": "CongressSystem\\Views\\Access\\Login.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 4,
+              "Title": "Editar.cshtml",
+              "DocumentMoniker": "F:\\Programacion III\\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\\CongressSystem\\CongressSystem\\Views\\Ciclos\\Editar.cshtml",
+              "RelativeDocumentMoniker": "CongressSystem\\Views\\Ciclos\\Editar.cshtml",
+              "ToolTip": "F:\\Programacion III\\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\\CongressSystem\\CongressSystem\\Views\\Ciclos\\Editar.cshtml",
+              "RelativeToolTip": "CongressSystem\\Views\\Ciclos\\Editar.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAxAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-08-03T06:13:56.024Z",
+              "WhenOpened": "2025-08-06T22:53:39.578Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 3,
-              "Title": "HomePageController.cs",
-              "DocumentMoniker": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\Controllers\\HomePageController.cs",
-              "RelativeDocumentMoniker": "CongressSystem\\Controllers\\HomePageController.cs",
-              "ToolTip": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\Controllers\\HomePageController.cs",
-              "RelativeToolTip": "CongressSystem\\Controllers\\HomePageController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAARAAAAAAAAAA==",
+              "Title": "CicloController.cs",
+              "DocumentMoniker": "F:\\Programacion III\\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\\CongressSystem\\CongressSystem\\Controllers\\CicloController.cs",
+              "RelativeDocumentMoniker": "CongressSystem\\Controllers\\CicloController.cs",
+              "ToolTip": "F:\\Programacion III\\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\\CongressSystem\\CongressSystem\\Controllers\\CicloController.cs",
+              "RelativeToolTip": "CongressSystem\\Controllers\\CicloController.cs",
+              "ViewState": "AgIAACoAAAAAAAAAAAAkwDoAAAAwAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-31T06:13:26.507Z",
+              "WhenOpened": "2025-08-06T21:34:25.06Z",
               "EditorCaption": ""
-            }
-          ]
-        },
-        {
-          "DockedWidth": 73,
-          "SelectedChildIndex": -1,
-          "Children": [
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
             },
             {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Nuevo.cshtml",
+              "DocumentMoniker": "F:\\Programacion III\\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\\CongressSystem\\CongressSystem\\Views\\Ciclos\\Nuevo.cshtml",
+              "RelativeDocumentMoniker": "CongressSystem\\Views\\Ciclos\\Nuevo.cshtml",
+              "ToolTip": "F:\\Programacion III\\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\\CongressSystem\\CongressSystem\\Views\\Ciclos\\Nuevo.cshtml",
+              "RelativeToolTip": "CongressSystem\\Views\\Ciclos\\Nuevo.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-06T22:11:17.077Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Lista.cshtml",
+              "DocumentMoniker": "F:\\Programacion III\\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\\CongressSystem\\CongressSystem\\Views\\Ciclos\\Lista.cshtml",
+              "RelativeDocumentMoniker": "CongressSystem\\Views\\Ciclos\\Lista.cshtml",
+              "ToolTip": "F:\\Programacion III\\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\\CongressSystem\\CongressSystem\\Views\\Ciclos\\Lista.cshtml",
+              "RelativeToolTip": "CongressSystem\\Views\\Ciclos\\Lista.cshtml",
+              "ViewState": "AgIAABIAAAAAAAAAAAAAACIAAABDAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-06T22:01:36.654Z",
+              "EditorCaption": ""
             }
           ]
         }

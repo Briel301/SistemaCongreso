@@ -1,0 +1,14 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\Controllers",
+    "\\Models",
+    "\\Views",
+    "\\Views\\Access",
+    "\\Views\\Ciclo",
+    "\\Views\\Home",
+    "\\Views\\HomePage"
+  ],
+  "SelectedNode": "\\Views\\Ciclo\\Index.cshtml",
+  "PreviewInSolutionExplorer": false
+}

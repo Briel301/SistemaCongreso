@@ -1,0 +1,51 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model List<CongressSystem.Models.Ciclo>
+
+<div class="row">
+    <div class="col-sm-8 offset-sm-2">
+        <h2>Lista de ciclos</h2>
+        <a asp-controller="Ciclos"  asp-action="Nuevo" class="btn btn-success m-3">Nuevo</a>
+
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Ciclo</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach(var item in Model)
+                {
+                    <tr>
+                        <td>@item.IdCiclo</td>
+                        <td>@item.NombreCiclo</td>
+                        <td>@(item.EstadoCiclo ? "Activo" : "Inactivo")</td>
+                        <td>
+                            <a asp-controller="Ciclos" asp-action="Editar"
+                            asp-route-id="@item.IdCiclo"
+                            class="btn btn-primary m-3">Editar</a>
+                            <a asp-controller="Ciclos" asp-action="Eliminar"
+                            onclick="return confirmar()"
+                            asp-route-id="@item.IdCiclo"
+                            class="btn btn-danger m-3">Eliminar</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+                           
+@section Scripts{
+    <script>
+        function confirmar(){
+            return confirm("Esta seguro de eliminar este ciclo?")
+        }
+    </script>
+}

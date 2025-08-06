@@ -1,83 +1,12 @@
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css.map
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.css.map
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap.min.css
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\jquery-validation\dist\jquery.validate.min.js
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\js\bootstrap.esm.min.js.map
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.js
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.js.map
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\jquery-validation-unobtrusive\dist\jquery.validate.unobtrusive.js
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.min.js.map
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\jquery\dist\jquery.js
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\jquery\LICENSE.txt
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\jquery-validation\dist\additional-methods.min.js
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\js\site.js
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\jquery-validation-unobtrusive\LICENSE.txt
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\js\bootstrap.esm.js.map
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\jquery\dist\jquery.min.js
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\favicon.ico
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.css
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.css.map
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\jquery\dist\jquery.min.map
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\css\general.css
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\js\bootstrap.min.js
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.min.css.map
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.css
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.css
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.min.css
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.css
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.min.css
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.min.css.map
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\jquery-validation-unobtrusive\dist\jquery.validate.unobtrusive.min.js
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\js\bootstrap.esm.min.js
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap.css
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\jquery\dist\jquery.slim.js
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.min.css.map
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.css.map
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.min.css.map
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\js\bootstrap.min.js.map
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.css.map
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.min.css
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\js\bootstrap.esm.js
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\js\bootstrap.js.map
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.css.map
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.min.css
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.css
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.css.map
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\jquery-validation\dist\jquery.validate.js
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.min.css
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.min.js
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\jquery-validation\dist\additional-methods.js
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\jquery\dist\jquery.slim.min.map
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap.css.map
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.css
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\css\site.css
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.min.css.map
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.min.css.map
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap.min.css.map
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\jquery\dist\jquery.slim.min.js
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\js\bootstrap.js
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.min.css
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.min.css.map
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\jquery-validation\LICENSE.md
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.min.css
 wwwroot\css\general.css
 wwwroot\css\site.css
 wwwroot\favicon.ico
 wwwroot\imagenes\EmprendeTec Blanco.png
 wwwroot\imagenes\EmprendeTecLogo.png
 wwwroot\imagenes\Fondo_Congreso_1.JPG
-wwwroot\imagenes\Imagen_Division.JPG
 wwwroot\imagenes\ImagenSenior.JPG
+wwwroot\imagenes\Imagen_Division.JPG
 wwwroot\js\site.js
-wwwroot\lib\bootstrap\dist\css\bootstrap.css
-wwwroot\lib\bootstrap\dist\css\bootstrap.css.map
-wwwroot\lib\bootstrap\dist\css\bootstrap.min.css
-wwwroot\lib\bootstrap\dist\css\bootstrap.min.css.map
-wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.css
-wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.css.map
-wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.min.css
-wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.min.css.map
 wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css
 wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css.map
 wwwroot\lib\bootstrap\dist\css\bootstrap-grid.min.css
@@ -102,6 +31,14 @@ wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.css
 wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.css.map
 wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.min.css
 wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap.css
+wwwroot\lib\bootstrap\dist\css\bootstrap.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.css
+wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.min.css.map
 wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.js
 wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.js.map
 wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.min.js
@@ -115,6 +52,14 @@ wwwroot\lib\bootstrap\dist\js\bootstrap.js.map
 wwwroot\lib\bootstrap\dist\js\bootstrap.min.js
 wwwroot\lib\bootstrap\dist\js\bootstrap.min.js.map
 wwwroot\lib\bootstrap\LICENSE
+wwwroot\lib\jquery-validation-unobtrusive\dist\jquery.validate.unobtrusive.js
+wwwroot\lib\jquery-validation-unobtrusive\dist\jquery.validate.unobtrusive.min.js
+wwwroot\lib\jquery-validation-unobtrusive\LICENSE.txt
+wwwroot\lib\jquery-validation\dist\additional-methods.js
+wwwroot\lib\jquery-validation\dist\additional-methods.min.js
+wwwroot\lib\jquery-validation\dist\jquery.validate.js
+wwwroot\lib\jquery-validation\dist\jquery.validate.min.js
+wwwroot\lib\jquery-validation\LICENSE.md
 wwwroot\lib\jquery\dist\jquery.js
 wwwroot\lib\jquery\dist\jquery.min.js
 wwwroot\lib\jquery\dist\jquery.min.map
@@ -122,11 +67,66 @@ wwwroot\lib\jquery\dist\jquery.slim.js
 wwwroot\lib\jquery\dist\jquery.slim.min.js
 wwwroot\lib\jquery\dist\jquery.slim.min.map
 wwwroot\lib\jquery\LICENSE.txt
-wwwroot\lib\jquery-validation\dist\additional-methods.js
-wwwroot\lib\jquery-validation\dist\additional-methods.min.js
-wwwroot\lib\jquery-validation\dist\jquery.validate.js
-wwwroot\lib\jquery-validation\dist\jquery.validate.min.js
-wwwroot\lib\jquery-validation\LICENSE.md
-wwwroot\lib\jquery-validation-unobtrusive\dist\jquery.validate.unobtrusive.js
-wwwroot\lib\jquery-validation-unobtrusive\dist\jquery.validate.unobtrusive.min.js
-wwwroot\lib\jquery-validation-unobtrusive\LICENSE.txt
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\css\general.css
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\css\site.css
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\favicon.ico
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\js\site.js
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css.map
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.min.css
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.min.css.map
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.css
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.css.map
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.min.css
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.min.css.map
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.css
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.css.map
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.min.css
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.min.css.map
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.css
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.css.map
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.min.css
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.min.css.map
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.css
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.css.map
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.min.css
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.min.css.map
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.css
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.css.map
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.min.css
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.min.css.map
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap.css
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap.css.map
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap.min.css
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap.min.css.map
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.css
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.css.map
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.min.css
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.min.css.map
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.js
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.js.map
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.min.js
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.min.js.map
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\js\bootstrap.esm.js
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\js\bootstrap.esm.js.map
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\js\bootstrap.esm.min.js
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\js\bootstrap.esm.min.js.map
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\js\bootstrap.js
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\js\bootstrap.js.map
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\js\bootstrap.min.js
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\js\bootstrap.min.js.map
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\jquery-validation-unobtrusive\dist\jquery.validate.unobtrusive.js
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\jquery-validation-unobtrusive\dist\jquery.validate.unobtrusive.min.js
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\jquery-validation-unobtrusive\LICENSE.txt
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\jquery-validation\dist\additional-methods.js
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\jquery-validation\dist\additional-methods.min.js
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\jquery-validation\dist\jquery.validate.js
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\jquery-validation\dist\jquery.validate.min.js
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\jquery-validation\LICENSE.md
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\jquery\dist\jquery.js
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\jquery\dist\jquery.min.js
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\jquery\dist\jquery.min.map
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\jquery\dist\jquery.slim.js
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\jquery\dist\jquery.slim.min.js
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\jquery\dist\jquery.slim.min.map
+F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\wwwroot\lib\jquery\LICENSE.txt

@@ -17,65 +17,77 @@ build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.RootNamespace = CongressSystem
 build_property.RootNamespace = CongressSystem
-build_property.ProjectDir = D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\
+build_property.ProjectDir = F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 build_property.RazorLangVersion = 9.0
 build_property.SupportLocalizedComponentNames = 
 build_property.GenerateRazorMetadataSourceChecksumAttributes = true
-build_property.MSBuildProjectDirectory = D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem
+build_property.MSBuildProjectDirectory = F:\Programacion III\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\CongressSystem\CongressSystem
 build_property._RazorSourceGeneratorDebug = 
 build_property.EffectiveAnalysisLevelStyle = 9.0
 build_property.EnableCodeStyleSeverity = 
 
-[D:/Usuarios/Ronal/Escritorio/SistemaCongreso/CongressSystem/CongressSystem/Views/Access/Authentication .cshtml]
+[F:/Programacion III/sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025/CongressSystem/CongressSystem/Views/Access/Authentication .cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjZXNzXEF1dGhlbnRpY2F0aW9uIC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Usuarios/Ronal/Escritorio/SistemaCongreso/CongressSystem/CongressSystem/Views/Access/Login.cshtml]
+[F:/Programacion III/sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025/CongressSystem/CongressSystem/Views/Access/Login.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjZXNzXExvZ2luLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Usuarios/Ronal/Escritorio/SistemaCongreso/CongressSystem/CongressSystem/Views/Access/Record.cshtml]
+[F:/Programacion III/sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025/CongressSystem/CongressSystem/Views/Access/Record.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjZXNzXFJlY29yZC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Usuarios/Ronal/Escritorio/SistemaCongreso/CongressSystem/CongressSystem/Views/HomePage/Index.cshtml]
+[F:/Programacion III/sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025/CongressSystem/CongressSystem/Views/Ciclos/Editar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2ljbG9zXEVkaXRhci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[F:/Programacion III/sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025/CongressSystem/CongressSystem/Views/Ciclos/Lista.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2ljbG9zXExpc3RhLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[F:/Programacion III/sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025/CongressSystem/CongressSystem/Views/Ciclos/Nuevo.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2ljbG9zXE51ZXZvLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[F:/Programacion III/sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025/CongressSystem/CongressSystem/Views/HomePage/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVBhZ2VcSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Usuarios/Ronal/Escritorio/SistemaCongreso/CongressSystem/CongressSystem/Views/Home/Index.cshtml]
+[F:/Programacion III/sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025/CongressSystem/CongressSystem/Views/Home/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Usuarios/Ronal/Escritorio/SistemaCongreso/CongressSystem/CongressSystem/Views/Home/Privacy.cshtml]
+[F:/Programacion III/sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025/CongressSystem/CongressSystem/Views/Home/Privacy.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Usuarios/Ronal/Escritorio/SistemaCongreso/CongressSystem/CongressSystem/Views/Shared/Error.cshtml]
+[F:/Programacion III/sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025/CongressSystem/CongressSystem/Views/Shared/Error.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Usuarios/Ronal/Escritorio/SistemaCongreso/CongressSystem/CongressSystem/Views/Shared/_LayoutAccess.cshtml]
+[F:/Programacion III/sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025/CongressSystem/CongressSystem/Views/Shared/_LayoutAccess.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXRBY2Nlc3MuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Usuarios/Ronal/Escritorio/SistemaCongreso/CongressSystem/CongressSystem/Views/Shared/_LayoutInformativo.cshtml]
+[F:/Programacion III/sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025/CongressSystem/CongressSystem/Views/Shared/_LayoutInformativo.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXRJbmZvcm1hdGl2by5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Usuarios/Ronal/Escritorio/SistemaCongreso/CongressSystem/CongressSystem/Views/Shared/_ValidationScriptsPartial.cshtml]
+[F:/Programacion III/sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025/CongressSystem/CongressSystem/Views/Shared/_ValidationScriptsPartial.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Usuarios/Ronal/Escritorio/SistemaCongreso/CongressSystem/CongressSystem/Views/_ViewImports.cshtml]
+[F:/Programacion III/sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025/CongressSystem/CongressSystem/Views/_ViewImports.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Usuarios/Ronal/Escritorio/SistemaCongreso/CongressSystem/CongressSystem/Views/_ViewStart.cshtml]
+[F:/Programacion III/sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025/CongressSystem/CongressSystem/Views/_ViewStart.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Usuarios/Ronal/Escritorio/SistemaCongreso/CongressSystem/CongressSystem/Views/Shared/_Layout.cshtml]
+[F:/Programacion III/sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025/CongressSystem/CongressSystem/Views/Shared/_Layout.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = b-k9guuq3it2
