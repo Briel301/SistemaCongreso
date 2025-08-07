@@ -42,8 +42,7 @@
               "RelativeToolTip": "CongressSystem\\Views\\Shared\\_Layout.cshtml",
               "ViewState": "AgIAACQAAAAAAAAAAAAAAC8AAAAmAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-08-06T23:04:45.793Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-08-06T23:04:45.793Z"
             },
             {
               "$type": "Document",
@@ -55,8 +54,7 @@
               "RelativeToolTip": "CongressSystem\\Views\\Ciclos\\Editar.cshtml",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAxAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-08-06T22:53:39.578Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-08-06T22:53:39.578Z"
             },
             {
               "$type": "Document",
@@ -68,8 +66,7 @@
               "RelativeToolTip": "CongressSystem\\Controllers\\CicloController.cs",
               "ViewState": "AgIAACoAAAAAAAAAAAAkwDoAAAAwAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-06T21:34:25.06Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-08-06T21:34:25.06Z"
             },
             {
               "$type": "Document",
@@ -81,8 +78,7 @@
               "RelativeToolTip": "CongressSystem\\Views\\Ciclos\\Nuevo.cshtml",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAWAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-08-06T22:11:17.077Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-08-06T22:11:17.077Z"
             },
             {
               "$type": "Document",
@@ -92,10 +88,20 @@
               "RelativeDocumentMoniker": "CongressSystem\\Views\\Ciclos\\Lista.cshtml",
               "ToolTip": "F:\\Programacion III\\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\\CongressSystem\\CongressSystem\\Views\\Ciclos\\Lista.cshtml",
               "RelativeToolTip": "CongressSystem\\Views\\Ciclos\\Lista.cshtml",
-              "ViewState": "AgIAABIAAAAAAAAAAAAAACAAAAA1AAAAAAAAAA==",
+              "ViewState": "AgIAABIAAAAAAAAAAAAAACIAAABDAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2025-08-06T22:01:36.654Z",
               "EditorCaption": ""
+            }
+          ]
+        },
+        {
+          "DockedWidth": 73,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
             }
           ]
         }
