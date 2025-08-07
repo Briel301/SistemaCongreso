@@ -14,23 +14,34 @@
 			Autenticación
 		</div>
 	</div>
-	<form>
+
+	<form asp-controller="Access" asp-action="Authentication" method="post">
+
+		@Html.AntiForgeryToken()
+
 		<div class="row my-2">
 			<div class="col-md-12">
 				<div class="form-group">
 					<label class="fw-bold labelCustom mb-2">Ingrese un ticket válido</label>
 					<div class="input-group mb-3">
-						<input type="text" class="form-control">
+						<input type="text" class="form-control" asp-for="Ticket">
 						<button class="btn btn-outline-secondary border-black" data-bs-toggle="modal" data-bs-target="#modalInfo"
 							type="button" id="button-addon2">i</button>
 					</div>
 				</div>
 			</div>
 		</div>
+
+		@if (ViewData["Message"] != null)
+		{
+			<div class="alert  mt-3 mb-3 alert-danger" role="alert">
+				@ViewData["Message"]
+			</div>
+		}
+
 		<div class="row mt-3">
 			<div class="col-md-12 text-center fw-bold">
-				<a asp-controller="Access" asp-action="Record" class="botonLogin" style="">Auntenticar</a>
-				<!--Boton Autenticarse-->
+				<button type="submit" class="botonLogin">Auntenticar</button>
 			</div>
 		</div>
 	</form>

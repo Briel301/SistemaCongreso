@@ -16,13 +16,13 @@
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\general.css'))</AssetFile>
       <Selectors><![CDATA[[]]]></Selectors>
       <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"bd66ojee8p"},{"Name":"integrity","Value":"sha256-vwmM8vNRNL0rTRHmiVrBz5VHDVveyCoL8wIRR3WUAbY="},{"Name":"label","Value":"_content/CongressSystem/css/general.css"}]]]></EndpointProperties>
-      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"2393"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022vwmM8vNRNL0rTRHmiVrBz5VHDVveyCoL8wIRR3WUAbY=\u0022"},{"Name":"Last-Modified","Value":"Thu, 07 Aug 2025 02:44:14 GMT"}]]]></ResponseHeaders>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"2393"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022vwmM8vNRNL0rTRHmiVrBz5VHDVveyCoL8wIRR3WUAbY=\u0022"},{"Name":"Last-Modified","Value":"Thu, 07 Aug 2025 03:54:01 GMT"}]]]></ResponseHeaders>
     </StaticWebAssetEndpoint>
     <StaticWebAssetEndpoint Include="_content/CongressSystem/css/general.css">
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\general.css'))</AssetFile>
       <Selectors><![CDATA[[]]]></Selectors>
       <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-vwmM8vNRNL0rTRHmiVrBz5VHDVveyCoL8wIRR3WUAbY="}]]]></EndpointProperties>
-      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"2393"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022vwmM8vNRNL0rTRHmiVrBz5VHDVveyCoL8wIRR3WUAbY=\u0022"},{"Name":"Last-Modified","Value":"Thu, 07 Aug 2025 02:44:14 GMT"}]]]></ResponseHeaders>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"2393"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022vwmM8vNRNL0rTRHmiVrBz5VHDVveyCoL8wIRR3WUAbY=\u0022"},{"Name":"Last-Modified","Value":"Thu, 07 Aug 2025 03:54:01 GMT"}]]]></ResponseHeaders>
     </StaticWebAssetEndpoint>
     <StaticWebAssetEndpoint Include="_content/CongressSystem/css/site.b9sayid5wm.css">
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\site.css'))</AssetFile>
@@ -52,13 +52,13 @@
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\imagenes\Ejemplo Ticket.png'))</AssetFile>
       <Selectors><![CDATA[[]]]></Selectors>
       <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"ccdw43miz4"},{"Name":"integrity","Value":"sha256-jFusSei2pWl2Iq3kpC9RloN/YTlb0ehNVA6lZ5HlnE0="},{"Name":"label","Value":"_content/CongressSystem/imagenes/Ejemplo Ticket.png"}]]]></EndpointProperties>
-      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"46780"},{"Name":"Content-Type","Value":"image/png"},{"Name":"ETag","Value":"\u0022jFusSei2pWl2Iq3kpC9RloN/YTlb0ehNVA6lZ5HlnE0=\u0022"},{"Name":"Last-Modified","Value":"Thu, 07 Aug 2025 02:44:14 GMT"}]]]></ResponseHeaders>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"46780"},{"Name":"Content-Type","Value":"image/png"},{"Name":"ETag","Value":"\u0022jFusSei2pWl2Iq3kpC9RloN/YTlb0ehNVA6lZ5HlnE0=\u0022"},{"Name":"Last-Modified","Value":"Thu, 07 Aug 2025 03:54:01 GMT"}]]]></ResponseHeaders>
     </StaticWebAssetEndpoint>
     <StaticWebAssetEndpoint Include="_content/CongressSystem/imagenes/Ejemplo Ticket.png">
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\imagenes\Ejemplo Ticket.png'))</AssetFile>
       <Selectors><![CDATA[[]]]></Selectors>
       <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-jFusSei2pWl2Iq3kpC9RloN/YTlb0ehNVA6lZ5HlnE0="}]]]></EndpointProperties>
-      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=3600, must-revalidate"},{"Name":"Content-Length","Value":"46780"},{"Name":"Content-Type","Value":"image/png"},{"Name":"ETag","Value":"\u0022jFusSei2pWl2Iq3kpC9RloN/YTlb0ehNVA6lZ5HlnE0=\u0022"},{"Name":"Last-Modified","Value":"Thu, 07 Aug 2025 02:44:14 GMT"}]]]></ResponseHeaders>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=3600, must-revalidate"},{"Name":"Content-Length","Value":"46780"},{"Name":"Content-Type","Value":"image/png"},{"Name":"ETag","Value":"\u0022jFusSei2pWl2Iq3kpC9RloN/YTlb0ehNVA6lZ5HlnE0=\u0022"},{"Name":"Last-Modified","Value":"Thu, 07 Aug 2025 03:54:01 GMT"}]]]></ResponseHeaders>
     </StaticWebAssetEndpoint>
     <StaticWebAssetEndpoint Include="_content/CongressSystem/imagenes/EmprendeTec Blanco.eo33631s29.png">
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\imagenes\EmprendeTec Blanco.png'))</AssetFile>
@@ -88,13 +88,13 @@
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\imagenes\EmprendeTecNegro.png'))</AssetFile>
       <Selectors><![CDATA[[]]]></Selectors>
       <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"p3bv6urw5l"},{"Name":"integrity","Value":"sha256-9fcGbHIHBE1CB2\u002B/g8Z7IDg88X8vEcXKm536DF2loiA="},{"Name":"label","Value":"_content/CongressSystem/imagenes/EmprendeTecNegro.png"}]]]></EndpointProperties>
-      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"9602"},{"Name":"Content-Type","Value":"image/png"},{"Name":"ETag","Value":"\u00229fcGbHIHBE1CB2\u002B/g8Z7IDg88X8vEcXKm536DF2loiA=\u0022"},{"Name":"Last-Modified","Value":"Thu, 07 Aug 2025 02:44:14 GMT"}]]]></ResponseHeaders>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"9602"},{"Name":"Content-Type","Value":"image/png"},{"Name":"ETag","Value":"\u00229fcGbHIHBE1CB2\u002B/g8Z7IDg88X8vEcXKm536DF2loiA=\u0022"},{"Name":"Last-Modified","Value":"Thu, 07 Aug 2025 03:54:01 GMT"}]]]></ResponseHeaders>
     </StaticWebAssetEndpoint>
     <StaticWebAssetEndpoint Include="_content/CongressSystem/imagenes/EmprendeTecNegro.png">
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\imagenes\EmprendeTecNegro.png'))</AssetFile>
       <Selectors><![CDATA[[]]]></Selectors>
       <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-9fcGbHIHBE1CB2\u002B/g8Z7IDg88X8vEcXKm536DF2loiA="}]]]></EndpointProperties>
-      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=3600, must-revalidate"},{"Name":"Content-Length","Value":"9602"},{"Name":"Content-Type","Value":"image/png"},{"Name":"ETag","Value":"\u00229fcGbHIHBE1CB2\u002B/g8Z7IDg88X8vEcXKm536DF2loiA=\u0022"},{"Name":"Last-Modified","Value":"Thu, 07 Aug 2025 02:44:14 GMT"}]]]></ResponseHeaders>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=3600, must-revalidate"},{"Name":"Content-Length","Value":"9602"},{"Name":"Content-Type","Value":"image/png"},{"Name":"ETag","Value":"\u00229fcGbHIHBE1CB2\u002B/g8Z7IDg88X8vEcXKm536DF2loiA=\u0022"},{"Name":"Last-Modified","Value":"Thu, 07 Aug 2025 03:54:01 GMT"}]]]></ResponseHeaders>
     </StaticWebAssetEndpoint>
     <StaticWebAssetEndpoint Include="_content/CongressSystem/imagenes/Fondo_Congreso_1.JPG">
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\imagenes\Fondo_Congreso_1.JPG'))</AssetFile>

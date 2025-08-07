@@ -86,31 +86,37 @@
 	</style>
 	<form asp-controller="Access" asp-action="Login" method="post" class="login-container p-5">
 
+		@Html.AntiForgeryToken()
+
 		<img src="~/imagenes/EmprendeTecNegro.png" alt="Logo EMPRENDETEC" class="logo-img" />
 
 		<h2 class="text-center mb-4" style="color: black; font-weight: bold;">INICIAR SESIÓN</h2>
 
 		<div class="form-group">
-			<label for="txtUsuario"> Usuario </label>
-			<input ID="txtUsuario" class="form-control form-control-lg" PlaceHolder="usuarioejemplo123" 
+			<label> Usuario: </label>
+			<input class="form-control form-control-lg" PlaceHolder="usuarioejemplo123" required
 				asp-for="Usuario"/>
 		</div>
 		<div class="form-group">
-			<label for="txtContrasena">Contraseña</label>
-			<input type="password" ID="txtContrasena" class="form-control form-control-lg" PlaceHolder="contraseña123" 
+			<label>Contraseña</label>
+			<input type="password" class="form-control form-control-lg" PlaceHolder="contraseña123" required
 				asp-for="Password"/>
 		</div>
 
 		<div class="link-register">
-			<a>¿No tiene usuario? Ingrese aquí</a>
+			<a asp-controller="Access" asp-action="Authentication">¿No tiene usuario? Ingrese aquí</a>
 		</div>
+
+		@if (ViewData["Message"] != null)
+		{
+			<div class="alert  mt-3 mb-3 alert-danger" role="alert">
+				@ViewData["Message"]
+			</div>
+		}
 
 		<div class="mt-3">
 			<button type="submit" class="btn btn-custom fw-bolder">Ingresar</button>
 		</div>
 
-		<div class="mt-3 text-center">
-			<label ID="lblMensaje" EnableViewState="false" ForeColor="Red"></label>
-		</div>
 	</form>
 </div>
