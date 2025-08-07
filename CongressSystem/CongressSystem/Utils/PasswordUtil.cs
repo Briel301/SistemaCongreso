@@ -6,7 +6,7 @@ namespace CongressSystem.Utils
     public class PasswordUtil
     {
 
-        public static string GenerarContrasenaAleatoria(int longitud = 8)
+        public static string generateRandomPassword(int longitud = 8)
         {
             const string caracteres = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@$!%?&";
             var random = new System.Random();
@@ -20,7 +20,7 @@ namespace CongressSystem.Utils
             return resultado.ToString();
         }
 
-        public static string ConvertirSHA3_512(string texto)
+        public static string ConvertSHA3_512(string texto)
         {
             var sha3 = new Sha3Digest(512);
             byte[] input = Encoding.UTF8.GetBytes(texto);
