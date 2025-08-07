@@ -16,13 +16,13 @@
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\general.css'))</AssetFile>
       <Selectors><![CDATA[[]]]></Selectors>
       <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-3Ai/7H3/UzGDJ/fmEOZ5HlBfEGVcuytMjnHWjrbMF4w="}]]]></EndpointProperties>
-      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"1691"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u00223Ai/7H3/UzGDJ/fmEOZ5HlBfEGVcuytMjnHWjrbMF4w=\u0022"},{"Name":"Last-Modified","Value":"Sun, 03 Aug 2025 00:30:52 GMT"}]]]></ResponseHeaders>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"1691"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u00223Ai/7H3/UzGDJ/fmEOZ5HlBfEGVcuytMjnHWjrbMF4w=\u0022"},{"Name":"Last-Modified","Value":"Tue, 05 Aug 2025 17:16:22 GMT"}]]]></ResponseHeaders>
     </StaticWebAssetEndpoint>
     <StaticWebAssetEndpoint Include="_content/CongressSystem/css/general.wl5bi97uvi.css">
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\general.css'))</AssetFile>
       <Selectors><![CDATA[[]]]></Selectors>
       <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"wl5bi97uvi"},{"Name":"integrity","Value":"sha256-3Ai/7H3/UzGDJ/fmEOZ5HlBfEGVcuytMjnHWjrbMF4w="},{"Name":"label","Value":"_content/CongressSystem/css/general.css"}]]]></EndpointProperties>
-      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"1691"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u00223Ai/7H3/UzGDJ/fmEOZ5HlBfEGVcuytMjnHWjrbMF4w=\u0022"},{"Name":"Last-Modified","Value":"Sun, 03 Aug 2025 00:30:52 GMT"}]]]></ResponseHeaders>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"1691"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u00223Ai/7H3/UzGDJ/fmEOZ5HlBfEGVcuytMjnHWjrbMF4w=\u0022"},{"Name":"Last-Modified","Value":"Tue, 05 Aug 2025 17:16:22 GMT"}]]]></ResponseHeaders>
     </StaticWebAssetEndpoint>
     <StaticWebAssetEndpoint Include="_content/CongressSystem/css/site.b9sayid5wm.css">
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\site.css'))</AssetFile>
