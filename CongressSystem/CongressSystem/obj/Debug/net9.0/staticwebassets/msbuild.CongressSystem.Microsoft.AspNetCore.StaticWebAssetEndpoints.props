@@ -12,17 +12,17 @@
       <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-kA2t8gCuXVjXQ9sWPJep6Q/yj4k0D7kE4nrM/9xFyVs="}]]]></EndpointProperties>
       <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"1132"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022kA2t8gCuXVjXQ9sWPJep6Q/yj4k0D7kE4nrM/9xFyVs=\u0022"},{"Name":"Last-Modified","Value":"Sun, 03 Aug 2025 00:30:52 GMT"}]]]></ResponseHeaders>
     </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/CongressSystem/css/general.bd66ojee8p.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\general.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"bd66ojee8p"},{"Name":"integrity","Value":"sha256-vwmM8vNRNL0rTRHmiVrBz5VHDVveyCoL8wIRR3WUAbY="},{"Name":"label","Value":"_content/CongressSystem/css/general.css"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"2393"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022vwmM8vNRNL0rTRHmiVrBz5VHDVveyCoL8wIRR3WUAbY=\u0022"},{"Name":"Last-Modified","Value":"Thu, 07 Aug 2025 02:34:32 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
     <StaticWebAssetEndpoint Include="_content/CongressSystem/css/general.css">
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\general.css'))</AssetFile>
       <Selectors><![CDATA[[]]]></Selectors>
-      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-3Ai/7H3/UzGDJ/fmEOZ5HlBfEGVcuytMjnHWjrbMF4w="}]]]></EndpointProperties>
-      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"1691"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u00223Ai/7H3/UzGDJ/fmEOZ5HlBfEGVcuytMjnHWjrbMF4w=\u0022"},{"Name":"Last-Modified","Value":"Sun, 03 Aug 2025 00:30:52 GMT"}]]]></ResponseHeaders>
-    </StaticWebAssetEndpoint>
-    <StaticWebAssetEndpoint Include="_content/CongressSystem/css/general.wl5bi97uvi.css">
-      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\general.css'))</AssetFile>
-      <Selectors><![CDATA[[]]]></Selectors>
-      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"wl5bi97uvi"},{"Name":"integrity","Value":"sha256-3Ai/7H3/UzGDJ/fmEOZ5HlBfEGVcuytMjnHWjrbMF4w="},{"Name":"label","Value":"_content/CongressSystem/css/general.css"}]]]></EndpointProperties>
-      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"1691"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u00223Ai/7H3/UzGDJ/fmEOZ5HlBfEGVcuytMjnHWjrbMF4w=\u0022"},{"Name":"Last-Modified","Value":"Sun, 03 Aug 2025 00:30:52 GMT"}]]]></ResponseHeaders>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-vwmM8vNRNL0rTRHmiVrBz5VHDVveyCoL8wIRR3WUAbY="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"2393"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022vwmM8vNRNL0rTRHmiVrBz5VHDVveyCoL8wIRR3WUAbY=\u0022"},{"Name":"Last-Modified","Value":"Thu, 07 Aug 2025 02:34:32 GMT"}]]]></ResponseHeaders>
     </StaticWebAssetEndpoint>
     <StaticWebAssetEndpoint Include="_content/CongressSystem/css/site.b9sayid5wm.css">
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\site.css'))</AssetFile>
@@ -48,6 +48,18 @@
       <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-Jtxf9L\u002B5ITKRc1gIRl4VbUpGkRNfOBXjYTdhJD4facM="}]]]></EndpointProperties>
       <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=3600, must-revalidate"},{"Name":"Content-Length","Value":"5430"},{"Name":"Content-Type","Value":"image/x-icon"},{"Name":"ETag","Value":"\u0022Jtxf9L\u002B5ITKRc1gIRl4VbUpGkRNfOBXjYTdhJD4facM=\u0022"},{"Name":"Last-Modified","Value":"Sun, 03 Aug 2025 00:30:52 GMT"}]]]></ResponseHeaders>
     </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/CongressSystem/imagenes/Ejemplo Ticket.ccdw43miz4.png">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\imagenes\Ejemplo Ticket.png'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"ccdw43miz4"},{"Name":"integrity","Value":"sha256-jFusSei2pWl2Iq3kpC9RloN/YTlb0ehNVA6lZ5HlnE0="},{"Name":"label","Value":"_content/CongressSystem/imagenes/Ejemplo Ticket.png"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"46780"},{"Name":"Content-Type","Value":"image/png"},{"Name":"ETag","Value":"\u0022jFusSei2pWl2Iq3kpC9RloN/YTlb0ehNVA6lZ5HlnE0=\u0022"},{"Name":"Last-Modified","Value":"Thu, 07 Aug 2025 02:34:32 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/CongressSystem/imagenes/Ejemplo Ticket.png">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\imagenes\Ejemplo Ticket.png'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-jFusSei2pWl2Iq3kpC9RloN/YTlb0ehNVA6lZ5HlnE0="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=3600, must-revalidate"},{"Name":"Content-Length","Value":"46780"},{"Name":"Content-Type","Value":"image/png"},{"Name":"ETag","Value":"\u0022jFusSei2pWl2Iq3kpC9RloN/YTlb0ehNVA6lZ5HlnE0=\u0022"},{"Name":"Last-Modified","Value":"Thu, 07 Aug 2025 02:34:32 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
     <StaticWebAssetEndpoint Include="_content/CongressSystem/imagenes/EmprendeTec Blanco.eo33631s29.png">
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\imagenes\EmprendeTec Blanco.png'))</AssetFile>
       <Selectors><![CDATA[[]]]></Selectors>
@@ -71,6 +83,18 @@
       <Selectors><![CDATA[[]]]></Selectors>
       <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-13FqoxThxBGuQd\u002BEFbE3xtO5zB2kXVx1NP4KPG9HC14="}]]]></EndpointProperties>
       <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=3600, must-revalidate"},{"Name":"Content-Length","Value":"9134"},{"Name":"Content-Type","Value":"image/png"},{"Name":"ETag","Value":"\u002213FqoxThxBGuQd\u002BEFbE3xtO5zB2kXVx1NP4KPG9HC14=\u0022"},{"Name":"Last-Modified","Value":"Sun, 03 Aug 2025 00:30:52 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/CongressSystem/imagenes/EmprendeTecNegro.p3bv6urw5l.png">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\imagenes\EmprendeTecNegro.png'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"p3bv6urw5l"},{"Name":"integrity","Value":"sha256-9fcGbHIHBE1CB2\u002B/g8Z7IDg88X8vEcXKm536DF2loiA="},{"Name":"label","Value":"_content/CongressSystem/imagenes/EmprendeTecNegro.png"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"9602"},{"Name":"Content-Type","Value":"image/png"},{"Name":"ETag","Value":"\u00229fcGbHIHBE1CB2\u002B/g8Z7IDg88X8vEcXKm536DF2loiA=\u0022"},{"Name":"Last-Modified","Value":"Thu, 07 Aug 2025 02:34:32 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/CongressSystem/imagenes/EmprendeTecNegro.png">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\imagenes\EmprendeTecNegro.png'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-9fcGbHIHBE1CB2\u002B/g8Z7IDg88X8vEcXKm536DF2loiA="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=3600, must-revalidate"},{"Name":"Content-Length","Value":"9602"},{"Name":"Content-Type","Value":"image/png"},{"Name":"ETag","Value":"\u00229fcGbHIHBE1CB2\u002B/g8Z7IDg88X8vEcXKm536DF2loiA=\u0022"},{"Name":"Last-Modified","Value":"Thu, 07 Aug 2025 02:34:32 GMT"}]]]></ResponseHeaders>
     </StaticWebAssetEndpoint>
     <StaticWebAssetEndpoint Include="_content/CongressSystem/imagenes/Fondo_Congreso_1.JPG">
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\imagenes\Fondo_Congreso_1.JPG'))</AssetFile>

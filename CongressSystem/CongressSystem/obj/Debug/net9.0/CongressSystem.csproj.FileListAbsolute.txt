@@ -1194,7 +1194,6 @@ D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\obj\D
 D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\obj\Debug\net9.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
 D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\obj\Debug\net9.0\scopedcss\bundle\CongressSystem.styles.css
 D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\obj\Debug\net9.0\scopedcss\projectbundle\CongressSystem.bundle.scp.css
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\obj\Debug\net9.0\compressed\blnzcr7ojw-wl5bi97uvi.gz
 D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\obj\Debug\net9.0\compressed\uzwef0zqu4-b9sayid5wm.gz
 D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\obj\Debug\net9.0\compressed\akraj74e4v-61n19gt1b8.gz
 D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\obj\Debug\net9.0\compressed\4twdsujwt7-xtxxf3hu2r.gz
@@ -1909,3 +1908,4 @@ C:\Users\batzg\Desktop\Repo\SistemaCongreso\CongressSystem\CongressSystem\obj\De
 C:\Users\batzg\Desktop\Repo\SistemaCongreso\CongressSystem\CongressSystem\obj\Debug\net9.0\CongressSystem.pdb
 C:\Users\batzg\Desktop\Repo\SistemaCongreso\CongressSystem\CongressSystem\obj\Debug\net9.0\CongressSystem.genruntimeconfig.cache
 C:\Users\batzg\Desktop\Repo\SistemaCongreso\CongressSystem\CongressSystem\obj\Debug\net9.0\ref\CongressSystem.dll
+D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\obj\Debug\net9.0\compressed\blnzcr7ojw-bd66ojee8p.gz

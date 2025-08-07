@@ -17,12 +17,20 @@
       "PackagePath": "staticwebassets\\favicon.ico"
     },
     {
+      "Id": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\imagenes\\Ejemplo Ticket.png",
+      "PackagePath": "staticwebassets\\imagenes\\Ejemplo Ticket.png"
+    },
+    {
       "Id": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\imagenes\\EmprendeTec Blanco.png",
       "PackagePath": "staticwebassets\\imagenes\\EmprendeTec Blanco.png"
     },
     {
       "Id": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\imagenes\\EmprendeTecLogo.png",
       "PackagePath": "staticwebassets\\imagenes\\EmprendeTecLogo.png"
+    },
+    {
+      "Id": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\imagenes\\EmprendeTecNegro.png",
+      "PackagePath": "staticwebassets\\imagenes\\EmprendeTecNegro.png"
     },
     {
       "Id": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\imagenes\\Fondo_Congreso_1.JPG",
