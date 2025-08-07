@@ -5,7 +5,6 @@ using CongressSystem.Utils;
 using CongressSystem.ViewModels;
 using CongressSystem.Services;
 
-
 using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -32,7 +31,6 @@ namespace CongressSystem.Controllers
         [HttpGet]
         public IActionResult Login()
         {
-            ViewData["Message"] = null;
             if (User.Identity!.IsAuthenticated) return RedirectToAction("Index", "Home");
             return View();
         }
@@ -50,7 +48,7 @@ namespace CongressSystem.Controllers
 
             if (accountFound == null)
             {
-                ViewData["Message"] = "Credenciales incorrectas";
+                AlertUtil.SetAlert(this, "Error", "Credenciales incorrectas", "error");
                 return View(model);
             }
 
@@ -58,7 +56,7 @@ namespace CongressSystem.Controllers
 
             if (hashIngresado != accountFound.PasswordPersona)
             {
-                ViewData["Message"] = "Credenciales incorrectas";
+                AlertUtil.SetAlert(this, "Error", "Credenciales incorrectas", "error");
                 return View(model);
             }
 
@@ -105,7 +103,7 @@ namespace CongressSystem.Controllers
 
             if (ticketFound == null)
             {
-                ViewData["Message"] = "Número de ticket no válido o ya registrado";
+                AlertUtil.SetAlert(this, "¡Aviso!", "Numero de ticket no valido o ya registrado", "warning");
                 return View(model);
             }
 
@@ -130,9 +128,20 @@ namespace CongressSystem.Controllers
             return View();
         }
 
+        [HttpGet]
+        public JsonResult GetCarreras(int facultadId)
+        {
+            var carreras = _DBContext.Carreras
+                            .Where(c => c.IdFacultad == facultadId)
+                            .Select(c => new { c.IdCarrera, c.NombreCarrera })
+                            .ToList();
+
+            return Json(carreras);
+        }
+
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Record(Persona model)
+        public async Task<IActionResult> Record(RecordVM model)
         {
             try
             {
@@ -140,7 +149,7 @@ namespace CongressSystem.Controllers
 
                 if (string.IsNullOrEmpty(ticket))
                 {
-                    TempData["Message"] = "¡Ocurrió un error intente de nuevo!";
+                    AlertUtil.SetAlert(this, "¡Aviso!", "Numero de ticket no valido o ya registrado", "warning");
                     return RedirectToAction("Authentication", "Access");
                 }
 
@@ -150,21 +159,21 @@ namespace CongressSystem.Controllers
 
                 if (ticketEntity == null)
                 {
-                    ViewData["Error"] = "El código de ticket no es válido o ya fue registrado.";
+                    AlertUtil.SetAlert(this, "¡Aviso!", "Numero de ticket no valido o ya registrado", "warning");
                     return View(model);
                 }
 
                 string password = PasswordUtil.generateRandomPassword();
                 string passwordHash = PasswordUtil.ConvertSHA3_512(password);
-                model.PasswordPersona = passwordHash;
-                model.IdRol = 4;
-                model.CodigoTicket = ticketEntity.CodigoTicket;
-                model.UsuarioPersona = ticketEntity.Ticket1;
-                model.EstadoPersona = true;
+                model.oPersona.PasswordPersona = passwordHash;
+                model.oPersona.IdRol = 4;
+                model.oPersona.CodigoTicket = ticketEntity.CodigoTicket;
+                model.oPersona.UsuarioPersona = ticketEntity.Ticket1;
+                model.oPersona.EstadoPersona = true;
 
                 ticketEntity.EstadoTicket = true;
 
-                _DBContext.Personas.Add(model);
+                _DBContext.Personas.Add(model.oPersona);
                 await _DBContext.SaveChangesAsync();
 
                 HttpContext.Session.Remove("TicketIngresado");
@@ -173,11 +182,11 @@ namespace CongressSystem.Controllers
                 string path = Path.Combine(Directory.GetCurrentDirectory(), "EmailTemplates", "Credentials_Template.html");
                 string content = System.IO.File.ReadAllText(path);
 
-                string htmlBody = string.Format(content, model.NombresPersona, model.ApellidosPersona, model.UsuarioPersona, password);
+                string htmlBody = string.Format(content, model.oPersona.NombresPersona, model.oPersona.ApellidosPersona, model.oPersona.UsuarioPersona, password);
 
                 var emailDTO = new EmailDTO
                 {
-                    To = model.CorreoPersona,
+                    To = model.oPersona.CorreoPersona,
                     Subject = "Credenciales de acceso",
                     Body = htmlBody
                 };
@@ -186,28 +195,21 @@ namespace CongressSystem.Controllers
 
                 if (emailSent)
                 {
-                    TempData["Mensaje"] = "Hemos enviado un correo con sus credenciales al correo proporcionado, revise su bandeja de entrada o su carpeta spam.";
-                    TempData["TipoAlerta"] = "alert-success";
+                    AlertUtil.SetAlert(this, "¡Exito!", "Se ha enviado sus credenciales al correo proporcionado. Por favor, revise su bandeja de entrada o la carpeta de spam.", "success",true);
                 }
                 else
                 {
-                    TempData["Mensaje"] = "No se pudo enviar el correo. Inténtelo más tarde.";
-                    TempData["TipoAlerta"] = "alert-danger";
+                    AlertUtil.SetAlert(this, "¡Error!", "No se ha logrado enviarle sus credenciales, porfavor contactenos.", "error", true);
                 }
 
                 return RedirectToAction("Login", "Access");
             }
             catch
             {
-                ViewData["Message"] = "¡Ocurrió un error intenta más tarde!";
+                AlertUtil.SetAlert(this, "¡Error!", "Ocurrió un error. Por favor, inténtelo de nuevo más tarde.", "error", true);
                 return View(model);
             }
         }
-
-
-
-
-
 
     }
 }

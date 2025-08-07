@@ -106,12 +106,10 @@
 		<div class="link-register">
 			<a asp-controller="Access" asp-action="Authentication">¿No tiene usuario? Ingrese aquí</a>
 		</div>
-
-		@if (ViewData["Message"] != null)
+	
+		@if (TempData["AlertTitle"] != null)
 		{
-			<div class="alert  mt-3 mb-3 alert-danger" role="alert">
-				@ViewData["Message"]
-			</div>
+			@await Html.PartialAsync("_SweetAlert")
 		}
 
 		<div class="mt-3">

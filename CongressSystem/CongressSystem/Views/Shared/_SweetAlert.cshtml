@@ -1,0 +1,24 @@
+﻿@{
+    var title = TempData["AlertTitle"] as string ?? "Título";
+    var text = TempData["AlertText"] as string ?? "";
+    var icon = TempData["AlertIcon"] as string ?? "info";
+    var showConfirmButton = TempData["ShowConfirmButton"] as bool? ?? false;
+    var confirmButtonText = TempData["ConfirmButtonText"] as string ?? "OK";
+    var timer = TempData["AlertTimer"] as int? ?? 3000;
+}
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+    Swal.fire({
+        title: '@title',
+        text: '@text',
+        icon: '@icon',
+        showConfirmButton: @showConfirmButton.ToString().ToLower(),
+        confirmButtonText: '@confirmButtonText',
+    @if (!showConfirmButton)
+    {
+        <text>timer: @timer, timerProgressBar: true,</text>
+    }
+    });
+</script>

@@ -32,11 +32,9 @@
 			</div>
 		</div>
 
-		@if (ViewData["Message"] != null)
+		@if (TempData["AlertTitle"] != null)
 		{
-			<div class="alert  mt-3 mb-3 alert-danger" role="alert">
-				@ViewData["Message"]
-			</div>
+			@await Html.PartialAsync("_SweetAlert")
 		}
 
 		<div class="row mt-3">

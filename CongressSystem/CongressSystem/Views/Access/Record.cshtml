@@ -1,4 +1,4 @@
-﻿@model CongressSystem.Models.Persona;
+﻿@model CongressSystem.ViewModels.RecordVM;
 @{
 	ViewData["Title"] = "Login";
 	Layout = "~/Views/Shared/_LayoutAccess.cshtml";
@@ -15,19 +15,20 @@
 			Registro
 		</div>
 	</div>
-	<form>
+
+	<form asp-controller="Access" asp-action="Record" method="post">
 		<div class="row my-2">
 			<div class="col-md-6">
 				<div class="form-group">
-					<label class="fw-bold labelCustom mb-2">Carnet</label>
-					<input class="form-control form-control-lg labelCustom" /> <!--Para ingresar Carnet-->
+					<label class="fw-bold labelCustom mb-2">Carné:</label>
+					<input class="form-control form-control-lg labelCustom" type="text" asp-for="oPersona.CarnePersona" required /> <!--Para ingresar Carnet-->
 				</div>
 			</div>
 			<div class="col-md-6">
 				<div class="form-group">
 					<label class="fw-bold labelCustom mb-2">Correo Electrónico <strong
 							class="text-danger fw-bold">*</strong></label>
-					<input class="form-control form-control-lg labelCustom" /> <!--Para ingresar Correo-->
+					<input class="form-control form-control-lg labelCustom" type="email" asp-for="oPersona.CorreoPersona" /> <!--Para ingresar Correo-->
 				</div>
 			</div>
 		</div>
@@ -35,7 +36,7 @@
 			<div class="col-md-12">
 				<div class="form-group">
 					<label class="fw-bold labelCustom mb-2">Nombre (s) <strong class="text-danger fw-bold">*</strong></label>
-					<input class="form-control form-control-lg labelCustom" /> <!--Para ingresar Correo-->
+					<input class="form-control form-control-lg labelCustom" type="text" asp-for="oPersona.NombresPersona" /> <!--Para ingresar nombres-->
 				</div>
 			</div>
 		</div>
@@ -43,7 +44,7 @@
 			<div class="col-md-12">
 				<div class="form-group">
 					<label class="fw-bold labelCustom mb-2">Apellido (s) <strong class="text-danger fw-bold">*</strong></label>
-					<input class="form-control form-control-lg labelCustom" /> <!--Para ingresar Apellidos-->
+					<input class="form-control form-control-lg labelCustom" type="text" asp-for="oPersona.ApellidosPersona" /> <!--Para ingresar Apellidos-->
 				</div>
 			</div>
 		</div>
@@ -51,18 +52,16 @@
 			<div class="col-md-6">
 				<div class="form-group">
 					<label class="fw-bold labelCustom mb-2">Facultad <strong class="text-danger fw-bold">*</strong></label>
-					<select class="form-select form-control-lg labelCustom selectCustom" aria-label="Default select example">
-						<!--Para seleccionar Facultad-->
-						<option selected>Seleccione facultad:</option>
+					<select class="form-select form-control-lg labelCustom selectCustom" id="facultadSelect" asp-for="idFacu" asp-items="ViewBag.Facultades" required>
+						<option value="">Seleccione una facultad</option>
 					</select>
 				</div>
 			</div>
 			<div class="col-md-6">
 				<div class="form-group">
 					<label class="fw-bold labelCustom mb-2">Carrera <strong class="text-danger fw-bold">*</strong></label>
-					<select class="form-select form-control-lg labelCustom selectCustom" aria-label="Default select example">
-						<!--Para seleccionar Carrera-->
-						<option selected>Seleccione carrera:</option>
+					<select class="form-select form-control-lg labelCustom selectCustom" id="carreraSelect" asp-for="oPersona.IdCarrera" required>
+						<option value="">Seleccione una carrera</option>
 					</select>
 				</div>
 			</div>
@@ -74,8 +73,42 @@
 		</div>
 		<div class="row mt-3">
 			<div class="col-md-12 text-center fw-bold">
-				<a class="botonLogin" style="">Registrarse</a> <!--Boton Registrarse-->
+				<button class="botonLogin" type="submit">Registrarse</button>
 			</div>
 		</div>
+
+		@if (TempData["AlertTitle"] != null)
+		{
+			@await Html.PartialAsync("_SweetAlert")
+		}
 	</form>
 </div>
+
+
+
+<script>
+	document.getElementById('facultadSelect').addEventListener('change', function() {
+		var facultadId = this.value;
+		var carreraSelect = document.getElementById('carreraSelect');
+
+		if (!facultadId) {
+			carreraSelect.innerHTML = '<option value="">Seleccione una carrera</option>';
+			return;
+		}
+
+		fetch('@Url.Action("GetCarreras", "Access")?facultadId=' + facultadId)
+			.then(response => response.json())
+			.then(data => {
+				carreraSelect.innerHTML = '<option value="">Seleccione una carrera</option>';
+				data.forEach(function(carrera) {
+					var option = document.createElement('option');
+					option.value = carrera.idCarrera;
+					option.text = carrera.nombreCarrera;
+					carreraSelect.appendChild(option);
+				});
+			})
+			.catch(error => {
+				console.error('Error al cargar carreras:', error);
+			});
+	});
+</script>
