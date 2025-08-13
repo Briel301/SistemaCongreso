@@ -636,3 +636,4 @@ D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\obj\D
 D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\obj\Debug\net9.0\CongressSystem.pdb
 D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\obj\Debug\net9.0\CongressSystem.genruntimeconfig.cache
 D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\obj\Debug\net9.0\ref\CongressSystem.dll
+D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\obj\Debug\net9.0\staticwebassets.upToDateCheck.txt

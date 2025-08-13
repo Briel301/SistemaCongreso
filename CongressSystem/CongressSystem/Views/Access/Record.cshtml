@@ -99,7 +99,7 @@
 		fetch('@Url.Action("GetCarreras", "Access")?facultadId=' + facultadId)
 			.then(response => response.json())
 			.then(data => {
-				carreraSelect.innerHTML = '<option value="">Seleccione una carrera</option>';
+				carreraSelect.innerHTML = '<option value="" disabled selected>Seleccione una carrera</option>';
 				data.forEach(function(carrera) {
 					var option = document.createElement('option');
 					option.value = carrera.idCarrera;

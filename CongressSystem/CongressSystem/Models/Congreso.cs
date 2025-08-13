@@ -32,4 +32,6 @@ public partial class Congreso
     public virtual ICollection<Exposicion> Exposicions { get; set; } = new List<Exposicion>();
 
     public virtual Ciclo IdCicloNavigation { get; set; } = null!;
+
+    public virtual ICollection<Ticket> Tickets { get; set; } = new List<Ticket>();
 }

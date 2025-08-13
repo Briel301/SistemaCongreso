@@ -12,4 +12,6 @@ public partial class Jornadum
     public bool EstadoJornada { get; set; }
 
     public virtual ICollection<Pensum> Pensums { get; set; } = new List<Pensum>();
+
+    public virtual ICollection<Persona> Personas { get; set; } = new List<Persona>();
 }

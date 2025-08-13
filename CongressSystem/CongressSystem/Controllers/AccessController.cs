@@ -97,9 +97,12 @@ namespace CongressSystem.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Authentication(AuthenticationVM model)
         {
-            var ticketFound = await _DBContext.Tickets      
-                .Where(t => t.Ticket1 == model.Ticket && t.EstadoTicket == false)
-                .FirstOrDefaultAsync();
+            var ticketFound = await _DBContext.Tickets
+            .Include(t => t.IdCongresoNavigation)
+            .Where(t => t.Ticket1 == model.Ticket
+                && !t.EstadoTicket
+                && t.IdCongresoNavigation.EstadoCongreso)
+            .FirstOrDefaultAsync();
 
             if (ticketFound == null)
             {
@@ -155,8 +158,8 @@ namespace CongressSystem.Controllers
                 }
 
                 var ticketEntity = await _DBContext.Tickets
-                    .Where(t => t.Ticket1 == ticket && !t.EstadoTicket)
-                    .FirstOrDefaultAsync();
+                     .Where(t => t.Ticket1 == ticket && !t.EstadoTicket && t.IdCongresoNavigation.EstadoCongreso)
+                     .FirstOrDefaultAsync();
 
                 if (ticketEntity == null)
                 {
@@ -174,7 +177,7 @@ namespace CongressSystem.Controllers
 
                 //Actualizacion datos del ticket fechaVenta = fechaRegistro
                 ticketEntity.EstadoTicket = true;
-                ticketEntity.FechaVenta = DateTime.Now;
+                ticketEntity.FechaRegistro = DateTime.Now;
                 
 
                 _DBContext.Personas.Add(model.oPersona);

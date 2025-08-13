@@ -51,13 +51,15 @@ public partial class CongressSystemContext : DbContext
 
     public virtual DbSet<Ticket> Tickets { get; set; }
 
-    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder){}
+    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder) { }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.UseCollation("SQL_Latin1_General_CP1_CI_AS");
+
         modelBuilder.Entity<Abreviatura>(entity =>
         {
-            entity.HasKey(e => e.CodigoAbreviatura).HasName("PK__Abreviat__A2DA28B786253D9E");
+            entity.HasKey(e => e.CodigoAbreviatura).HasName("PK__Abreviat__A2DA28B795469009");
 
             entity.ToTable("Abreviatura");
 
@@ -69,7 +71,7 @@ public partial class CongressSystemContext : DbContext
 
         modelBuilder.Entity<AsignacionCurso>(entity =>
         {
-            entity.HasKey(e => e.IdAsignacion).HasName("PK__Asignaci__C3F7F966787980FB");
+            entity.HasKey(e => e.IdAsignacion).HasName("PK__Asignaci__C3F7F96686E8F375");
 
             entity.ToTable("Asignacion_Curso");
 
@@ -81,22 +83,22 @@ public partial class CongressSystemContext : DbContext
             entity.HasOne(d => d.CodigoPersonaNavigation).WithMany(p => p.AsignacionCursos)
                 .HasForeignKey(d => d.CodigoPersona)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__Asignacio__codig__6A30C649");
+                .HasConstraintName("FK__Asignacio__codig__5812160E");
 
             entity.HasOne(d => d.IdCicloNavigation).WithMany(p => p.AsignacionCursos)
                 .HasForeignKey(d => d.IdCiclo)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__Asignacio__id_ci__75A278F5");
+                .HasConstraintName("FK__Asignacio__id_ci__59063A47");
 
             entity.HasOne(d => d.IdDetallePensumNavigation).WithMany(p => p.AsignacionCursos)
                 .HasForeignKey(d => d.IdDetallePensum)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__Asignacio__id_de__72C60C4A");
+                .HasConstraintName("FK__Asignacio__id_de__59FA5E80");
         });
 
         modelBuilder.Entity<Asistencium>(entity =>
         {
-            entity.HasKey(e => e.CodigoAsistencia).HasName("PK__Asistenc__8AAAAF06DE188986");
+            entity.HasKey(e => e.CodigoAsistencia).HasName("PK__Asistenc__8AAAAF06FB39BD96");
 
             entity.Property(e => e.CodigoAsistencia).HasColumnName("codigo_asistencia");
             entity.Property(e => e.CodigoExpoCarrera).HasColumnName("codigo_expo_carrera");
@@ -109,17 +111,17 @@ public partial class CongressSystemContext : DbContext
             entity.HasOne(d => d.CodigoExpoCarreraNavigation).WithMany(p => p.Asistencia)
                 .HasForeignKey(d => d.CodigoExpoCarrera)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__Asistenci__codig__7C4F7684");
+                .HasConstraintName("FK__Asistenci__codig__5BE2A6F2");
 
             entity.HasOne(d => d.CodigoPersonaNavigation).WithMany(p => p.Asistencia)
                 .HasForeignKey(d => d.CodigoPersona)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__Asistenci__codig__7B5B524B");
+                .HasConstraintName("FK__Asistenci__codig__5AEE82B9");
         });
 
         modelBuilder.Entity<Carrera>(entity =>
         {
-            entity.HasKey(e => e.IdCarrera).HasName("PK__Carrera__82525F26DE9A3C3D");
+            entity.HasKey(e => e.IdCarrera).HasName("PK__Carrera__82525F262C7E79C6");
 
             entity.ToTable("Carrera");
 
@@ -133,12 +135,12 @@ public partial class CongressSystemContext : DbContext
             entity.HasOne(d => d.IdFacultadNavigation).WithMany(p => p.Carreras)
                 .HasForeignKey(d => d.IdFacultad)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__Carrera__id_facu__70DDC3D8");
+                .HasConstraintName("FK__Carrera__id_facu__5CD6CB2B");
         });
 
         modelBuilder.Entity<Ciclo>(entity =>
         {
-            entity.HasKey(e => e.IdCiclo).HasName("PK__Ciclo__A78E2FA322763BAF");
+            entity.HasKey(e => e.IdCiclo).HasName("PK__Ciclo__A78E2FA3AB1E1E05");
 
             entity.ToTable("Ciclo");
 
@@ -151,7 +153,7 @@ public partial class CongressSystemContext : DbContext
 
         modelBuilder.Entity<Congresistum>(entity =>
         {
-            entity.HasKey(e => e.CodigoCongresista).HasName("PK__Congresi__89F56E683C4713BA");
+            entity.HasKey(e => e.CodigoCongresista).HasName("PK__Congresi__89F56E6807CE9839");
 
             entity.Property(e => e.CodigoCongresista).HasColumnName("codigo_congresista");
             entity.Property(e => e.BiografiaCongresista).HasColumnName("biografia_congresista");
@@ -170,12 +172,12 @@ public partial class CongressSystemContext : DbContext
             entity.HasOne(d => d.CodigoAbreviaturaNavigation).WithMany(p => p.Congresista)
                 .HasForeignKey(d => d.CodigoAbreviatura)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__Congresis__codig__787EE5A0");
+                .HasConstraintName("FK__Congresis__codig__5DCAEF64");
         });
 
         modelBuilder.Entity<Congreso>(entity =>
         {
-            entity.HasKey(e => e.IdCongreso).HasName("PK__Congreso__E55C334DFBDE2E32");
+            entity.HasKey(e => e.IdCongreso).HasName("PK__Congreso__E55C334DCFB1C568");
 
             entity.ToTable("Congreso");
 
@@ -211,12 +213,12 @@ public partial class CongressSystemContext : DbContext
             entity.HasOne(d => d.IdCicloNavigation).WithMany(p => p.Congresos)
                 .HasForeignKey(d => d.IdCiclo)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__Congreso__id_cic__74AE54BC");
+                .HasConstraintName("FK__Congreso__id_cic__5EBF139D");
         });
 
         modelBuilder.Entity<Curso>(entity =>
         {
-            entity.HasKey(e => e.IdCurso).HasName("PK__Curso__5D3F75022434E5D4");
+            entity.HasKey(e => e.IdCurso).HasName("PK__Curso__5D3F7502FAF9C6DF");
 
             entity.ToTable("Curso");
 
@@ -229,7 +231,7 @@ public partial class CongressSystemContext : DbContext
 
         modelBuilder.Entity<DetallePensum>(entity =>
         {
-            entity.HasKey(e => e.IdDetallePensum).HasName("PK__Detalle___C809F1EFE4986FCF");
+            entity.HasKey(e => e.IdDetallePensum).HasName("PK__Detalle___C809F1EF5141B785");
 
             entity.ToTable("Detalle_Pensum");
 
@@ -241,17 +243,17 @@ public partial class CongressSystemContext : DbContext
             entity.HasOne(d => d.IdCursoNavigation).WithMany(p => p.DetallePensums)
                 .HasForeignKey(d => d.IdCurso)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__Detalle_P__id_cu__71D1E811");
+                .HasConstraintName("FK__Detalle_P__id_cu__5FB337D6");
 
             entity.HasOne(d => d.IdPensumNavigation).WithMany(p => p.DetallePensums)
                 .HasForeignKey(d => d.IdPensum)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__Detalle_P__id_pe__6E01572D");
+                .HasConstraintName("FK__Detalle_P__id_pe__60A75C0F");
         });
 
         modelBuilder.Entity<Exposicion>(entity =>
         {
-            entity.HasKey(e => e.CodigoExposicion).HasName("PK__Exposici__62726B25EC236C40");
+            entity.HasKey(e => e.CodigoExposicion).HasName("PK__Exposici__62726B255A39F721");
 
             entity.ToTable("Exposicion");
 
@@ -272,17 +274,17 @@ public partial class CongressSystemContext : DbContext
             entity.HasOne(d => d.CodigoCongresistaNavigation).WithMany(p => p.Exposicions)
                 .HasForeignKey(d => d.CodigoCongresista)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__Exposicio__codig__778AC167");
+                .HasConstraintName("FK__Exposicio__codig__619B8048");
 
             entity.HasOne(d => d.IdCongresoNavigation).WithMany(p => p.Exposicions)
                 .HasForeignKey(d => d.IdCongreso)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__Exposicio__id_co__73BA3083");
+                .HasConstraintName("FK__Exposicio__id_co__628FA481");
         });
 
         modelBuilder.Entity<ExposicionCarrera>(entity =>
         {
-            entity.HasKey(e => e.CodigoExpoCarrera).HasName("PK__Exposici__71AAF1542156C5EB");
+            entity.HasKey(e => e.CodigoExpoCarrera).HasName("PK__Exposici__71AAF154994FF7B6");
 
             entity.ToTable("ExposicionCarrera");
 
@@ -294,17 +296,17 @@ public partial class CongressSystemContext : DbContext
             entity.HasOne(d => d.CodigoExposicionNavigation).WithMany(p => p.ExposicionCarreras)
                 .HasForeignKey(d => d.CodigoExposicion)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__Exposicio__codig__76969D2E");
+                .HasConstraintName("FK__Exposicio__codig__6383C8BA");
 
             entity.HasOne(d => d.IdCarreraNavigation).WithMany(p => p.ExposicionCarreras)
                 .HasForeignKey(d => d.IdCarrera)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__Exposicio__id_ca__6D0D32F4");
+                .HasConstraintName("FK__Exposicio__id_ca__6477ECF3");
         });
 
         modelBuilder.Entity<Facultad>(entity =>
         {
-            entity.HasKey(e => e.IdFacultad).HasName("PK__Facultad__B583ABCE70B30C57");
+            entity.HasKey(e => e.IdFacultad).HasName("PK__Facultad__B583ABCEDB2B806B");
 
             entity.ToTable("Facultad");
 
@@ -317,7 +319,7 @@ public partial class CongressSystemContext : DbContext
 
         modelBuilder.Entity<Jornadum>(entity =>
         {
-            entity.HasKey(e => e.IdJornada).HasName("PK__Jornada__6BD46D1ABB47A6AB");
+            entity.HasKey(e => e.IdJornada).HasName("PK__Jornada__6BD46D1A6A595B14");
 
             entity.Property(e => e.IdJornada).HasColumnName("id_jornada");
             entity.Property(e => e.EstadoJornada).HasColumnName("estado_jornada");
@@ -328,7 +330,7 @@ public partial class CongressSystemContext : DbContext
 
         modelBuilder.Entity<Pensum>(entity =>
         {
-            entity.HasKey(e => e.IdPensum).HasName("PK__Pensum__440A69643163744C");
+            entity.HasKey(e => e.IdPensum).HasName("PK__Pensum__440A696449BE9867");
 
             entity.ToTable("Pensum");
 
@@ -344,22 +346,22 @@ public partial class CongressSystemContext : DbContext
             entity.HasOne(d => d.IdCarreraNavigation).WithMany(p => p.Pensums)
                 .HasForeignKey(d => d.IdCarrera)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__Pensum__id_carre__6B24EA82");
+                .HasConstraintName("FK__Pensum__id_carre__656C112C");
 
             entity.HasOne(d => d.IdJornadaNavigation).WithMany(p => p.Pensums)
                 .HasForeignKey(d => d.IdJornada)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__Pensum__id_jorna__6EF57B66");
+                .HasConstraintName("FK__Pensum__id_jorna__66603565");
 
             entity.HasOne(d => d.IdSemestreNavigation).WithMany(p => p.Pensums)
                 .HasForeignKey(d => d.IdSemestre)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__Pensum__id_semes__6FE99F9F");
+                .HasConstraintName("FK__Pensum__id_semes__6754599E");
         });
 
         modelBuilder.Entity<Persona>(entity =>
         {
-            entity.HasKey(e => e.CodigoPersona).HasName("PK__Persona__CD2887CA41F3C186");
+            entity.HasKey(e => e.CodigoPersona).HasName("PK__Persona__CD2887CA34D1FC84");
 
             entity.ToTable("Persona");
 
@@ -376,6 +378,7 @@ public partial class CongressSystemContext : DbContext
                 .HasColumnName("correo_persona");
             entity.Property(e => e.EstadoPersona).HasColumnName("estado_persona");
             entity.Property(e => e.IdCarrera).HasColumnName("id_carrera");
+            entity.Property(e => e.IdJornada).HasColumnName("id_jornada");
             entity.Property(e => e.IdRol).HasColumnName("id_rol");
             entity.Property(e => e.NombresPersona)
                 .HasMaxLength(50)
@@ -394,18 +397,21 @@ public partial class CongressSystemContext : DbContext
 
             entity.HasOne(d => d.IdCarreraNavigation).WithMany(p => p.Personas)
                 .HasForeignKey(d => d.IdCarrera)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__Persona__id_carr__6C190EBB");
+                .HasConstraintName("FK__Persona__id_carr__693CA210");
+
+            entity.HasOne(d => d.IdJornadaNavigation).WithMany(p => p.Personas)
+                .HasForeignKey(d => d.IdJornada)
+                .HasConstraintName("FK_Persona_Jornada");
 
             entity.HasOne(d => d.IdRolNavigation).WithMany(p => p.Personas)
                 .HasForeignKey(d => d.IdRol)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__Persona__id_rol__693CA210");
+                .HasConstraintName("FK__Persona__id_rol__6A30C649");
         });
 
         modelBuilder.Entity<Rol>(entity =>
         {
-            entity.HasKey(e => e.IdRol).HasName("PK__Rol__6ABCB5E0856FFAA8");
+            entity.HasKey(e => e.IdRol).HasName("PK__Rol__6ABCB5E0DB031DAC");
 
             entity.ToTable("Rol");
 
@@ -417,7 +423,7 @@ public partial class CongressSystemContext : DbContext
 
         modelBuilder.Entity<Semestre>(entity =>
         {
-            entity.HasKey(e => e.IdSemestre).HasName("PK__Semestre__B9A534AF0D7A9635");
+            entity.HasKey(e => e.IdSemestre).HasName("PK__Semestre__B9A534AF18181F03");
 
             entity.ToTable("Semestre");
 
@@ -430,18 +436,23 @@ public partial class CongressSystemContext : DbContext
 
         modelBuilder.Entity<Ticket>(entity =>
         {
-            entity.HasKey(e => e.CodigoTicket).HasName("PK__Ticket__4FFCECF7593548A7");
+            entity.HasKey(e => e.CodigoTicket).HasName("PK__Ticket__4FFCECF7ADDF3AA2");
 
             entity.ToTable("Ticket");
 
             entity.Property(e => e.CodigoTicket).HasColumnName("codigo_ticket");
             entity.Property(e => e.EstadoTicket).HasColumnName("estado_ticket");
-            entity.Property(e => e.FechaVenta)
+            entity.Property(e => e.FechaRegistro)
                 .HasColumnType("datetime")
-                .HasColumnName("fecha_venta");
+                .HasColumnName("fecha_registro");
+            entity.Property(e => e.IdCongreso).HasColumnName("id_congreso");
             entity.Property(e => e.Ticket1)
                 .HasMaxLength(15)
                 .HasColumnName("ticket");
+
+            entity.HasOne(d => d.IdCongresoNavigation).WithMany(p => p.Tickets)
+                .HasForeignKey(d => d.IdCongreso)
+                .HasConstraintName("FK_Ticket_Congreso");
         });
 
         OnModelCreatingPartial(modelBuilder);
