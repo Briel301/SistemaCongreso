@@ -53,7 +53,7 @@
 				<div class="form-group">
 					<label class="fw-bold labelCustom mb-2">Facultad <strong class="text-danger fw-bold">*</strong></label>
 					<select class="form-select form-control-lg labelCustom selectCustom" id="facultadSelect" asp-for="idFacu" asp-items="ViewBag.Facultades" required>
-						<option value="">Seleccione una facultad</option>
+						<option value="" disabled selected>Seleccione una facultad</option>
 					</select>
 				</div>
 			</div>
@@ -61,7 +61,7 @@
 				<div class="form-group">
 					<label class="fw-bold labelCustom mb-2">Carrera <strong class="text-danger fw-bold">*</strong></label>
 					<select class="form-select form-control-lg labelCustom selectCustom" id="carreraSelect" asp-for="oPersona.IdCarrera" required>
-						<option value="">Seleccione una carrera</option>
+						<option value="" disabled selected>Seleccione una carrera</option>
 					</select>
 				</div>
 			</div>

@@ -630,7 +630,6 @@ D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\obj\D
 D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\obj\Debug\net9.0\staticwebassets\msbuild.buildMultiTargeting.CongressSystem.props
 D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\obj\Debug\net9.0\staticwebassets\msbuild.buildTransitive.CongressSystem.props
 D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\obj\Debug\net9.0\staticwebassets.pack.json
-D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\obj\Debug\net9.0\staticwebassets.upToDateCheck.txt
 D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\obj\Debug\net9.0\Congress.0E173BF4.Up2Date
 D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\obj\Debug\net9.0\CongressSystem.dll
 D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\obj\Debug\net9.0\refint\CongressSystem.dll

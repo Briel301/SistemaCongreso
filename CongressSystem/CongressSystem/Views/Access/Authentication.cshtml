@@ -3,73 +3,134 @@
 	ViewData["Title"] = "Login";
 	Layout = "~/Views/Shared/_LayoutAccess.cshtml";
 }
-<div class="container bg-white p-5 rounded-4 shadow record-container">
-	<div class="row">
-		<div class="col-md-12 text-center">
-			<img src="~/imagenes/EmprendeTecNegro.png" style="width:150px;" />
-		</div>
-	</div>
-	<div class="row text-center">
-		<div class="col-md-12 fs-1 fw-bold">
-			Autenticación
-		</div>
-	</div>
 
-	<form asp-controller="Access" asp-action="Authentication" method="post">
+<style>
+    body {
+        background-color: #f7f9fc;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
 
-		@Html.AntiForgeryToken()
+    .form-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 20px;
+    }
 
-		<div class="row my-2">
-			<div class="col-md-12">
-				<div class="form-group">
-					<label class="fw-bold labelCustom mb-2">Ingrese un ticket válido</label>
-					<div class="input-group mb-3">
-						<input type="text" class="form-control" asp-for="Ticket">
-						<button class="btn btn-outline-secondary border-black" data-bs-toggle="modal" data-bs-target="#modalInfo"
-							type="button" id="button-addon2">i</button>
-					</div>
-				</div>
-			</div>
-		</div>
+    .form-container {
+        background-color: #fff;
+        border-radius: 20px;
+        padding: 40px;
+        max-width: 500px;
+        width: 100%;
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+        text-align: center;
+    }
 
-		@if (TempData["AlertTitle"] != null)
-		{
-			@await Html.PartialAsync("_SweetAlert")
-		}
+        .form-container img {
+            width: 200px;
+            margin-bottom: 20px;
+        }
 
-		<div class="row mt-3">
-			<div class="col-md-12 text-center fw-bold">
-				<button type="submit" class="botonLogin">Auntenticar</button>
-			</div>
-		</div>
-	</form>
+        .form-container h2 {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 30px;
+            color: #000;
+        }
+
+    .input-container {
+        position: relative;
+        display: flex;
+        align-items: center;
+        border: 2px solid #2f324f;
+        border-radius: 12px;
+        padding: 14px 18px;
+        background-color: white;
+        margin-bottom: 20px;
+    }
+
+        .input-container input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 1.4rem;
+            background-color: transparent;
+        }
+
+    .icon-info {
+        cursor: pointer;
+        font-size: 1.4rem;
+        margin-left: 10px;
+        color: #2f324f;
+    }
+
+    .login-btn {
+        width: 100%;
+        padding: 18px;
+        border: none;
+        border-radius: 100px;
+        background-color: #2f324f;
+        color: white;
+        font-size: 1.4rem;
+        font-weight: bold;
+        transition: background-color 0.3s ease;
+    }
+
+        .login-btn:hover {
+            background-color: #444766;
+        }
+
+    .text-danger {
+        font-size: 1rem;
+        margin-top: 5px;
+        display: block;
+        text-align: left;
+    }
+</style>
+
+<div class="form-wrapper">
+    <div class="form-container">
+        <img src="~/imagenes/EmprendeTecNegro.png" alt="Emprendetec Logo" class="logo" />
+        <h2>Autenticación</h2>
+
+        <form asp-controller="Access" asp-action="Authentication" method="post">
+
+            @Html.AntiForgeryToken()
+
+            <div class="input-container">
+                <input asp-for="Ticket" type="text" class="form-control" placeholder="Ingrese su Ticket" />
+                <span class="icon-info" data-bs-toggle="modal" data-bs-target="#infoModal">&#9432;</span>
+            </div>
+            <a asp-controller="Access" asp-action="Record" class="text-danger"></a>
+
+            <button type="submit" class="login-btn">Autenticar</button>
+
+            @if (TempData["AlertTitle"] != null)
+            {
+                @await Html.PartialAsync("_SweetAlert")
+            }
+
+        </form>
+    </div>
 </div>
 
 <!-- Modal -->
-<div class="modal fade" id="modalInfo" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-	<div class="modal-dialog">
-		<div class="modal-content">
-			<div class="modal-header">
-				<h1 class="modal-title fs-5" id="exampleModalLabel">¿Dónde ubicar mi Ticket?</h1>
-				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-			</div>
-			<div class="modal-body">
-				<div class="container">
-					<div class="row my-2">
-						<div class="col-md-12">
-							<img class="w-100" src="~/imagenes/Ejemplo Ticket.png" />
-						</div>
-					</div>
-					<div class="row my-2">
-						<div class="col-md-12">
-							<p>El número de tu ticket está ubicado en la parte frontal, no lo confundas con el correlativo!</p>
-						</div>
-					</div>
-				</div>
-				<div class="modal-footer">
-					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
-				</div>
-			</div>
-		</div>
-	</div>
+<div class="modal fade" id="infoModal" tabindex="-1" aria-labelledby="infoModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="infoModalLabel">¿Dónde encuentro el número de mi ticket?</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                <img src="~/imagenes/Ejemplo Ticket.png" alt="Ejemplo ticket" width="100%">
+                Tu número de ticket está en el correo de confirmación o en el ticket físico entregado al registrarte.
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
 </div>

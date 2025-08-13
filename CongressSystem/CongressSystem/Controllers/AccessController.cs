@@ -43,7 +43,7 @@ namespace CongressSystem.Controllers
 
             var accountFound = await _DBContext.Personas
                 .Include(r => r.IdRolNavigation)
-                .Where(c => c.UsuarioPersona == model.Usuario && c.EstadoPersona == true)
+                .Where(c => c.UsuarioPersona == model.Usuario && c.EstadoPersona)
                 .FirstOrDefaultAsync();
 
             if (accountFound == null)
@@ -110,6 +110,7 @@ namespace CongressSystem.Controllers
             HttpContext.Session.SetString("CodigoValido", "true");
             HttpContext.Session.SetString("TicketIngresado", ticketFound.Ticket1);
 
+            AlertUtil.SetAlert(this, "¡Exito!", "Numero de ticket valido", "success", timer:1500);
             return RedirectToAction("Record", "Access");
         }
 
@@ -122,7 +123,7 @@ namespace CongressSystem.Controllers
 
             HttpContext.Session.Remove("CodigoValido");
 
-            var facultades = _DBContext.Facultads.Where(f => f.EstadoFacultad == true).ToList();
+            var facultades = _DBContext.Facultads.Where(f => f.EstadoFacultad).ToList();
             ViewBag.Facultades = new SelectList(facultades, "IdFacultad", "NombreFacultad");
 
             return View();
@@ -154,13 +155,13 @@ namespace CongressSystem.Controllers
                 }
 
                 var ticketEntity = await _DBContext.Tickets
-                    .Where(t => t.Ticket1 == ticket && t.EstadoTicket == false)
+                    .Where(t => t.Ticket1 == ticket && !t.EstadoTicket)
                     .FirstOrDefaultAsync();
 
                 if (ticketEntity == null)
                 {
                     AlertUtil.SetAlert(this, "¡Aviso!", "Numero de ticket no valido o ya registrado", "warning");
-                    return View(model);
+                    return RedirectToAction("Authentication", "Access");
                 }
 
                 string password = PasswordUtil.generateRandomPassword();
@@ -171,7 +172,10 @@ namespace CongressSystem.Controllers
                 model.oPersona.UsuarioPersona = ticketEntity.Ticket1;
                 model.oPersona.EstadoPersona = true;
 
+                //Actualizacion datos del ticket fechaVenta = fechaRegistro
                 ticketEntity.EstadoTicket = true;
+                ticketEntity.FechaVenta = DateTime.Now;
+                
 
                 _DBContext.Personas.Add(model.oPersona);
                 await _DBContext.SaveChangesAsync();
