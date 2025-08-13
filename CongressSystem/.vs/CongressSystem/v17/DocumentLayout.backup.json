@@ -1,26 +1,37 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "F:\\Programacion III\\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\\CongressSystem\\",
+  "WorkspaceRootPath": "C:\\Users\\VICTUS\\Desktop\\Congreso web\\SistemaCongreso\\CongressSystem\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|f:\\programacion iii\\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\\congresssystem\\congresssystem\\views\\ciclos\\lista.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|solutionrelative:congresssystem\\views\\ciclos\\lista.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|c:\\users\\victus\\desktop\\congreso web\\sistemacongreso\\congresssystem\\congresssystem\\views\\carrera\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|solutionrelative:congresssystem\\views\\carrera\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|f:\\programacion iii\\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\\congresssystem\\congresssystem\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|c:\\users\\victus\\desktop\\congreso web\\sistemacongreso\\congresssystem\\congresssystem\\views\\carrera\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|solutionrelative:congresssystem\\views\\carrera\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|c:\\users\\victus\\desktop\\congreso web\\sistemacongreso\\congresssystem\\congresssystem\\models\\carrera.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|solutionrelative:congresssystem\\models\\carrera.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|c:\\users\\victus\\desktop\\congreso web\\sistemacongreso\\congresssystem\\congresssystem\\views\\carrera\\carrera.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|solutionrelative:congresssystem\\views\\carrera\\carrera.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|c:\\users\\victus\\desktop\\congreso web\\sistemacongreso\\congresssystem\\congresssystem\\controllers\\carreracontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|solutionrelative:congresssystem\\controllers\\carreracontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|c:\\users\\victus\\desktop\\congreso web\\sistemacongreso\\congresssystem\\congresssystem\\views\\access\\record.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|solutionrelative:congresssystem\\views\\access\\record.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|F:\\Programacion III\\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\\.gitignore||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|c:\\users\\victus\\desktop\\congreso web\\sistemacongreso\\congresssystem\\congresssystem\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|solutionrelative:congresssystem\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|f:\\programacion iii\\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\\congresssystem\\congresssystem\\views\\ciclos\\nuevo.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|solutionrelative:congresssystem\\views\\ciclos\\nuevo.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|f:\\programacion iii\\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\\congresssystem\\congresssystem\\controllers\\ciclocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|solutionrelative:congresssystem\\controllers\\ciclocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|f:\\programacion iii\\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\\congresssystem\\congresssystem\\views\\ciclos\\editar.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|solutionrelative:congresssystem\\views\\ciclos\\editar.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     }
   ],
   "DocumentGroupContainers": [
@@ -30,68 +41,105 @@
       "DocumentGroups": [
         {
           "DockedWidth": 73,
-          "SelectedChildIndex": 4,
+          "SelectedChildIndex": 2,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "_Layout.cshtml",
-              "DocumentMoniker": "F:\\Programacion III\\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\\CongressSystem\\CongressSystem\\Views\\Shared\\_Layout.cshtml",
-              "RelativeDocumentMoniker": "CongressSystem\\Views\\Shared\\_Layout.cshtml",
-              "ToolTip": "F:\\Programacion III\\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\\CongressSystem\\CongressSystem\\Views\\Shared\\_Layout.cshtml",
-              "RelativeToolTip": "CongressSystem\\Views\\Shared\\_Layout.cshtml",
-              "ViewState": "AgIAACQAAAAAAAAAAAAAAC8AAAAmAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-08-06T23:04:45.793Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "Editar.cshtml",
-              "DocumentMoniker": "F:\\Programacion III\\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\\CongressSystem\\CongressSystem\\Views\\Ciclos\\Editar.cshtml",
-              "RelativeDocumentMoniker": "CongressSystem\\Views\\Ciclos\\Editar.cshtml",
-              "ToolTip": "F:\\Programacion III\\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\\CongressSystem\\CongressSystem\\Views\\Ciclos\\Editar.cshtml",
-              "RelativeToolTip": "CongressSystem\\Views\\Ciclos\\Editar.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAxAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-08-06T22:53:39.578Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "CicloController.cs",
-              "DocumentMoniker": "F:\\Programacion III\\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\\CongressSystem\\CongressSystem\\Controllers\\CicloController.cs",
-              "RelativeDocumentMoniker": "CongressSystem\\Controllers\\CicloController.cs",
-              "ToolTip": "F:\\Programacion III\\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\\CongressSystem\\CongressSystem\\Controllers\\CicloController.cs",
-              "RelativeToolTip": "CongressSystem\\Controllers\\CicloController.cs",
-              "ViewState": "AgIAACoAAAAAAAAAAAAkwDoAAAAwAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-06T21:34:25.06Z"
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "Nuevo.cshtml",
-              "DocumentMoniker": "F:\\Programacion III\\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\\CongressSystem\\CongressSystem\\Views\\Ciclos\\Nuevo.cshtml",
-              "RelativeDocumentMoniker": "CongressSystem\\Views\\Ciclos\\Nuevo.cshtml",
-              "ToolTip": "F:\\Programacion III\\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\\CongressSystem\\CongressSystem\\Views\\Ciclos\\Nuevo.cshtml",
-              "RelativeToolTip": "CongressSystem\\Views\\Ciclos\\Nuevo.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAWAAAAAAAAAA==",
+              "Title": "Carrera.cs",
+              "DocumentMoniker": "C:\\Users\\VICTUS\\Desktop\\Congreso web\\SistemaCongreso\\CongressSystem\\CongressSystem\\Models\\Carrera.cs",
+              "RelativeDocumentMoniker": "CongressSystem\\Models\\Carrera.cs",
+              "ToolTip": "C:\\Users\\VICTUS\\Desktop\\Congreso web\\SistemaCongreso\\CongressSystem\\CongressSystem\\Models\\Carrera.cs",
+              "RelativeToolTip": "CongressSystem\\Models\\Carrera.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-12T23:57:29.302Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\VICTUS\\Desktop\\Congreso web\\SistemaCongreso\\CongressSystem\\CongressSystem\\Views\\Carrera\\Create.cshtml",
+              "RelativeDocumentMoniker": "CongressSystem\\Views\\Carrera\\Create.cshtml",
+              "ToolTip": "C:\\Users\\VICTUS\\Desktop\\Congreso web\\SistemaCongreso\\CongressSystem\\CongressSystem\\Views\\Carrera\\Create.cshtml",
+              "RelativeToolTip": "CongressSystem\\Views\\Carrera\\Create.cshtml",
+              "ViewState": "AgIAAH8AAAAAAAAAAAAlwIUAAAAYAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-08-06T22:11:17.077Z"
+              "WhenOpened": "2025-08-10T00:20:39.13Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "Lista.cshtml",
-              "DocumentMoniker": "F:\\Programacion III\\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\\CongressSystem\\CongressSystem\\Views\\Ciclos\\Lista.cshtml",
-              "RelativeDocumentMoniker": "CongressSystem\\Views\\Ciclos\\Lista.cshtml",
-              "ToolTip": "F:\\Programacion III\\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\\CongressSystem\\CongressSystem\\Views\\Ciclos\\Lista.cshtml",
-              "RelativeToolTip": "CongressSystem\\Views\\Ciclos\\Lista.cshtml",
-              "ViewState": "AgIAABIAAAAAAAAAAAAAACIAAABDAAAAAAAAAA==",
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\VICTUS\\Desktop\\Congreso web\\SistemaCongreso\\CongressSystem\\CongressSystem\\Views\\Carrera\\Index.cshtml",
+              "RelativeDocumentMoniker": "CongressSystem\\Views\\Carrera\\Index.cshtml",
+              "ToolTip": "C:\\Users\\VICTUS\\Desktop\\Congreso web\\SistemaCongreso\\CongressSystem\\CongressSystem\\Views\\Carrera\\Index.cshtml",
+              "RelativeToolTip": "CongressSystem\\Views\\Carrera\\Index.cshtml",
+              "ViewState": "AgIAADkAAAAAAAAAAAAAwEYAAAAkAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-08-06T22:01:36.654Z",
+              "WhenOpened": "2025-08-10T00:12:13.307Z",
               "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "CarreraController.cs",
+              "DocumentMoniker": "C:\\Users\\VICTUS\\Desktop\\Congreso web\\SistemaCongreso\\CongressSystem\\CongressSystem\\Controllers\\CarreraController.cs",
+              "RelativeDocumentMoniker": "CongressSystem\\Controllers\\CarreraController.cs",
+              "ToolTip": "C:\\Users\\VICTUS\\Desktop\\Congreso web\\SistemaCongreso\\CongressSystem\\CongressSystem\\Controllers\\CarreraController.cs",
+              "RelativeToolTip": "CongressSystem\\Controllers\\CarreraController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-10T00:06:32.449Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Carrera.cshtml",
+              "DocumentMoniker": "C:\\Users\\VICTUS\\Desktop\\Congreso web\\SistemaCongreso\\CongressSystem\\CongressSystem\\Views\\Carrera\\Carrera.cshtml",
+              "RelativeDocumentMoniker": "CongressSystem\\Views\\Carrera\\Carrera.cshtml",
+              "ToolTip": "C:\\Users\\VICTUS\\Desktop\\Congreso web\\SistemaCongreso\\CongressSystem\\CongressSystem\\Views\\Carrera\\Carrera.cshtml",
+              "RelativeToolTip": "CongressSystem\\Views\\Carrera\\Carrera.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACcAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-09T23:36:23.31Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Record.cshtml",
+              "DocumentMoniker": "C:\\Users\\VICTUS\\Desktop\\Congreso web\\SistemaCongreso\\CongressSystem\\CongressSystem\\Views\\Access\\Record.cshtml",
+              "RelativeDocumentMoniker": "CongressSystem\\Views\\Access\\Record.cshtml",
+              "ToolTip": "C:\\Users\\VICTUS\\Desktop\\Congreso web\\SistemaCongreso\\CongressSystem\\CongressSystem\\Views\\Access\\Record.cshtml",
+              "RelativeToolTip": "CongressSystem\\Views\\Access\\Record.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-09T23:29:08.892Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": ".gitignore",
+              "DocumentMoniker": "F:\\Programacion III\\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\\.gitignore",
+              "ToolTip": "F:\\Programacion III\\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\\.gitignore",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2025-08-07T03:35:25.183Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\VICTUS\\Desktop\\Congreso web\\SistemaCongreso\\CongressSystem\\CongressSystem\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "CongressSystem\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\VICTUS\\Desktop\\Congreso web\\SistemaCongreso\\CongressSystem\\CongressSystem\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "CongressSystem\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAACQAAAAAAAAAAAAAAC8AAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-06T23:04:45.793Z"
             }
           ]
         },
