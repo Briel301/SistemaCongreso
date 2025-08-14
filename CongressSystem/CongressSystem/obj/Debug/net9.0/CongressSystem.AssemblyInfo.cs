@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CongressSystem")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+80c0472b18a3fb366969f561da1fc3b24b46e180")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+683f0c6aeffc5b0e712d73f99c8a8becad7fdde1")]
 [assembly: System.Reflection.AssemblyProductAttribute("CongressSystem")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CongressSystem")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

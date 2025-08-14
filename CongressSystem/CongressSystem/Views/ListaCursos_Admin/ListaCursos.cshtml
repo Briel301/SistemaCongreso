@@ -1,0 +1,153 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<div class="modal fade" id="cursoModal" tabindex="-1" aria-labelledby="cursoModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header text-center">
+                <h5 class="modal-title text-center" id="cursoModalLabel"> EDITAR CURSO </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="cursoForm">
+                    <div class="mb-3">
+                        <label for="cursoNombre" class="form-label">ID del Curso</label>
+                        <input type="text" class="form-control" id="idCurso" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="cursoSemestre" class="form-label">Nombre del Curso</label>
+                        <input type="text" class="form-control" id="nombreCurso" required>
+                    </div>
+                    <div class="mb-3 form-check">
+                        <label class="form-check-label" for="cursoEstado">Estado del Curso</label>
+                        <input type="checkbox" class="form-check-input" id="cursoEstado">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="submit" class="btn btn-primary" form="cursoForm" id="guardarCursoBtn">Guardar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="text-center container w-100 bg-white rounded-3">
+
+    <div>
+        <h1 class="text-center fw-bold ">
+            Listado de Cursos
+        </h1>
+    </div>
+
+    <div class="row">
+        <div class="col">
+            <br />
+        </div>
+    </div>
+
+    <div>
+        <table class="table table-responsive-sm table-borderless table-hover table-striped table-responsive table-secondary-subtle">
+
+            <tr class="text-center">
+                <th class="fw-bold ">ID Curso</th>
+                <th class="fw-bold ">Nombre de Curso</th>
+                <th class="fw-bold">Estado de Curso</th>
+                <th class="fw-bold">Acciones</th>
+            </tr>
+
+            <tr class="text-center">
+                <td>1</td>
+                <td>Analisis de Sistemas</td>
+                <td class="text-center"> TRUE </td>
+                <td>
+                    <button class="btn btn-sm btn-warning" data-bs-toggle="modal" data-bs-target="#cursoModal" data-accion="editar" data-curso-id="1">
+                        <i class="bi bi-pencil-square"></i> Editar
+                    </button>
+                    <button class="btn btn-sm btn-danger" data-accion="eliminar" data-curso-id="1"
+                            onclick="return confirm('¿Estás seguro de que deseas eliminar este curso? Esta acción no se puede deshacer.');">
+                        <i class="bi bi-trash"></i> Eliminar
+                    </button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>2</td>
+                <td>Analisis de Redes</td>
+                <td class="text-center"> TRUE </td>
+                <td>
+                    <button class="btn btn-sm btn-warning" data-bs-toggle="modal" data-bs-target="#cursoModal" data-accion="editar" data-curso-id="1">
+                        <i class="bi bi-pencil-square"></i> Editar
+                    </button>
+                    <button class="btn btn-sm btn-danger" data-accion="eliminar" data-curso-id="1"
+                            onclick="return confirm('¿Estás seguro de que deseas eliminar este curso? Esta acción no se puede deshacer.');">
+                        <i class="bi bi-trash"></i> Eliminar
+                    </button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>3</td>
+                <td>Arquitectura de Computadoras</td>
+                <td class="text-center"> FALSE </td>
+                <td>
+                    <button class="btn btn-sm btn-warning" data-bs-toggle="modal" data-bs-target="#cursoModal" data-accion="editar" data-curso-id="1">
+                        <i class="bi bi-pencil-square"></i> Editar
+                    </button>
+                    <button class="btn btn-sm btn-danger" data-accion="eliminar" data-curso-id="1"
+                            onclick="return confirm('¿Estás seguro de que deseas eliminar este curso? Esta acción no se puede deshacer.');">
+                        <i class="bi bi-trash"></i> Eliminar
+                    </button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>4</td>
+                <td>Instalaciones Electricas</td>
+                <td class="text-center"> FALSE </td>
+                <td>
+                    <button class="btn btn-sm btn-warning" data-bs-toggle="modal" data-bs-target="#cursoModal" data-accion="editar" data-curso-id="1">
+                        <i class="bi bi-pencil-square"></i> Editar
+                    </button>
+                    <button class="btn btn-sm btn-danger" data-accion="eliminar" data-curso-id="1"
+                            onclick="return confirm('¿Estás seguro de que deseas eliminar este curso? Esta acción no se puede deshacer.');">
+                        <i class="bi bi-trash"></i> Eliminar
+                    </button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>5</td>
+                <td>Estadistica II</td>
+                <td class="text-center">TRUE</td>
+                <td>
+                    <button class="btn btn-sm btn-warning" data-bs-toggle="modal" data-bs-target="#cursoModal" data-accion="editar" data-curso-id="1">
+                        <i class="bi bi-pencil-square"></i> Editar
+                    </button>
+                    <button class="btn btn-sm btn-danger" data-accion="eliminar" data-curso-id="1"
+                            onclick="return confirm('¿Estás seguro de que deseas eliminar este curso? Esta acción no se puede deshacer.');">
+                        <i class="bi bi-trash"></i> Eliminar
+                    </button>
+                </td>
+            </tr>
+
+            <tr>
+                <td>6</td>
+                <td>Filosofia Social de Hayek</td>
+                <td class="text-center">TRUE</td>
+                <td>
+                    <button class="btn btn-sm btn-warning" data-bs-toggle="modal" data-bs-target="#cursoModal" data-accion="editar" data-curso-id="1">
+                        <i class="bi bi-pencil-square"></i> Editar
+                    </button>
+                    <button class="btn btn-sm btn-danger" data-accion="eliminar" data-curso-id="1"
+                            onclick="return confirm('¿Estás seguro de que deseas eliminar este curso? Esta acción no se puede deshacer.');">
+                        <i class="bi bi-trash"></i> Eliminar
+                    </button>
+                </td>
+            </tr>
+        </table>
+    </div>
+</div>
+
