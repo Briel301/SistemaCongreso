@@ -15,7 +15,7 @@ builder.Services.AddDbContext<CongressSystemContext>(options =>
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
     {
-        options.LoginPath = "/Acceso/Login";
+        options.LoginPath = "/Access/Login";
         options.ExpireTimeSpan = TimeSpan.FromMinutes(10);
     });
 

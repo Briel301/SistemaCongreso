@@ -1,50 +1,163 @@
-﻿<!DOCTYPE html>
+﻿﻿
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - CongressSystem</title>
+    <title>@ViewData["Title"] - Emprendetec</title>
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/sidebar.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/CongressSystem.styles.css" asp-append-version="true" />
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">CongressSystem</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                    </ul>
+        <div class="left">
+            <div class="menu-container">
+                <div class="menu">
+                    <div></div>
+                    <div></div>
+                    <div></div>
                 </div>
             </div>
-        </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
-
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2025 - CongressSystem - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
         </div>
-    </footer>
+        <div class="right">
+            <div class="brand">
+                <img src="~/imagenes/EmprendeTecLogo.png" alt="icon-emprendetec" class="logo" />
+            </div>
+            <a class="btn-logout text-white" asp-controller="Home" asp-action="GoOut">
+                Cerrar Sesión
+            </a>
+        </div>
+    </header>
+    <div class="main-layout">
+        <div class="sidebar">
+            <nav>
+                <ul>
+                    <li>
+                        <a asp-controller="Home" asp-action="Index">
+                            <!--Link para la vista-->
+                            <img src="~/imagenes/iconos_sb/icono_inicio.svg" alt="" />
+                            <span>
+                                Inicio
+                            </span>
+                        </a>
+                    </li>
+                    <li>
+                        <p class="m-0 ms-3 p-0 text-white fw-bold">PERSONA</p>
+                        <a asp-controller="Home" asp-action="Privacy">
+                            <!--Link para la vista-->
+                            <img src="~/imagenes/iconos_sb/icono_listado.svg" alt="" />
+                            <span>
+                                Listado Asistentes
+                            </span>
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="Congress" asp-action="Asistencia">
+                            <!--Link para la vista-->
+                            <img src="~/imagenes/iconos_sb/icono-asistencia.svg" alt="" />
+                            <span>
+                                Tomar Asistencia
+                            </span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <p class="m-0 ms-3 p-0 text-white fw-bold">CONGRESO</p>
+                        <a asp-controller="Congress" asp-action="Congreso">
+                            <img src="~/imagenes/iconos_sb/icono_congreso.svg" alt="" />
+                            <span>
+                                Administrar Congresos
+                            </span>
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="Congress" asp-action="Conferencia">
+                            <img src="~/imagenes/iconos_sb/icono_conferencia.svg" alt="" />
+                            <span>
+                                Conferencias
+                            </span>
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="Congress" asp-action="Congresista">
+                            <img src="~/imagenes/iconos_sb/icono_congrecista.svg" alt="" />
+                            <span>
+                                Conferencistas
+                            </span>
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="Academic" asp-action="Ciclo">
+                            <img src="~/imagenes/iconos_sb/icono-ciclo.svg" alt="" />
+                            <span>
+                                Ciclo
+                            </span>
+                        </a>
+                    </li>
+                    <li>
+                        <p class="m-0 ms-3 p-0 text-white fw-bold">PENSUM</p>
+                        <a asp-controller="Pensum" asp-action="Pensum">
+                            <img src="~/imagenes/iconos_sb/icono_pensum.svg" alt="" />
+                            <span>
+                                Administrar Pensum
+                            </span>
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="Academic" asp-action="Curso">
+                            <img src="~/imagenes/iconos_sb/icono_curso.svg" alt="" />
+                            <span>
+                                Cursos
+                            </span>
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="Academic" asp-action="Carrera">
+                            <img src="~/imagenes/iconos_sb/icono_carrera.svg" alt="" />
+                            <span>
+                                Carreras
+                            </span>
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="Academic" asp-action="Facultad">
+                            <img src="~/imagenes/iconos_sb/icono_facultad.svg" alt="" />
+                            <span>
+                                Facultades
+                            </span>
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="Academic" asp-action="Jornada">
+                            <img src="~/imagenes/iconos_sb/icono_jornada.svg" alt="" />
+                            <span>
+                                Jornadas
+                            </span>
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="Academic" asp-action="Semestre">
+                            <img src="~/imagenes/iconos_sb/icono_semestre.svg" alt="" />
+                            <span>
+                                Semestre
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+        <div class="container-fluid content-container justify-content-center">
+            <main role="main" class="pb-3">
+                @RenderBody()
+            </main>
+        </div>
+    </div>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/sidebar.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

@@ -1,0 +1,175 @@
+﻿*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+} /*Para aplicarlo a todo*/
+body {
+    width: 100%;
+    height: 100%;
+    
+}
+/*Header*/
+header {
+    height: 53px;
+    z-index: 200; /*para que esté sobre todos los elementos de la página*/
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0.65rem 2rem 0.65rem 1.27rem;
+    position: fixed; /*para que esté siempre en su posición aunque se haga scroll*/
+    background-color: #AA1A2D;
+    top: 0;
+    left: 0;
+    right: 0;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); /* sombra hacia abajo */
+}
+
+/* Layout principal: sidebar + contenido */
+.main-layout {
+    margin-top: 52px; /* para no quedar debajo del header */
+    height: calc(100vh - 52px);
+    width: 100%; /* ancho total */
+}
+
+/*Sección Left*/
+.left{
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.4rem;
+}
+
+/*Menu*/
+.menu-container{
+    height: 100%;
+    display:flex;
+    align-items:center;
+    cursor: pointer
+}
+.menu{
+    width: 1.7rem;
+    height: 65%;
+    display:flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+    .menu div {
+        width: 100%;
+        height: 0.15rem;
+        background-color: white;
+    }
+
+/*Sección Right*/
+.right {
+    display:flex;
+    align-content:center;
+    justify-content:center;
+    gap:1.6rem;
+
+}
+.brand {
+    display:flex;
+    justify-content:center;
+    align-items: center;
+}
+.brand .logo {
+    width: 10rem;
+}
+
+.btn-logout {
+    text-decoration: none;
+    padding:5px 10px;
+    transition: background-color 0.3s ease;
+    border-radius:8px;
+}
+    .btn-logout:hover {
+        background-color: #C74C5D;
+    }
+
+/*Sidebar*/
+/* Estado expandido (normal) */
+.sidebar {
+    width: 16.5rem; /* ancho expandido */
+    height: calc(100vh - 52px);
+    position: fixed;
+    top: 53px;
+    left: 0;
+    padding: 1.1rem 0;
+    overflow-y: auto;
+    background-color: #3D405B;
+    transition: width 0.3s ease;
+    box-shadow: 4px 0 6px rgba(0, 0, 0, 0.2); /* sombra hacia la derecha */
+    overflow-x: hidden; /* evita scroll horizontal */
+}
+
+    /* Estado colapsado */
+    .sidebar.collapsed {
+        width: 4rem;
+    }
+
+    .sidebar ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .sidebar a {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 1.2rem;
+        padding: 0.7rem 0.7rem;
+        text-decoration: none;
+        margin: 0 0.5rem;
+        border-radius: 0.5rem;
+        white-space: nowrap;
+        overflow: hidden;
+        color: white !important;
+        font-size: 1.12rem;
+        font-weight: normal;
+        transition: all 0.1s ease;
+    }
+        .sidebar a:hover {
+            background-color: #63657D;
+        }
+        .sidebar a.selected {
+            background-color: #417B5A;
+        }
+
+    /* Centrar íconos cuando está colapsado */
+    .sidebar.collapsed a {
+        justify-content: center;
+        padding-left: 0;
+        padding-right: 0;
+        margin:0;
+        gap: 0;
+    }
+
+    /* Iconos tamaño fijo */
+    .sidebar img {
+        width: 24px;
+        height: 24px;
+        filter: invert(100%);
+        flex-shrink: 0;
+    }
+
+    /* Ocultar texto en modo colapsado */
+    .sidebar.collapsed a span {
+        display: none;
+    }
+    .sidebar.collapsed li p {
+        display: none;
+    }
+
+/* Contenedor de contenido */
+.content-container {
+    padding-left: 17.3rem;
+    height: calc(100vh - 52px);
+    overflow-y: auto;
+    transition: padding-left 0.3s ease;
+    box-sizing: border-box; /* para que el padding no afecte el ancho total */
+}
+.sidebar.collapsed + .content-container {
+    padding-left: 4.6rem;
+}

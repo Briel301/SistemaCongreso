@@ -4,6 +4,11 @@
 	Layout = "~/Views/Shared/_LayoutAccess.cshtml";
 }
 
+@if (TempData["AlertTitle"] != null)
+{
+	@await Html.PartialAsync("_SweetAlert")
+}
+
 <div class="container bg-white p-5 rounded-4 shadow record-container">
 	<div class="row">
 		<div class="col-md-12 text-center">
@@ -21,14 +26,14 @@
 			<div class="col-md-6">
 				<div class="form-group">
 					<label class="fw-bold labelCustom mb-2">Carné:</label>
-					<input class="form-control form-control-lg labelCustom" type="text" asp-for="oPersona.CarnePersona" required /> <!--Para ingresar Carnet-->
+					<input class="form-control form-control-lg labelCustom" type="text" asp-for="oPersona.CarnePersona" required /> 
 				</div>
 			</div>
 			<div class="col-md-6">
 				<div class="form-group">
 					<label class="fw-bold labelCustom mb-2">Correo Electrónico <strong
 							class="text-danger fw-bold">*</strong></label>
-					<input class="form-control form-control-lg labelCustom" type="email" asp-for="oPersona.CorreoPersona" /> <!--Para ingresar Correo-->
+					<input class="form-control form-control-lg labelCustom" type="email" asp-for="oPersona.CorreoPersona" /> 
 				</div>
 			</div>
 		</div>
@@ -36,7 +41,7 @@
 			<div class="col-md-12">
 				<div class="form-group">
 					<label class="fw-bold labelCustom mb-2">Nombre (s) <strong class="text-danger fw-bold">*</strong></label>
-					<input class="form-control form-control-lg labelCustom" type="text" asp-for="oPersona.NombresPersona" /> <!--Para ingresar nombres-->
+					<input class="form-control form-control-lg labelCustom" type="text" asp-for="oPersona.NombresPersona" /> 
 				</div>
 			</div>
 		</div>
@@ -44,7 +49,7 @@
 			<div class="col-md-12">
 				<div class="form-group">
 					<label class="fw-bold labelCustom mb-2">Apellido (s) <strong class="text-danger fw-bold">*</strong></label>
-					<input class="form-control form-control-lg labelCustom" type="text" asp-for="oPersona.ApellidosPersona" /> <!--Para ingresar Apellidos-->
+					<input class="form-control form-control-lg labelCustom" type="text" asp-for="oPersona.ApellidosPersona" /> 
 				</div>
 			</div>
 		</div>
@@ -73,42 +78,15 @@
 		</div>
 		<div class="row mt-3">
 			<div class="col-md-12 text-center fw-bold">
-				<button class="botonLogin" type="submit">Registrarse</button>
+				<button class="botonLogin" type="submit" id="btnSubmit">Registrarse</button>
 			</div>
 		</div>
 
-		@if (TempData["AlertTitle"] != null)
-		{
-			@await Html.PartialAsync("_SweetAlert")
-		}
 	</form>
 </div>
 
-
-
+	
 <script>
-	document.getElementById('facultadSelect').addEventListener('change', function() {
-		var facultadId = this.value;
-		var carreraSelect = document.getElementById('carreraSelect');
-
-		if (!facultadId) {
-			carreraSelect.innerHTML = '<option value="">Seleccione una carrera</option>';
-			return;
-		}
-
-		fetch('@Url.Action("GetCarreras", "Access")?facultadId=' + facultadId)
-			.then(response => response.json())
-			.then(data => {
-				carreraSelect.innerHTML = '<option value="" disabled selected>Seleccione una carrera</option>';
-				data.forEach(function(carrera) {
-					var option = document.createElement('option');
-					option.value = carrera.idCarrera;
-					option.text = carrera.nombreCarrera;
-					carreraSelect.appendChild(option);
-				});
-			})
-			.catch(error => {
-				console.error('Error al cargar carreras:', error);
-			});
-	});
+	const getCarrerasUrl = '@Url.Action("GetCarreras", "Access")';
 </script>
+<script src="~/js/Record.js" asp-append-version="true"></script>

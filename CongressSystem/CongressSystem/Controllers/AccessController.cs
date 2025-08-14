@@ -83,6 +83,8 @@ namespace CongressSystem.Controllers
                 properties
             );
 
+            
+            AlertUtil.SetAlert(this,"¡Bienvenido!","Bienvenido al sistema de Congresos Udeo","success",timer:1500);
             return RedirectToAction("Index", "Home");
         }
 

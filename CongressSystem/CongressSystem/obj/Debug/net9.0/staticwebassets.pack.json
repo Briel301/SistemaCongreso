@@ -9,6 +9,10 @@
       "PackagePath": "staticwebassets\\css\\general.css"
     },
     {
+      "Id": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\css\\sidebar.css",
+      "PackagePath": "staticwebassets\\css\\sidebar.css"
+    },
+    {
       "Id": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\css\\site.css",
       "PackagePath": "staticwebassets\\css\\site.css"
     },
@@ -43,6 +47,86 @@
     {
       "Id": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\imagenes\\Imagen_Division.JPG",
       "PackagePath": "staticwebassets\\imagenes\\Imagen_Division.JPG"
+    },
+    {
+      "Id": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\imagenes\\iconos_sb\\icono-asistencia.svg",
+      "PackagePath": "staticwebassets\\imagenes\\iconos_sb\\icono-asistencia.svg"
+    },
+    {
+      "Id": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\imagenes\\iconos_sb\\icono-ciclo.svg",
+      "PackagePath": "staticwebassets\\imagenes\\iconos_sb\\icono-ciclo.svg"
+    },
+    {
+      "Id": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\imagenes\\iconos_sb\\icono-usuario.svg",
+      "PackagePath": "staticwebassets\\imagenes\\iconos_sb\\icono-usuario.svg"
+    },
+    {
+      "Id": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\imagenes\\iconos_sb\\icono_carrera.svg",
+      "PackagePath": "staticwebassets\\imagenes\\iconos_sb\\icono_carrera.svg"
+    },
+    {
+      "Id": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\imagenes\\iconos_sb\\icono_conferencia.svg",
+      "PackagePath": "staticwebassets\\imagenes\\iconos_sb\\icono_conferencia.svg"
+    },
+    {
+      "Id": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\imagenes\\iconos_sb\\icono_congrecista.svg",
+      "PackagePath": "staticwebassets\\imagenes\\iconos_sb\\icono_congrecista.svg"
+    },
+    {
+      "Id": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\imagenes\\iconos_sb\\icono_congreso.svg",
+      "PackagePath": "staticwebassets\\imagenes\\iconos_sb\\icono_congreso.svg"
+    },
+    {
+      "Id": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\imagenes\\iconos_sb\\icono_curso.svg",
+      "PackagePath": "staticwebassets\\imagenes\\iconos_sb\\icono_curso.svg"
+    },
+    {
+      "Id": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\imagenes\\iconos_sb\\icono_facultad(provisional).svg",
+      "PackagePath": "staticwebassets\\imagenes\\iconos_sb\\icono_facultad(provisional).svg"
+    },
+    {
+      "Id": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\imagenes\\iconos_sb\\icono_facultad.svg",
+      "PackagePath": "staticwebassets\\imagenes\\iconos_sb\\icono_facultad.svg"
+    },
+    {
+      "Id": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\imagenes\\iconos_sb\\icono_inicio.svg",
+      "PackagePath": "staticwebassets\\imagenes\\iconos_sb\\icono_inicio.svg"
+    },
+    {
+      "Id": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\imagenes\\iconos_sb\\icono_jornada.svg",
+      "PackagePath": "staticwebassets\\imagenes\\iconos_sb\\icono_jornada.svg"
+    },
+    {
+      "Id": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\imagenes\\iconos_sb\\icono_listado.svg",
+      "PackagePath": "staticwebassets\\imagenes\\iconos_sb\\icono_listado.svg"
+    },
+    {
+      "Id": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\imagenes\\iconos_sb\\icono_logout.svg",
+      "PackagePath": "staticwebassets\\imagenes\\iconos_sb\\icono_logout.svg"
+    },
+    {
+      "Id": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\imagenes\\iconos_sb\\icono_menu.svg",
+      "PackagePath": "staticwebassets\\imagenes\\iconos_sb\\icono_menu.svg"
+    },
+    {
+      "Id": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\imagenes\\iconos_sb\\icono_pensum.svg",
+      "PackagePath": "staticwebassets\\imagenes\\iconos_sb\\icono_pensum.svg"
+    },
+    {
+      "Id": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\imagenes\\iconos_sb\\icono_salir.svg",
+      "PackagePath": "staticwebassets\\imagenes\\iconos_sb\\icono_salir.svg"
+    },
+    {
+      "Id": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\imagenes\\iconos_sb\\icono_semestre.svg",
+      "PackagePath": "staticwebassets\\imagenes\\iconos_sb\\icono_semestre.svg"
+    },
+    {
+      "Id": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\js\\Record.js",
+      "PackagePath": "staticwebassets\\js\\Record.js"
+    },
+    {
+      "Id": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\js\\sidebar.js",
+      "PackagePath": "staticwebassets\\js\\sidebar.js"
     },
     {
       "Id": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\js\\site.js",
