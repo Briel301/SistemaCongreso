@@ -1,0 +1,182 @@
+﻿@model CongressSystem.Models.Carrera
+
+@{
+    ViewData["Title"] = "Crear Carrera";
+}
+
+<div class="container mt-5">
+    <h1 class="text-center mb-4">Gestión de Carreras</h1>
+
+    <!-- Botón para abrir modal de agregar -->
+    <div class="text-end mb-3">
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalAgregar">
+            <i class="bi bi-plus-circle"></i> Agregar Carrera
+        </button>
+    </div>
+</div>
+
+<!-- Tabla de carreras -->
+<div class="container">
+    <table id="tablaCarreras" class="table table-striped table-bordered">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Facultad</th>
+                <th>Nombre</th>
+                <th>Estado</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td colspan="4" class="text-center">No hay carreras registradas</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- Modal Agregar -->
+<div class="modal fade" id="modalAgregar" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form asp-controller="Carrera" asp-action="AgregarCarrera" method="post">
+                <div class="modal-header">
+                    <h5 class="modal-title">Agregar Carrera</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Facultad</label>
+                        <select class="form-select" name="IdFacultad" required>
+                            <option value="">Seleccione una Facultad</option>
+                            <option value="1">Ingeniería</option>
+                            <option value="2">Ciencias Económicas</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Nombre de la Carrera</label>
+                        <input type="text" class="form-control" name="NombreCarrera" required />
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" name="EstadoCarrera" id="estadoAgregar" checked />
+                        <label class="form-check-label" for="estadoAgregar">Activo</label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-success">Guardar</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Editar -->
+<div class="modal fade" id="modalEditar" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form asp-controller="Carrera" asp-action="EditarCarrera" method="post">
+                <input type="hidden" name="IdCarrera" id="editId" />
+                <div class="modal-header">
+                    <h5 class="modal-title">Editar Carrera</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Facultad</label>
+                        <select class="form-select" name="IdFacultad" id="editFacultad" required>
+                            <option value="1">Ingeniería</option>
+                            <option value="2">Ciencias Económicas</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Nombre de la Carrera</label>
+                        <input type="text" class="form-control" name="NombreCarrera" id="editNombre" required />
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" name="EstadoCarrera" id="editEstadoCheckbox" />
+                        <label class="form-check-label" for="editEstadoCheckbox">Activo</label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-warning">Actualizar</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Eliminar -->
+<div class="modal fade" id="modalEliminar" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form asp-controller="Carrera" asp-action="EliminarCarrera" method="post">
+                <input type="hidden" name="IdCarrera" id="deleteId" />
+                <div class="modal-header">
+                    <h5 class="modal-title">Eliminar Carrera</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>¿Estás seguro que deseas eliminar la carrera <strong id="deleteNombre"></strong>?</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-danger">Eliminar</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts
+{
+    <script>
+        // Mensajes SweetAlert
+        @if (TempData["SuccessMessage"] != null)
+        {
+                        <text>
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Guardado Exitosamente',
+                                text: '@TempData["SuccessMessage"]'
+                            });
+                        </text>
+        }
+
+        @if (TempData["ErrorMessage"] != null)
+        {
+                        <text>
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Error',
+                                text: '@TempData["ErrorMessage"]'
+                            });
+                        </text>
+        }
+
+        // Cargar datos en modal Editar
+        $('#modalEditar').on('show.bs.modal', function (event) {
+            var button = $(event.relatedTarget);
+            var id = button.data('id');
+            var nombre = button.data('nombre');
+            var estado = button.data('estado');
+
+            var modal = $(this);
+            modal.find('#editId').val(id);
+            modal.find('#editNombre').val(nombre);
+            modal.find('#editEstadoCheckbox').prop('checked', estado);
+        });
+
+        // Cargar datos en modal Eliminar
+        $('#modalEliminar').on('show.bs.modal', function (event) {
+            var button = $(event.relatedTarget);
+            var id = button.data('id');
+            var nombre = button.data('nombre');
+
+            var modal = $(this);
+            modal.find('#deleteId').val(id);
+            modal.find('#deleteNombre').text(nombre);
+        });
+    </script>
+}
+
