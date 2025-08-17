@@ -1,0 +1,95 @@
+@model IEnumerable<CongressSystem.Models.Congreso>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.TituloCongreso)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.SubtituloCongreso)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.FechaInicio)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DescripcionCongreso)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.LugarCongreso)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.LogoCongreso)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.EstadoCongreso)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.FechaFin)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DetalleFecha)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.FotoDescripcion)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdCicloNavigation)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.TituloCongreso)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.SubtituloCongreso)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FechaInicio)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DescripcionCongreso)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.LugarCongreso)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.LogoCongreso)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.EstadoCongreso)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FechaFin)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DetalleFecha)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FotoDescripcion)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdCicloNavigation.IdCiclo)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.IdCongreso">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.IdCongreso">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.IdCongreso">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

@@ -1,0 +1,82 @@
+@model CongressSystem.Models.Congreso
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>Congreso</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="IdCiclo" class="control-label"></label>
+                <select asp-for="IdCiclo" class ="form-control" asp-items="ViewBag.IdCiclo"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="TituloCongreso" class="control-label"></label>
+                <input asp-for="TituloCongreso" class="form-control" />
+                <span asp-validation-for="TituloCongreso" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SubtituloCongreso" class="control-label"></label>
+                <input asp-for="SubtituloCongreso" class="form-control" />
+                <span asp-validation-for="SubtituloCongreso" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="FechaInicio" class="control-label"></label>
+                <input asp-for="FechaInicio" class="form-control" />
+                <span asp-validation-for="FechaInicio" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DescripcionCongreso" class="control-label"></label>
+                <input asp-for="DescripcionCongreso" class="form-control" />
+                <span asp-validation-for="DescripcionCongreso" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="LugarCongreso" class="control-label"></label>
+                <input asp-for="LugarCongreso" class="form-control" />
+                <span asp-validation-for="LugarCongreso" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="LogoCongreso" class="control-label"></label>
+                <input asp-for="LogoCongreso" class="form-control" />
+                <span asp-validation-for="LogoCongreso" class="text-danger"></span>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="EstadoCongreso" /> @Html.DisplayNameFor(model => model.EstadoCongreso)
+                </label>
+            </div>
+            <div class="form-group">
+                <label asp-for="FechaFin" class="control-label"></label>
+                <input asp-for="FechaFin" class="form-control" />
+                <span asp-validation-for="FechaFin" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DetalleFecha" class="control-label"></label>
+                <input asp-for="DetalleFecha" class="form-control" />
+                <span asp-validation-for="DetalleFecha" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="FotoDescripcion" class="control-label"></label>
+                <input asp-for="FotoDescripcion" class="form-control" />
+                <span asp-validation-for="FotoDescripcion" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
