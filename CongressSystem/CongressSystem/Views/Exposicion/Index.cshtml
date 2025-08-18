@@ -1,0 +1,65 @@
+@model IEnumerable<CongressSystem.Models.Exposicion>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.NombreExposicion)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.FechaExposicion)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.SalaExposicion)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.EstadoExposicion)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CodigoCongresistaNavigation)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdCongresoNavigation)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.NombreExposicion)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FechaExposicion)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.SalaExposicion)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.EstadoExposicion)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CodigoCongresistaNavigation.CodigoCongresista)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdCongresoNavigation.IdCongreso)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.CodigoExposicion">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.CodigoExposicion">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.CodigoExposicion">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
