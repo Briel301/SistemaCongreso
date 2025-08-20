@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "ZJDYD8O+PtQLatmJ2FOcB20uMr0nbinar3/eK9NkdL4=",
+  "Hash": "E7EANJ9xjQQJz3xkciRBkxIeLRFPPx2CWKnynGwWQww=",
   "Source": "CongressSystem",
   "BasePath": "_content/CongressSystem",
   "Mode": "Default",
@@ -1130,6 +1130,27 @@
       "OriginalItemSpec": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css"
     },
     {
+      "Identity": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\m2cr21fcef-toodc6vf2l.gz",
+      "SourceId": "CongressSystem",
+      "SourceType": "Discovered",
+      "ContentRoot": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\",
+      "BasePath": "_content/CongressSystem",
+      "RelativePath": "imagenes/iconos_sb/icono_ticket#[.{fingerprint=toodc6vf2l}]?.svg.gz",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Alternative",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\imagenes\\iconos_sb\\icono_ticket.svg",
+      "AssetTraitName": "Content-Encoding",
+      "AssetTraitValue": "gzip",
+      "Fingerprint": "97bswalfns",
+      "Integrity": "tb/rN7hnxCkR5hfKa44qlM4qJjleFepG9cDoe1v+FkI=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\imagenes\\iconos_sb\\icono_ticket.svg"
+    },
+    {
       "Identity": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\m2vd078cee-2g4b7xiu7m.gz",
       "SourceId": "CongressSystem",
       "SourceType": "Discovered",
@@ -1193,12 +1214,12 @@
       "OriginalItemSpec": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js"
     },
     {
-      "Identity": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\nt4p1y7wbn-1ya4k69qoy.gz",
+      "Identity": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\nt4p1y7wbn-rvtju7nyma.gz",
       "SourceId": "CongressSystem",
       "SourceType": "Discovered",
       "ContentRoot": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\",
       "BasePath": "_content/CongressSystem",
-      "RelativePath": "css/sidebar#[.{fingerprint=1ya4k69qoy}]?.css.gz",
+      "RelativePath": "css/sidebar#[.{fingerprint=rvtju7nyma}]?.css.gz",
       "AssetKind": "All",
       "AssetMode": "All",
       "AssetRole": "Alternative",
@@ -1207,8 +1228,8 @@
       "RelatedAsset": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\css\\sidebar.css",
       "AssetTraitName": "Content-Encoding",
       "AssetTraitValue": "gzip",
-      "Fingerprint": "8k4xt0ancj",
-      "Integrity": "qM1qf8ZC7BOeh0zetJEwsyxfdIHfe2CqE5dYmg00ZBM=",
+      "Fingerprint": "jivttjyrj0",
+      "Integrity": "NXIFOVXbqaH9IA8K5v36hVGZQ8S5qyNYBUvwkrYfCKY=",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\css\\sidebar.css"
@@ -1900,8 +1921,8 @@
       "RelatedAsset": "",
       "AssetTraitName": "",
       "AssetTraitValue": "",
-      "Fingerprint": "1ya4k69qoy",
-      "Integrity": "aYxNI+6oEWwfK3laLpDlPzrNC4dde/wSMtp+cKQbO5o=",
+      "Fingerprint": "rvtju7nyma",
+      "Integrity": "+ZdJ4n9w2/WxURVyG164xF01vXHLydpqZDDPdP22igc=",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\css\\sidebar.css"
@@ -2367,6 +2388,27 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\imagenes\\iconos_sb\\icono_semestre.svg"
+    },
+    {
+      "Identity": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\imagenes\\iconos_sb\\icono_ticket.svg",
+      "SourceId": "CongressSystem",
+      "SourceType": "Discovered",
+      "ContentRoot": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\",
+      "BasePath": "_content/CongressSystem",
+      "RelativePath": "imagenes/iconos_sb/icono_ticket#[.{fingerprint}]?.svg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "toodc6vf2l",
+      "Integrity": "PdIba8mKczQPpq2n/LFFjwyGvYKiifUy7Tu4VSXJvlg=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\imagenes\\iconos_sb\\icono_ticket.svg"
     },
     {
       "Identity": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\imagenes\\iconos_sb\\icono-asistencia.svg",
@@ -4693,13 +4735,13 @@
       ]
     },
     {
-      "Route": "css/sidebar.1ya4k69qoy.css",
-      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\nt4p1y7wbn-1ya4k69qoy.gz",
+      "Route": "css/sidebar.css",
+      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\nt4p1y7wbn-rvtju7nyma.gz",
       "Selectors": [
         {
           "Name": "Content-Encoding",
           "Value": "gzip",
-          "Quality": "0.000787401575"
+          "Quality": "0.000775795190"
         }
       ],
       "ResponseHeaders": [
@@ -4709,19 +4751,19 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "1269"
+          "Value": "1288"
         },
         {
           "Name": "ETag",
-          "Value": "\"qM1qf8ZC7BOeh0zetJEwsyxfdIHfe2CqE5dYmg00ZBM=\""
+          "Value": "\"NXIFOVXbqaH9IA8K5v36hVGZQ8S5qyNYBUvwkrYfCKY=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 04:56:24 GMT"
         },
         {
           "Name": "Cache-Control",
-          "Value": "max-age=31536000, immutable"
+          "Value": "no-cache"
         },
         {
           "Name": "Content-Encoding",
@@ -4737,26 +4779,18 @@
         },
         {
           "Name": "ETag",
-          "Value": "W/\"aYxNI+6oEWwfK3laLpDlPzrNC4dde/wSMtp+cKQbO5o=\""
+          "Value": "W/\"+ZdJ4n9w2/WxURVyG164xF01vXHLydpqZDDPdP22igc=\""
         }
       ],
       "EndpointProperties": [
         {
-          "Name": "fingerprint",
-          "Value": "1ya4k69qoy"
-        },
-        {
-          "Name": "label",
-          "Value": "css/sidebar.css"
-        },
-        {
           "Name": "integrity",
-          "Value": "sha256-aYxNI+6oEWwfK3laLpDlPzrNC4dde/wSMtp+cKQbO5o="
+          "Value": "sha256-+ZdJ4n9w2/WxURVyG164xF01vXHLydpqZDDPdP22igc="
         }
       ]
     },
     {
-      "Route": "css/sidebar.1ya4k69qoy.css",
+      "Route": "css/sidebar.css",
       "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\css\\sidebar.css",
       "Selectors": [],
       "ResponseHeaders": [
@@ -4766,7 +4800,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "3841"
+          "Value": "3947"
         },
         {
           "Name": "Content-Type",
@@ -4774,11 +4808,156 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"aYxNI+6oEWwfK3laLpDlPzrNC4dde/wSMtp+cKQbO5o=\""
+          "Value": "\"+ZdJ4n9w2/WxURVyG164xF01vXHLydpqZDDPdP22igc=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 04:56:24 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-+ZdJ4n9w2/WxURVyG164xF01vXHLydpqZDDPdP22igc="
+        }
+      ]
+    },
+    {
+      "Route": "css/sidebar.css.gz",
+      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\nt4p1y7wbn-rvtju7nyma.gz",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "1288"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"NXIFOVXbqaH9IA8K5v36hVGZQ8S5qyNYBUvwkrYfCKY=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 15 Aug 2025 04:56:24 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-NXIFOVXbqaH9IA8K5v36hVGZQ8S5qyNYBUvwkrYfCKY="
+        }
+      ]
+    },
+    {
+      "Route": "css/sidebar.rvtju7nyma.css",
+      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\nt4p1y7wbn-rvtju7nyma.gz",
+      "Selectors": [
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip",
+          "Quality": "0.000775795190"
+        }
+      ],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "1288"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"NXIFOVXbqaH9IA8K5v36hVGZQ8S5qyNYBUvwkrYfCKY=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 15 Aug 2025 04:56:24 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "W/\"+ZdJ4n9w2/WxURVyG164xF01vXHLydpqZDDPdP22igc=\""
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "rvtju7nyma"
+        },
+        {
+          "Name": "label",
+          "Value": "css/sidebar.css"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-+ZdJ4n9w2/WxURVyG164xF01vXHLydpqZDDPdP22igc="
+        }
+      ]
+    },
+    {
+      "Route": "css/sidebar.rvtju7nyma.css",
+      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\css\\sidebar.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "3947"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"+ZdJ4n9w2/WxURVyG164xF01vXHLydpqZDDPdP22igc=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 15 Aug 2025 04:56:24 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -4788,7 +4967,7 @@
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "1ya4k69qoy"
+          "Value": "rvtju7nyma"
         },
         {
           "Name": "label",
@@ -4796,13 +4975,13 @@
         },
         {
           "Name": "integrity",
-          "Value": "sha256-aYxNI+6oEWwfK3laLpDlPzrNC4dde/wSMtp+cKQbO5o="
+          "Value": "sha256-+ZdJ4n9w2/WxURVyG164xF01vXHLydpqZDDPdP22igc="
         }
       ]
     },
     {
-      "Route": "css/sidebar.1ya4k69qoy.css.gz",
-      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\nt4p1y7wbn-1ya4k69qoy.gz",
+      "Route": "css/sidebar.rvtju7nyma.css.gz",
+      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\nt4p1y7wbn-rvtju7nyma.gz",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -4811,7 +4990,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "1269"
+          "Value": "1288"
         },
         {
           "Name": "Content-Type",
@@ -4819,11 +4998,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"qM1qf8ZC7BOeh0zetJEwsyxfdIHfe2CqE5dYmg00ZBM=\""
+          "Value": "\"NXIFOVXbqaH9IA8K5v36hVGZQ8S5qyNYBUvwkrYfCKY=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 04:56:24 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -4841,7 +5020,7 @@
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "1ya4k69qoy"
+          "Value": "rvtju7nyma"
         },
         {
           "Name": "label",
@@ -4849,144 +5028,7 @@
         },
         {
           "Name": "integrity",
-          "Value": "sha256-qM1qf8ZC7BOeh0zetJEwsyxfdIHfe2CqE5dYmg00ZBM="
-        }
-      ]
-    },
-    {
-      "Route": "css/sidebar.css",
-      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\nt4p1y7wbn-1ya4k69qoy.gz",
-      "Selectors": [
-        {
-          "Name": "Content-Encoding",
-          "Value": "gzip",
-          "Quality": "0.000787401575"
-        }
-      ],
-      "ResponseHeaders": [
-        {
-          "Name": "Accept-Ranges",
-          "Value": "bytes"
-        },
-        {
-          "Name": "Content-Length",
-          "Value": "1269"
-        },
-        {
-          "Name": "ETag",
-          "Value": "\"qM1qf8ZC7BOeh0zetJEwsyxfdIHfe2CqE5dYmg00ZBM=\""
-        },
-        {
-          "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
-        },
-        {
-          "Name": "Cache-Control",
-          "Value": "no-cache"
-        },
-        {
-          "Name": "Content-Encoding",
-          "Value": "gzip"
-        },
-        {
-          "Name": "Vary",
-          "Value": "Content-Encoding"
-        },
-        {
-          "Name": "Content-Type",
-          "Value": "text/css"
-        },
-        {
-          "Name": "ETag",
-          "Value": "W/\"aYxNI+6oEWwfK3laLpDlPzrNC4dde/wSMtp+cKQbO5o=\""
-        }
-      ],
-      "EndpointProperties": [
-        {
-          "Name": "integrity",
-          "Value": "sha256-aYxNI+6oEWwfK3laLpDlPzrNC4dde/wSMtp+cKQbO5o="
-        }
-      ]
-    },
-    {
-      "Route": "css/sidebar.css",
-      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\css\\sidebar.css",
-      "Selectors": [],
-      "ResponseHeaders": [
-        {
-          "Name": "Accept-Ranges",
-          "Value": "bytes"
-        },
-        {
-          "Name": "Content-Length",
-          "Value": "3841"
-        },
-        {
-          "Name": "Content-Type",
-          "Value": "text/css"
-        },
-        {
-          "Name": "ETag",
-          "Value": "\"aYxNI+6oEWwfK3laLpDlPzrNC4dde/wSMtp+cKQbO5o=\""
-        },
-        {
-          "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
-        },
-        {
-          "Name": "Cache-Control",
-          "Value": "no-cache"
-        }
-      ],
-      "EndpointProperties": [
-        {
-          "Name": "integrity",
-          "Value": "sha256-aYxNI+6oEWwfK3laLpDlPzrNC4dde/wSMtp+cKQbO5o="
-        }
-      ]
-    },
-    {
-      "Route": "css/sidebar.css.gz",
-      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\nt4p1y7wbn-1ya4k69qoy.gz",
-      "Selectors": [],
-      "ResponseHeaders": [
-        {
-          "Name": "Accept-Ranges",
-          "Value": "bytes"
-        },
-        {
-          "Name": "Content-Length",
-          "Value": "1269"
-        },
-        {
-          "Name": "Content-Type",
-          "Value": "text/css"
-        },
-        {
-          "Name": "ETag",
-          "Value": "\"qM1qf8ZC7BOeh0zetJEwsyxfdIHfe2CqE5dYmg00ZBM=\""
-        },
-        {
-          "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
-        },
-        {
-          "Name": "Cache-Control",
-          "Value": "no-cache"
-        },
-        {
-          "Name": "Content-Encoding",
-          "Value": "gzip"
-        },
-        {
-          "Name": "Vary",
-          "Value": "Content-Encoding"
-        }
-      ],
-      "EndpointProperties": [
-        {
-          "Name": "integrity",
-          "Value": "sha256-qM1qf8ZC7BOeh0zetJEwsyxfdIHfe2CqE5dYmg00ZBM="
+          "Value": "sha256-NXIFOVXbqaH9IA8K5v36hVGZQ8S5qyNYBUvwkrYfCKY="
         }
       ]
     },
@@ -6021,7 +6063,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -6082,7 +6124,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -6127,7 +6169,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -6182,7 +6224,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -6235,7 +6277,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -6272,7 +6314,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -6319,7 +6361,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -6380,7 +6422,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -6425,7 +6467,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -6480,7 +6522,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -6533,7 +6575,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -6570,7 +6612,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -6617,7 +6659,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -6678,7 +6720,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -6723,7 +6765,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -6778,7 +6820,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -6831,7 +6873,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -6868,7 +6910,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -6915,7 +6957,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -6976,7 +7018,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -7021,7 +7063,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -7076,7 +7118,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -7129,7 +7171,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -7166,7 +7208,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -7213,7 +7255,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -7266,7 +7308,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -7303,7 +7345,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -7350,7 +7392,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -7411,7 +7453,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -7456,7 +7498,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -7511,7 +7553,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -7572,7 +7614,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -7617,7 +7659,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -7672,7 +7714,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -7725,7 +7767,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -7762,7 +7804,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -7809,7 +7851,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -7862,7 +7904,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -7899,7 +7941,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -7946,7 +7988,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -8007,7 +8049,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -8052,7 +8094,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -8107,7 +8149,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -8168,7 +8210,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -8213,7 +8255,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -8268,7 +8310,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -8321,7 +8363,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -8358,7 +8400,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -8405,7 +8447,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -8458,7 +8500,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -8495,7 +8537,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -8542,7 +8584,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -8603,7 +8645,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -8648,7 +8690,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -8703,7 +8745,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -8764,7 +8806,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -8809,7 +8851,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -8864,7 +8906,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -8917,7 +8959,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -8954,7 +8996,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -9001,7 +9043,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -9062,7 +9104,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -9107,7 +9149,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -9162,7 +9204,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -9215,7 +9257,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -9252,7 +9294,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -9299,7 +9341,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -9360,7 +9402,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -9405,7 +9447,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -9460,7 +9502,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -9513,7 +9555,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -9550,7 +9592,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -9597,7 +9639,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -9658,7 +9700,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -9703,7 +9745,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -9758,7 +9800,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -9811,7 +9853,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -9848,7 +9890,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -9895,7 +9937,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -9948,7 +9990,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -9985,7 +10027,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -10032,7 +10074,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -10093,7 +10135,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -10138,7 +10180,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -10193,7 +10235,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -10246,7 +10288,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -10283,7 +10325,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -10330,7 +10372,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -10391,7 +10433,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -10436,7 +10478,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -10467,6 +10509,304 @@
       ]
     },
     {
+      "Route": "imagenes/iconos_sb/icono_ticket.svg",
+      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\m2cr21fcef-toodc6vf2l.gz",
+      "Selectors": [
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip",
+          "Quality": "0.003546099291"
+        }
+      ],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "281"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"tb/rN7hnxCkR5hfKa44qlM4qJjleFepG9cDoe1v+FkI=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 15 Aug 2025 04:46:21 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/svg+xml"
+        },
+        {
+          "Name": "ETag",
+          "Value": "W/\"PdIba8mKczQPpq2n/LFFjwyGvYKiifUy7Tu4VSXJvlg=\""
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-PdIba8mKczQPpq2n/LFFjwyGvYKiifUy7Tu4VSXJvlg="
+        }
+      ]
+    },
+    {
+      "Route": "imagenes/iconos_sb/icono_ticket.svg",
+      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\imagenes\\iconos_sb\\icono_ticket.svg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "496"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/svg+xml"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"PdIba8mKczQPpq2n/LFFjwyGvYKiifUy7Tu4VSXJvlg=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 15 Aug 2025 04:46:21 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-PdIba8mKczQPpq2n/LFFjwyGvYKiifUy7Tu4VSXJvlg="
+        }
+      ]
+    },
+    {
+      "Route": "imagenes/iconos_sb/icono_ticket.svg.gz",
+      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\m2cr21fcef-toodc6vf2l.gz",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "281"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/svg+xml"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"tb/rN7hnxCkR5hfKa44qlM4qJjleFepG9cDoe1v+FkI=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 15 Aug 2025 04:46:21 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-tb/rN7hnxCkR5hfKa44qlM4qJjleFepG9cDoe1v+FkI="
+        }
+      ]
+    },
+    {
+      "Route": "imagenes/iconos_sb/icono_ticket.toodc6vf2l.svg",
+      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\m2cr21fcef-toodc6vf2l.gz",
+      "Selectors": [
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip",
+          "Quality": "0.003546099291"
+        }
+      ],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "281"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"tb/rN7hnxCkR5hfKa44qlM4qJjleFepG9cDoe1v+FkI=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 15 Aug 2025 04:46:21 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/svg+xml"
+        },
+        {
+          "Name": "ETag",
+          "Value": "W/\"PdIba8mKczQPpq2n/LFFjwyGvYKiifUy7Tu4VSXJvlg=\""
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "toodc6vf2l"
+        },
+        {
+          "Name": "label",
+          "Value": "imagenes/iconos_sb/icono_ticket.svg"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-PdIba8mKczQPpq2n/LFFjwyGvYKiifUy7Tu4VSXJvlg="
+        }
+      ]
+    },
+    {
+      "Route": "imagenes/iconos_sb/icono_ticket.toodc6vf2l.svg",
+      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\imagenes\\iconos_sb\\icono_ticket.svg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "496"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/svg+xml"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"PdIba8mKczQPpq2n/LFFjwyGvYKiifUy7Tu4VSXJvlg=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 15 Aug 2025 04:46:21 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "toodc6vf2l"
+        },
+        {
+          "Name": "label",
+          "Value": "imagenes/iconos_sb/icono_ticket.svg"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-PdIba8mKczQPpq2n/LFFjwyGvYKiifUy7Tu4VSXJvlg="
+        }
+      ]
+    },
+    {
+      "Route": "imagenes/iconos_sb/icono_ticket.toodc6vf2l.svg.gz",
+      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\m2cr21fcef-toodc6vf2l.gz",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "281"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/svg+xml"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"tb/rN7hnxCkR5hfKa44qlM4qJjleFepG9cDoe1v+FkI=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 15 Aug 2025 04:46:21 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "toodc6vf2l"
+        },
+        {
+          "Name": "label",
+          "Value": "imagenes/iconos_sb/icono_ticket.svg.gz"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-tb/rN7hnxCkR5hfKa44qlM4qJjleFepG9cDoe1v+FkI="
+        }
+      ]
+    },
+    {
       "Route": "imagenes/iconos_sb/icono-asistencia.svg",
       "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\bkosiddmwt-xp7gbdlu71.gz",
       "Selectors": [
@@ -10491,7 +10831,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -10544,7 +10884,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -10581,7 +10921,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -10628,7 +10968,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -10689,7 +11029,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -10734,7 +11074,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -10789,7 +11129,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -10850,7 +11190,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -10895,7 +11235,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -10950,7 +11290,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -11003,7 +11343,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -11040,7 +11380,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -11087,7 +11427,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -11148,7 +11488,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -11193,7 +11533,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -11248,7 +11588,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -11301,7 +11641,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -11338,7 +11678,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -11549,7 +11889,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Thu, 14 Aug 2025 08:05:57 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -11610,7 +11950,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Thu, 14 Aug 2025 08:05:57 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -11655,7 +11995,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Thu, 14 Aug 2025 08:05:57 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -11710,7 +12050,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Thu, 14 Aug 2025 08:05:57 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -11763,7 +12103,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Thu, 14 Aug 2025 08:05:57 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -11800,7 +12140,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Thu, 14 Aug 2025 08:05:57 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -11847,7 +12187,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -11908,7 +12248,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -11953,7 +12293,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -12008,7 +12348,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -12061,7 +12401,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -12098,7 +12438,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Cache-Control",

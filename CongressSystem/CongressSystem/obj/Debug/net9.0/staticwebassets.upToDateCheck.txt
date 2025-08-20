@@ -51,6 +51,7 @@ D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwro
 D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\js\bootstrap.min.js.map
 D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.css.map
 D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.min.css
+D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\imagenes\iconos_sb\icono_ticket.svg
 D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\js\sidebar.js
 D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\imagenes\iconos_sb\icono-usuario.svg
 D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\js\bootstrap.esm.js
@@ -106,6 +107,7 @@ wwwroot\imagenes\iconos_sb\icono_menu.svg
 wwwroot\imagenes\iconos_sb\icono_pensum.svg
 wwwroot\imagenes\iconos_sb\icono_salir.svg
 wwwroot\imagenes\iconos_sb\icono_semestre.svg
+wwwroot\imagenes\iconos_sb\icono_ticket.svg
 wwwroot\imagenes\iconos_sb\icono-asistencia.svg
 wwwroot\imagenes\iconos_sb\icono-ciclo.svg
 wwwroot\imagenes\iconos_sb\icono-usuario.svg

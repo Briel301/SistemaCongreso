@@ -29,6 +29,7 @@ public class HomeController : Controller
 
     public async Task<IActionResult> GoOut()
     {
+        HttpContext.Session.Clear();
         await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
         return RedirectToAction("Login", "Access");
     }

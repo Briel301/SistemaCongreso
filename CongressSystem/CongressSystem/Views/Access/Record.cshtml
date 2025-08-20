@@ -22,6 +22,7 @@
 	</div>
 
 	<form asp-controller="Access" asp-action="Record" method="post">
+		@Html.AntiForgeryToken()
 		<div class="row my-2">
 			<div class="col-md-6">
 				<div class="form-group">

@@ -173,3 +173,10 @@ header {
 .sidebar.collapsed + .content-container {
     padding-left: 4.6rem;
 }
+
+.icon_logout {
+    width: 24px;
+    height: 24px;
+    filter: invert(100%);
+    flex-shrink: 0;
+}

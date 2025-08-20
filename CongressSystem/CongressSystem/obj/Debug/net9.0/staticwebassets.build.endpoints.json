@@ -599,174 +599,13 @@
       ]
     },
     {
-      "Route": "css/sidebar.1ya4k69qoy.css",
-      "AssetFile": "css/sidebar.css.gz",
-      "Selectors": [
-        {
-          "Name": "Content-Encoding",
-          "Value": "gzip",
-          "Quality": "0.000787401575"
-        }
-      ],
-      "ResponseHeaders": [
-        {
-          "Name": "Accept-Ranges",
-          "Value": "bytes"
-        },
-        {
-          "Name": "Cache-Control",
-          "Value": "max-age=31536000, immutable"
-        },
-        {
-          "Name": "Content-Encoding",
-          "Value": "gzip"
-        },
-        {
-          "Name": "Content-Length",
-          "Value": "1269"
-        },
-        {
-          "Name": "Content-Type",
-          "Value": "text/css"
-        },
-        {
-          "Name": "ETag",
-          "Value": "\"qM1qf8ZC7BOeh0zetJEwsyxfdIHfe2CqE5dYmg00ZBM=\""
-        },
-        {
-          "Name": "ETag",
-          "Value": "W/\"aYxNI+6oEWwfK3laLpDlPzrNC4dde/wSMtp+cKQbO5o=\""
-        },
-        {
-          "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
-        },
-        {
-          "Name": "Vary",
-          "Value": "Content-Encoding"
-        }
-      ],
-      "EndpointProperties": [
-        {
-          "Name": "fingerprint",
-          "Value": "1ya4k69qoy"
-        },
-        {
-          "Name": "integrity",
-          "Value": "sha256-aYxNI+6oEWwfK3laLpDlPzrNC4dde/wSMtp+cKQbO5o="
-        },
-        {
-          "Name": "label",
-          "Value": "css/sidebar.css"
-        }
-      ]
-    },
-    {
-      "Route": "css/sidebar.1ya4k69qoy.css",
-      "AssetFile": "css/sidebar.css",
-      "Selectors": [],
-      "ResponseHeaders": [
-        {
-          "Name": "Accept-Ranges",
-          "Value": "bytes"
-        },
-        {
-          "Name": "Cache-Control",
-          "Value": "max-age=31536000, immutable"
-        },
-        {
-          "Name": "Content-Length",
-          "Value": "3841"
-        },
-        {
-          "Name": "Content-Type",
-          "Value": "text/css"
-        },
-        {
-          "Name": "ETag",
-          "Value": "\"aYxNI+6oEWwfK3laLpDlPzrNC4dde/wSMtp+cKQbO5o=\""
-        },
-        {
-          "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
-        }
-      ],
-      "EndpointProperties": [
-        {
-          "Name": "fingerprint",
-          "Value": "1ya4k69qoy"
-        },
-        {
-          "Name": "integrity",
-          "Value": "sha256-aYxNI+6oEWwfK3laLpDlPzrNC4dde/wSMtp+cKQbO5o="
-        },
-        {
-          "Name": "label",
-          "Value": "css/sidebar.css"
-        }
-      ]
-    },
-    {
-      "Route": "css/sidebar.1ya4k69qoy.css.gz",
-      "AssetFile": "css/sidebar.css.gz",
-      "Selectors": [],
-      "ResponseHeaders": [
-        {
-          "Name": "Accept-Ranges",
-          "Value": "bytes"
-        },
-        {
-          "Name": "Cache-Control",
-          "Value": "max-age=31536000, immutable"
-        },
-        {
-          "Name": "Content-Encoding",
-          "Value": "gzip"
-        },
-        {
-          "Name": "Content-Length",
-          "Value": "1269"
-        },
-        {
-          "Name": "Content-Type",
-          "Value": "text/css"
-        },
-        {
-          "Name": "ETag",
-          "Value": "\"qM1qf8ZC7BOeh0zetJEwsyxfdIHfe2CqE5dYmg00ZBM=\""
-        },
-        {
-          "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
-        },
-        {
-          "Name": "Vary",
-          "Value": "Content-Encoding"
-        }
-      ],
-      "EndpointProperties": [
-        {
-          "Name": "fingerprint",
-          "Value": "1ya4k69qoy"
-        },
-        {
-          "Name": "integrity",
-          "Value": "sha256-qM1qf8ZC7BOeh0zetJEwsyxfdIHfe2CqE5dYmg00ZBM="
-        },
-        {
-          "Name": "label",
-          "Value": "css/sidebar.css.gz"
-        }
-      ]
-    },
-    {
       "Route": "css/sidebar.css",
       "AssetFile": "css/sidebar.css.gz",
       "Selectors": [
         {
           "Name": "Content-Encoding",
           "Value": "gzip",
-          "Quality": "0.000787401575"
+          "Quality": "0.000775795190"
         }
       ],
       "ResponseHeaders": [
@@ -784,7 +623,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "1269"
+          "Value": "1288"
         },
         {
           "Name": "Content-Type",
@@ -792,15 +631,15 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"qM1qf8ZC7BOeh0zetJEwsyxfdIHfe2CqE5dYmg00ZBM=\""
+          "Value": "\"NXIFOVXbqaH9IA8K5v36hVGZQ8S5qyNYBUvwkrYfCKY=\""
         },
         {
           "Name": "ETag",
-          "Value": "W/\"aYxNI+6oEWwfK3laLpDlPzrNC4dde/wSMtp+cKQbO5o=\""
+          "Value": "W/\"+ZdJ4n9w2/WxURVyG164xF01vXHLydpqZDDPdP22igc=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 04:56:24 GMT"
         },
         {
           "Name": "Vary",
@@ -810,7 +649,7 @@
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-aYxNI+6oEWwfK3laLpDlPzrNC4dde/wSMtp+cKQbO5o="
+          "Value": "sha256-+ZdJ4n9w2/WxURVyG164xF01vXHLydpqZDDPdP22igc="
         }
       ]
     },
@@ -829,7 +668,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "3841"
+          "Value": "3947"
         },
         {
           "Name": "Content-Type",
@@ -837,17 +676,17 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"aYxNI+6oEWwfK3laLpDlPzrNC4dde/wSMtp+cKQbO5o=\""
+          "Value": "\"+ZdJ4n9w2/WxURVyG164xF01vXHLydpqZDDPdP22igc=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 04:56:24 GMT"
         }
       ],
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-aYxNI+6oEWwfK3laLpDlPzrNC4dde/wSMtp+cKQbO5o="
+          "Value": "sha256-+ZdJ4n9w2/WxURVyG164xF01vXHLydpqZDDPdP22igc="
         }
       ]
     },
@@ -870,7 +709,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "1269"
+          "Value": "1288"
         },
         {
           "Name": "Content-Type",
@@ -878,11 +717,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"qM1qf8ZC7BOeh0zetJEwsyxfdIHfe2CqE5dYmg00ZBM=\""
+          "Value": "\"NXIFOVXbqaH9IA8K5v36hVGZQ8S5qyNYBUvwkrYfCKY=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 04:56:24 GMT"
         },
         {
           "Name": "Vary",
@@ -892,7 +731,168 @@
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-qM1qf8ZC7BOeh0zetJEwsyxfdIHfe2CqE5dYmg00ZBM="
+          "Value": "sha256-NXIFOVXbqaH9IA8K5v36hVGZQ8S5qyNYBUvwkrYfCKY="
+        }
+      ]
+    },
+    {
+      "Route": "css/sidebar.rvtju7nyma.css",
+      "AssetFile": "css/sidebar.css.gz",
+      "Selectors": [
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip",
+          "Quality": "0.000775795190"
+        }
+      ],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "1288"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"NXIFOVXbqaH9IA8K5v36hVGZQ8S5qyNYBUvwkrYfCKY=\""
+        },
+        {
+          "Name": "ETag",
+          "Value": "W/\"+ZdJ4n9w2/WxURVyG164xF01vXHLydpqZDDPdP22igc=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 15 Aug 2025 04:56:24 GMT"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "rvtju7nyma"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-+ZdJ4n9w2/WxURVyG164xF01vXHLydpqZDDPdP22igc="
+        },
+        {
+          "Name": "label",
+          "Value": "css/sidebar.css"
+        }
+      ]
+    },
+    {
+      "Route": "css/sidebar.rvtju7nyma.css",
+      "AssetFile": "css/sidebar.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "3947"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"+ZdJ4n9w2/WxURVyG164xF01vXHLydpqZDDPdP22igc=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 15 Aug 2025 04:56:24 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "rvtju7nyma"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-+ZdJ4n9w2/WxURVyG164xF01vXHLydpqZDDPdP22igc="
+        },
+        {
+          "Name": "label",
+          "Value": "css/sidebar.css"
+        }
+      ]
+    },
+    {
+      "Route": "css/sidebar.rvtju7nyma.css.gz",
+      "AssetFile": "css/sidebar.css.gz",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "1288"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"NXIFOVXbqaH9IA8K5v36hVGZQ8S5qyNYBUvwkrYfCKY=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 15 Aug 2025 04:56:24 GMT"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "rvtju7nyma"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-NXIFOVXbqaH9IA8K5v36hVGZQ8S5qyNYBUvwkrYfCKY="
+        },
+        {
+          "Name": "label",
+          "Value": "css/sidebar.css.gz"
         }
       ]
     },
@@ -2107,7 +2107,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -2148,7 +2148,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         }
       ],
       "EndpointProperties": [
@@ -2189,7 +2189,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -2244,7 +2244,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -2293,7 +2293,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         }
       ],
       "EndpointProperties": [
@@ -2342,7 +2342,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -2405,7 +2405,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -2454,7 +2454,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         }
       ],
       "EndpointProperties": [
@@ -2503,7 +2503,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -2566,7 +2566,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -2607,7 +2607,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         }
       ],
       "EndpointProperties": [
@@ -2648,7 +2648,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -2703,7 +2703,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -2752,7 +2752,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         }
       ],
       "EndpointProperties": [
@@ -2801,7 +2801,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -2864,7 +2864,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -2905,7 +2905,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         }
       ],
       "EndpointProperties": [
@@ -2946,7 +2946,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -3001,7 +3001,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -3050,7 +3050,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         }
       ],
       "EndpointProperties": [
@@ -3099,7 +3099,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -3162,7 +3162,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -3203,7 +3203,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         }
       ],
       "EndpointProperties": [
@@ -3244,7 +3244,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -3299,7 +3299,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -3348,7 +3348,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         }
       ],
       "EndpointProperties": [
@@ -3397,7 +3397,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -3460,7 +3460,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -3501,7 +3501,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         }
       ],
       "EndpointProperties": [
@@ -3542,7 +3542,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -3597,7 +3597,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -3646,7 +3646,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         }
       ],
       "EndpointProperties": [
@@ -3695,7 +3695,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -3758,7 +3758,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -3799,7 +3799,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         }
       ],
       "EndpointProperties": [
@@ -3840,7 +3840,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -3895,7 +3895,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -3944,7 +3944,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         }
       ],
       "EndpointProperties": [
@@ -3993,7 +3993,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -4056,7 +4056,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -4097,7 +4097,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         }
       ],
       "EndpointProperties": [
@@ -4138,7 +4138,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -4193,7 +4193,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -4234,7 +4234,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         }
       ],
       "EndpointProperties": [
@@ -4275,7 +4275,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -4330,7 +4330,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -4379,7 +4379,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         }
       ],
       "EndpointProperties": [
@@ -4428,7 +4428,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -4491,7 +4491,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -4540,7 +4540,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         }
       ],
       "EndpointProperties": [
@@ -4589,7 +4589,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -4652,7 +4652,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -4693,7 +4693,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         }
       ],
       "EndpointProperties": [
@@ -4734,7 +4734,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -4789,7 +4789,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -4830,7 +4830,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         }
       ],
       "EndpointProperties": [
@@ -4871,7 +4871,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -4926,7 +4926,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -4975,7 +4975,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         }
       ],
       "EndpointProperties": [
@@ -5024,7 +5024,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -5087,7 +5087,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -5136,7 +5136,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         }
       ],
       "EndpointProperties": [
@@ -5185,7 +5185,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -5248,7 +5248,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -5289,7 +5289,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         }
       ],
       "EndpointProperties": [
@@ -5330,7 +5330,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -5385,7 +5385,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -5426,7 +5426,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         }
       ],
       "EndpointProperties": [
@@ -5467,7 +5467,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -5522,7 +5522,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -5571,7 +5571,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         }
       ],
       "EndpointProperties": [
@@ -5620,7 +5620,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -5683,7 +5683,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -5732,7 +5732,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         }
       ],
       "EndpointProperties": [
@@ -5781,7 +5781,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -5844,7 +5844,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -5885,7 +5885,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         }
       ],
       "EndpointProperties": [
@@ -5926,7 +5926,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -5981,7 +5981,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -6030,7 +6030,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         }
       ],
       "EndpointProperties": [
@@ -6079,7 +6079,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -6142,7 +6142,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -6183,7 +6183,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         }
       ],
       "EndpointProperties": [
@@ -6224,7 +6224,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -6279,7 +6279,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -6328,7 +6328,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         }
       ],
       "EndpointProperties": [
@@ -6377,7 +6377,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -6440,7 +6440,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -6481,7 +6481,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         }
       ],
       "EndpointProperties": [
@@ -6522,7 +6522,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -6577,7 +6577,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -6626,7 +6626,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         }
       ],
       "EndpointProperties": [
@@ -6675,7 +6675,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -6738,7 +6738,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -6779,7 +6779,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         }
       ],
       "EndpointProperties": [
@@ -6820,7 +6820,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -6875,7 +6875,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -6916,7 +6916,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         }
       ],
       "EndpointProperties": [
@@ -6957,7 +6957,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -7012,7 +7012,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -7061,7 +7061,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         }
       ],
       "EndpointProperties": [
@@ -7110,7 +7110,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -7173,7 +7173,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -7214,7 +7214,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         }
       ],
       "EndpointProperties": [
@@ -7255,7 +7255,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -7310,7 +7310,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -7359,7 +7359,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         }
       ],
       "EndpointProperties": [
@@ -7408,7 +7408,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -7427,6 +7427,304 @@
         {
           "Name": "label",
           "Value": "imagenes/iconos_sb/icono_semestre.svg.gz"
+        }
+      ]
+    },
+    {
+      "Route": "imagenes/iconos_sb/icono_ticket.svg",
+      "AssetFile": "imagenes/iconos_sb/icono_ticket.svg.gz",
+      "Selectors": [
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip",
+          "Quality": "0.003546099291"
+        }
+      ],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "281"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/svg+xml"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"tb/rN7hnxCkR5hfKa44qlM4qJjleFepG9cDoe1v+FkI=\""
+        },
+        {
+          "Name": "ETag",
+          "Value": "W/\"PdIba8mKczQPpq2n/LFFjwyGvYKiifUy7Tu4VSXJvlg=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 15 Aug 2025 04:46:21 GMT"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-PdIba8mKczQPpq2n/LFFjwyGvYKiifUy7Tu4VSXJvlg="
+        }
+      ]
+    },
+    {
+      "Route": "imagenes/iconos_sb/icono_ticket.svg",
+      "AssetFile": "imagenes/iconos_sb/icono_ticket.svg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "496"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/svg+xml"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"PdIba8mKczQPpq2n/LFFjwyGvYKiifUy7Tu4VSXJvlg=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 15 Aug 2025 04:46:21 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-PdIba8mKczQPpq2n/LFFjwyGvYKiifUy7Tu4VSXJvlg="
+        }
+      ]
+    },
+    {
+      "Route": "imagenes/iconos_sb/icono_ticket.svg.gz",
+      "AssetFile": "imagenes/iconos_sb/icono_ticket.svg.gz",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "281"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/svg+xml"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"tb/rN7hnxCkR5hfKa44qlM4qJjleFepG9cDoe1v+FkI=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 15 Aug 2025 04:46:21 GMT"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-tb/rN7hnxCkR5hfKa44qlM4qJjleFepG9cDoe1v+FkI="
+        }
+      ]
+    },
+    {
+      "Route": "imagenes/iconos_sb/icono_ticket.toodc6vf2l.svg",
+      "AssetFile": "imagenes/iconos_sb/icono_ticket.svg.gz",
+      "Selectors": [
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip",
+          "Quality": "0.003546099291"
+        }
+      ],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "281"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/svg+xml"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"tb/rN7hnxCkR5hfKa44qlM4qJjleFepG9cDoe1v+FkI=\""
+        },
+        {
+          "Name": "ETag",
+          "Value": "W/\"PdIba8mKczQPpq2n/LFFjwyGvYKiifUy7Tu4VSXJvlg=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 15 Aug 2025 04:46:21 GMT"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "toodc6vf2l"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-PdIba8mKczQPpq2n/LFFjwyGvYKiifUy7Tu4VSXJvlg="
+        },
+        {
+          "Name": "label",
+          "Value": "imagenes/iconos_sb/icono_ticket.svg"
+        }
+      ]
+    },
+    {
+      "Route": "imagenes/iconos_sb/icono_ticket.toodc6vf2l.svg",
+      "AssetFile": "imagenes/iconos_sb/icono_ticket.svg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "496"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/svg+xml"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"PdIba8mKczQPpq2n/LFFjwyGvYKiifUy7Tu4VSXJvlg=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 15 Aug 2025 04:46:21 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "toodc6vf2l"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-PdIba8mKczQPpq2n/LFFjwyGvYKiifUy7Tu4VSXJvlg="
+        },
+        {
+          "Name": "label",
+          "Value": "imagenes/iconos_sb/icono_ticket.svg"
+        }
+      ]
+    },
+    {
+      "Route": "imagenes/iconos_sb/icono_ticket.toodc6vf2l.svg.gz",
+      "AssetFile": "imagenes/iconos_sb/icono_ticket.svg.gz",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "281"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/svg+xml"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"tb/rN7hnxCkR5hfKa44qlM4qJjleFepG9cDoe1v+FkI=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 15 Aug 2025 04:46:21 GMT"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "toodc6vf2l"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-tb/rN7hnxCkR5hfKa44qlM4qJjleFepG9cDoe1v+FkI="
+        },
+        {
+          "Name": "label",
+          "Value": "imagenes/iconos_sb/icono_ticket.svg.gz"
         }
       ]
     },
@@ -7471,7 +7769,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Thu, 14 Aug 2025 08:05:57 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -7520,7 +7818,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Thu, 14 Aug 2025 08:05:57 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         }
       ],
       "EndpointProperties": [
@@ -7569,7 +7867,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Thu, 14 Aug 2025 08:05:57 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -7632,7 +7930,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Thu, 14 Aug 2025 08:05:57 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -7673,7 +7971,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Thu, 14 Aug 2025 08:05:57 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         }
       ],
       "EndpointProperties": [
@@ -7714,7 +8012,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Thu, 14 Aug 2025 08:05:57 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -7769,7 +8067,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -7818,7 +8116,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         }
       ],
       "EndpointProperties": [
@@ -7867,7 +8165,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -7930,7 +8228,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",
@@ -7971,7 +8269,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         }
       ],
       "EndpointProperties": [
@@ -8012,7 +8310,7 @@
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:07:23 GMT"
+          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
         },
         {
           "Name": "Vary",

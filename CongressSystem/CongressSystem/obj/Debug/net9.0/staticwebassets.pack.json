@@ -121,6 +121,10 @@
       "PackagePath": "staticwebassets\\imagenes\\iconos_sb\\icono_semestre.svg"
     },
     {
+      "Id": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\imagenes\\iconos_sb\\icono_ticket.svg",
+      "PackagePath": "staticwebassets\\imagenes\\iconos_sb\\icono_ticket.svg"
+    },
+    {
       "Id": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\js\\Record.js",
       "PackagePath": "staticwebassets\\js\\Record.js"
     },
