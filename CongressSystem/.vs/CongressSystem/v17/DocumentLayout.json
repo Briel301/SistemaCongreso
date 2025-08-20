@@ -3,8 +3,16 @@
   "WorkspaceRootPath": "C:\\Users\\VICTUS\\Desktop\\SistemaCongreso\\CongressSystem\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|c:\\users\\victus\\desktop\\sistemacongreso\\congresssystem\\congresssystem\\controllers\\facultadcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|solutionrelative:congresssystem\\controllers\\facultadcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|c:\\users\\victus\\desktop\\sistemacongreso\\congresssystem\\congresssystem\\controllers\\carreracontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|solutionrelative:congresssystem\\controllers\\carreracontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|c:\\users\\victus\\desktop\\sistemacongreso\\congresssystem\\congresssystem\\views\\facultad\\facultad.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|solutionrelative:congresssystem\\views\\facultad\\facultad.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|c:\\users\\victus\\desktop\\sistemacongreso\\congresssystem\\congresssystem\\views\\carrera\\carrera.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
@@ -22,29 +30,58 @@
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Carrera.cshtml",
-              "DocumentMoniker": "C:\\Users\\VICTUS\\Desktop\\SistemaCongreso\\CongressSystem\\CongressSystem\\Views\\Carrera\\Carrera.cshtml",
-              "RelativeDocumentMoniker": "CongressSystem\\Views\\Carrera\\Carrera.cshtml",
-              "ToolTip": "C:\\Users\\VICTUS\\Desktop\\SistemaCongreso\\CongressSystem\\CongressSystem\\Views\\Carrera\\Carrera.cshtml",
-              "RelativeToolTip": "CongressSystem\\Views\\Carrera\\Carrera.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 2,
+              "Title": "Facultad.cshtml",
+              "DocumentMoniker": "C:\\Users\\VICTUS\\Desktop\\SistemaCongreso\\CongressSystem\\CongressSystem\\Views\\Facultad\\Facultad.cshtml",
+              "RelativeDocumentMoniker": "CongressSystem\\Views\\Facultad\\Facultad.cshtml",
+              "ToolTip": "C:\\Users\\VICTUS\\Desktop\\SistemaCongreso\\CongressSystem\\CongressSystem\\Views\\Facultad\\Facultad.cshtml",
+              "RelativeToolTip": "CongressSystem\\Views\\Facultad\\Facultad.cshtml",
+              "ViewState": "AgIAAFAAAAAAAAAAAAAwwHoAAAAGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-08-14T23:17:49.647Z",
+              "WhenOpened": "2025-08-20T23:17:34.601Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "FacultadController.cs",
+              "DocumentMoniker": "C:\\Users\\VICTUS\\Desktop\\SistemaCongreso\\CongressSystem\\CongressSystem\\Controllers\\FacultadController.cs",
+              "RelativeDocumentMoniker": "CongressSystem\\Controllers\\FacultadController.cs",
+              "ToolTip": "C:\\Users\\VICTUS\\Desktop\\SistemaCongreso\\CongressSystem\\CongressSystem\\Controllers\\FacultadController.cs",
+              "RelativeToolTip": "CongressSystem\\Controllers\\FacultadController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-20T23:16:42.426Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Carrera.cshtml",
+              "DocumentMoniker": "C:\\Users\\VICTUS\\Desktop\\SistemaCongreso\\CongressSystem\\CongressSystem\\Views\\Carrera\\Carrera.cshtml",
+              "RelativeDocumentMoniker": "CongressSystem\\Views\\Carrera\\Carrera.cshtml",
+              "ToolTip": "C:\\Users\\VICTUS\\Desktop\\SistemaCongreso\\CongressSystem\\CongressSystem\\Views\\Carrera\\Carrera.cshtml",
+              "RelativeToolTip": "CongressSystem\\Views\\Carrera\\Carrera.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-14T23:17:49.647Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
               "Title": "CarreraController.cs",
               "DocumentMoniker": "C:\\Users\\VICTUS\\Desktop\\SistemaCongreso\\CongressSystem\\CongressSystem\\Controllers\\CarreraController.cs",
               "RelativeDocumentMoniker": "CongressSystem\\Controllers\\CarreraController.cs",
               "ToolTip": "C:\\Users\\VICTUS\\Desktop\\SistemaCongreso\\CongressSystem\\CongressSystem\\Controllers\\CarreraController.cs",
               "RelativeToolTip": "CongressSystem\\Controllers\\CarreraController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAkAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-08-14T23:16:31.873Z",
               "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
             }
           ]
         },
