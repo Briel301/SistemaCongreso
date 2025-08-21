@@ -9,6 +9,7 @@ using CongressSystem.Models;
 
 namespace CongressSystem.Controllers
 {
+    //[Route("Congresista")]
     public class CongresistaController : Controller
     {
         private readonly CongressSystemContext _context;
@@ -44,26 +45,26 @@ namespace CongressSystem.Controllers
             return View(congresistum);
         }
 
-        // GET: Congresista/Create
         public IActionResult Create()
         {
             ViewData["CodigoAbreviatura"] = new SelectList(_context.Abreviaturas, "CodigoAbreviatura", "CodigoAbreviatura");
             return View();
         }
 
-        // POST: Congresista/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("CodigoCongresista,CodigoAbreviatura,NombresCongresista,BiografiaCongresista,FotoCongresista,ProfesionConferencista,EstadoCongresista")] Congresistum congresistum)
         {
+            // Elimina validación de la navegación
+            ModelState.Remove("CodigoAbreviaturaNavigation");
+
             if (ModelState.IsValid)
             {
                 _context.Add(congresistum);
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
+
             ViewData["CodigoAbreviatura"] = new SelectList(_context.Abreviaturas, "CodigoAbreviatura", "CodigoAbreviatura", congresistum.CodigoAbreviatura);
             return View(congresistum);
         }
@@ -81,13 +82,12 @@ namespace CongressSystem.Controllers
             {
                 return NotFound();
             }
+
             ViewData["CodigoAbreviatura"] = new SelectList(_context.Abreviaturas, "CodigoAbreviatura", "CodigoAbreviatura", congresistum.CodigoAbreviatura);
             return View(congresistum);
         }
 
         // POST: Congresista/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("CodigoCongresista,CodigoAbreviatura,NombresCongresista,BiografiaCongresista,FotoCongresista,ProfesionConferencista,EstadoCongresista")] Congresistum congresistum)
@@ -96,6 +96,9 @@ namespace CongressSystem.Controllers
             {
                 return NotFound();
             }
+
+            // Evitamos que la navegación sea requerida
+            ModelState.Remove("CodigoAbreviaturaNavigation");
 
             if (ModelState.IsValid)
             {
@@ -106,7 +109,7 @@ namespace CongressSystem.Controllers
                 }
                 catch (DbUpdateConcurrencyException)
                 {
-                    if (!CongresistumExists(congresistum.CodigoCongresista))
+                    if (!_context.Congresista.Any(e => e.CodigoCongresista == congresistum.CodigoCongresista))
                     {
                         return NotFound();
                     }
@@ -117,9 +120,11 @@ namespace CongressSystem.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
+
             ViewData["CodigoAbreviatura"] = new SelectList(_context.Abreviaturas, "CodigoAbreviatura", "CodigoAbreviatura", congresistum.CodigoAbreviatura);
             return View(congresistum);
         }
+
 
         // GET: Congresista/Delete/5
         public async Task<IActionResult> Delete(int? id)
@@ -140,20 +145,29 @@ namespace CongressSystem.Controllers
             return View(congresistum);
         }
 
-        // POST: Congresista/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var congresistum = await _context.Congresista.FindAsync(id);
-            if (congresistum != null)
+            if (congresistum == null)
+                return NotFound();
+
+            try
             {
                 _context.Congresista.Remove(congresistum);
+                await _context.SaveChangesAsync();
+            }
+            catch (DbUpdateException ex)
+            {
+                // Aquí capturas violaciones de FK
+                ModelState.AddModelError(string.Empty, "No se puede borrar porque hay registros dependientes.");
+                return View(congresistum);
             }
 
-            await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
+
 
         private bool CongresistumExists(int id)
         {
