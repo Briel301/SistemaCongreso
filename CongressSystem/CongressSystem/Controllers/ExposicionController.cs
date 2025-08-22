@@ -54,12 +54,13 @@ namespace CongressSystem.Controllers
         }
 
         // POST: Exposicion/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("CodigoExposicion,IdCongreso,CodigoCongresista,NombreExposicion,FechaExposicion,SalaExposicion,EstadoExposicion")] Exposicion exposicion)
         {
+            ModelState.Remove("CodigoCongresistaNavigation");
+            ModelState.Remove("IdCongresoNavigation");
+
             if (ModelState.IsValid)
             {
                 _context.Add(exposicion);
@@ -89,9 +90,6 @@ namespace CongressSystem.Controllers
             return View(exposicion);
         }
 
-        // POST: Exposicion/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("CodigoExposicion,IdCongreso,CodigoCongresista,NombreExposicion,FechaExposicion,SalaExposicion,EstadoExposicion")] Exposicion exposicion)
@@ -100,6 +98,9 @@ namespace CongressSystem.Controllers
             {
                 return NotFound();
             }
+
+            ModelState.Remove("CodigoCongresistaNavigation");
+            ModelState.Remove("IdCongresoNavigation");
 
             if (ModelState.IsValid)
             {
@@ -110,11 +111,11 @@ namespace CongressSystem.Controllers
                 }
                 catch (DbUpdateConcurrencyException)
                 {
-                    if (!ExposicionExists(exposicion.CodigoExposicion))
+                    if (!_context.Exposicions.Any(e => e.CodigoExposicion == exposicion.CodigoExposicion))
                     {
                         return NotFound();
-                    }
-                    else
+                    } 
+                    else 
                     {
                         throw;
                     }
@@ -152,12 +153,22 @@ namespace CongressSystem.Controllers
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var exposicion = await _context.Exposicions.FindAsync(id);
-            if (exposicion != null)
+            if (exposicion == null)
             {
-                _context.Exposicions.Remove(exposicion);
+                return NotFound();
             }
 
-            await _context.SaveChangesAsync();
+            try
+            {
+                _context.Exposicions.Remove(exposicion);
+                await _context.SaveChangesAsync();
+            }
+            catch (DbUpdateException ex)
+            {
+                ModelState.AddModelError(string.Empty, "No se puede borrar porque hay registros dependientes.");
+                return View(exposicion);
+            }
+
             return RedirectToAction(nameof(Index));
         }
 
