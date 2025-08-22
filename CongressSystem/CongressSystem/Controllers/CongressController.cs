@@ -22,7 +22,6 @@ namespace CongressSystem.Controllers
             _DBContext = context;
         }
 
-
         [HttpGet]
         public IActionResult Congresista()
         {
@@ -112,8 +111,6 @@ namespace CongressSystem.Controllers
             return File(archivo, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", nombreArchivo);
         }
 
-
-
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Ticket(int Cantidad)
@@ -148,14 +145,36 @@ namespace CongressSystem.Controllers
 
                 AlertUtil.SetAlert(this, "¡Éxito!", $"Se han creado {Cantidad} tickets", "success");
             }
-            catch
+            catch (Exception ex)
             {
-                AlertUtil.SetAlert(this, "¡Error!", "Ocurrió un error. Por favor, inténtelo de nuevo más tarde.", "error");
+                AlertUtil.SetAlert(this, "¡Error!", $"Ocurrió un error: {ex.Message}", "error");
             }
 
             return RedirectToAction("Ticket", "Congress");
         }
 
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult EliminarTicket (int idTicket)
+        {
+
+            try
+            {
+                Ticket oTicket = _DBContext.Tickets.Where(t => t.CodigoTicket == idTicket).FirstOrDefault();
+
+                _DBContext.Tickets.Remove(oTicket);
+                _DBContext.SaveChanges();
+
+                AlertUtil.SetAlert(this, "¡Éxito!", "El ticket seleccionado ha sido eliminado correctamente.", "success");
+
+            }
+            catch (Exception ex)
+            {
+                AlertUtil.SetAlert(this, "¡Error!", $"Ocurrió un error: {ex.Message}", "error");
+            }
+
+            return RedirectToAction("Ticket", "Congress");
+        }
 
 
 

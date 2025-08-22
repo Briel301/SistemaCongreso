@@ -1,4 +1,6 @@
-﻿@{
+﻿@using System.Text.Json
+
+@{
     var title = TempData["AlertTitle"] as string ?? "Título";
     var text = TempData["AlertText"] as string ?? "";
     var icon = TempData["AlertIcon"] as string ?? "info";
@@ -11,11 +13,12 @@
 
 <script>
     Swal.fire({
-        title: '@title',
-        text: '@text',
-        icon: '@icon',
+        title: @Html.Raw(JsonSerializer.Serialize(title)),
+        text: @Html.Raw(JsonSerializer.Serialize(text)),
+        icon: @Html.Raw(JsonSerializer.Serialize(icon)),
         showConfirmButton: @showConfirmButton.ToString().ToLower(),
-        confirmButtonText: '@confirmButtonText',
+        confirmButtonText: @Html.Raw(JsonSerializer.Serialize(confirmButtonText)),
+   
     @if (!showConfirmButton)
     {
         <text>timer: @timer, timerProgressBar: true,</text>

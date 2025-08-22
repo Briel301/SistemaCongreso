@@ -125,8 +125,24 @@
       "PackagePath": "staticwebassets\\imagenes\\iconos_sb\\icono_ticket.svg"
     },
     {
+      "Id": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\js\\AlertTicket.js",
+      "PackagePath": "staticwebassets\\js\\AlertTicket.js"
+    },
+    {
+      "Id": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\js\\ConfirmDelete.js",
+      "PackagePath": "staticwebassets\\js\\ConfirmDelete.js"
+    },
+    {
       "Id": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\js\\Record.js",
       "PackagePath": "staticwebassets\\js\\Record.js"
+    },
+    {
+      "Id": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\js\\UpdatePerfil.js",
+      "PackagePath": "staticwebassets\\js\\UpdatePerfil.js"
+    },
+    {
+      "Id": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\js\\pensumFilter.js",
+      "PackagePath": "staticwebassets\\js\\pensumFilter.js"
     },
     {
       "Id": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\js\\sidebar.js",

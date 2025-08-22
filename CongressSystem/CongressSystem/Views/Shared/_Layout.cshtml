@@ -21,10 +21,10 @@
             <div class="brand">
                 <img src="~/imagenes/EmprendeTecLogo.png" alt="icon-emprendetec" class="logo" />
             </div>
-        </div>    
+        </div>
         <div class="right">
-            <a href="#" class="btn-logout text-white">
-               Mi Perfil
+            <a asp-controller="Home" asp-action="Perfil" class="btn-usuario">
+                <img src="~/imagenes/iconos_sb/icono-usuario.svg" class="icon_logout" alt="" />
             </a>
             <a asp-controller="Home" asp-action="GoOut" class="btn-logout text-white">
                 <img src="~/imagenes/iconos_sb/icono_logout.svg" class="icon_logout" alt="" />
@@ -36,7 +36,7 @@
             <nav>
                 <ul>
                     <li>
-                        <a asp-controller="Home" asp-action="Index">  
+                        <a asp-controller="Home" asp-action="Index">
                             <img src="~/imagenes/iconos_sb/icono_inicio.svg" alt="" />
                             <span>
                                 Inicio
@@ -45,7 +45,7 @@
                     </li>
                     <li>
                         <p class="m-0 ms-3 p-0 text-white fw-bold">PERSONA</p>
-                        <a asp-controller="Home" asp-action="Privacy">                      
+                        <a asp-controller="Home" asp-action="Privacy">
                             <img src="~/imagenes/iconos_sb/icono_listado.svg" alt="" />
                             <span>
                                 Listado Asistentes
@@ -104,7 +104,7 @@
                             </span>
                         </a>
                     </li>
-                    <li>                       
+                    <li>
                         <a asp-controller="Pensum" asp-action="Pensum">
                             <img src="~/imagenes/iconos_sb/icono_pensum.svg" alt="" />
                             <span>
@@ -152,9 +152,19 @@
                             </span>
                         </a>
                     </li>
+                    <li>
+                        <p class="m-0 ms-3 p-0 text-white fw-bold">Otros</p>
+                        <a asp-controller="Home" asp-action="Perfil">
+                            <img src="~/imagenes/iconos_sb/icono-usuario.svg" alt="" />
+                            <span>
+                                Datos Personales
+                            </span>
+                        </a>
+                    </li>
                 </ul>
             </nav>
         </div>
+        <div class="overlay"></div>
         <div class="container-fluid content-container justify-content-center">
             <main role="main" class="pb-3">
                 @RenderBody()

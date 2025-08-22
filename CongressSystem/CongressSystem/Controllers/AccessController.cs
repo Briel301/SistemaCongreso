@@ -67,7 +67,7 @@ namespace CongressSystem.Controllers
                 new Claim("name", accountFound.NombresPersona.ToString()),
                 new Claim("lastName", accountFound.ApellidosPersona.ToString()),
                 new Claim(ClaimTypes.Role, accountFound.IdRol.ToString()),
-                new Claim("rolName", accountFound.IdRolNavigation.NombreRol)
+                new Claim("rolName", accountFound.IdRolNavigation.NombreRol),
             };
 
             ClaimsIdentity claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
@@ -213,11 +213,12 @@ namespace CongressSystem.Controllers
 
                 return RedirectToAction("Login", "Access");
             }
-            catch
+            catch (Exception ex)
             {
-                AlertUtil.SetAlert(this, "¡Error!", "Ocurrió un error. Por favor, inténtelo de nuevo más tarde.", "error", true);
+                AlertUtil.SetAlert(this, "¡Error!", $"Ocurrió un error: {ex.Message}", "error"); 
                 return View(model);
             }
+
         }
 
     }

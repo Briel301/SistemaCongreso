@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "E7EANJ9xjQQJz3xkciRBkxIeLRFPPx2CWKnynGwWQww=",
+  "Hash": "7R5UGVgyLQ+wysJ5KL+Q2jkUBRnq1qC53H+/I4XXasY=",
   "Source": "CongressSystem",
   "BasePath": "_content/CongressSystem",
   "Mode": "Default",
@@ -16,6 +16,27 @@
     }
   ],
   "Assets": [
+    {
+      "Identity": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\0wgslnhjyp-ez3egt182r.gz",
+      "SourceId": "CongressSystem",
+      "SourceType": "Discovered",
+      "ContentRoot": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\",
+      "BasePath": "_content/CongressSystem",
+      "RelativePath": "js/AlertTicket#[.{fingerprint=ez3egt182r}]?.js.gz",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Alternative",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\js\\AlertTicket.js",
+      "AssetTraitName": "Content-Encoding",
+      "AssetTraitValue": "gzip",
+      "Fingerprint": "r4su9ipcys",
+      "Integrity": "FVX+/bGL3MrkGrm6xIMEWvRFNT56qMZdRpunP1WjDbg=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\js\\AlertTicket.js"
+    },
     {
       "Identity": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\0yqtd28r1z-c2jlpeoesf.gz",
       "SourceId": "CongressSystem",
@@ -78,6 +99,27 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\imagenes\\iconos_sb\\icono_jornada.svg"
+    },
+    {
+      "Identity": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\1z8ha5l9zm-2303jeen2d.gz",
+      "SourceId": "CongressSystem",
+      "SourceType": "Discovered",
+      "ContentRoot": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\",
+      "BasePath": "_content/CongressSystem",
+      "RelativePath": "js/pensumFilter#[.{fingerprint=2303jeen2d}]?.js.gz",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Alternative",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\js\\pensumFilter.js",
+      "AssetTraitName": "Content-Encoding",
+      "AssetTraitValue": "gzip",
+      "Fingerprint": "witgbexajj",
+      "Integrity": "eGzZXwTh4JF/iecUQo9ehGqj5dkQYATMEbdRfy2osgU=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\js\\pensumFilter.js"
     },
     {
       "Identity": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\20uz9uocth-43atpzeawx.gz",
@@ -521,12 +563,12 @@
       "OriginalItemSpec": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\imagenes\\iconos_sb\\icono-asistencia.svg"
     },
     {
-      "Identity": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\blnzcr7ojw-bd66ojee8p.gz",
+      "Identity": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\blnzcr7ojw-6nr5130p1e.gz",
       "SourceId": "CongressSystem",
       "SourceType": "Discovered",
       "ContentRoot": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\",
       "BasePath": "_content/CongressSystem",
-      "RelativePath": "css/general#[.{fingerprint=bd66ojee8p}]?.css.gz",
+      "RelativePath": "css/general#[.{fingerprint=6nr5130p1e}]?.css.gz",
       "AssetKind": "All",
       "AssetMode": "All",
       "AssetRole": "Alternative",
@@ -535,8 +577,8 @@
       "RelatedAsset": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\css\\general.css",
       "AssetTraitName": "Content-Encoding",
       "AssetTraitValue": "gzip",
-      "Fingerprint": "jsq9a3ngp7",
-      "Integrity": "45UKWZV+pKUjs/4hBt5s6VwnUTKZwI3xpdfbM+7E4OE=",
+      "Fingerprint": "tge1zce5fh",
+      "Integrity": "gy3BdBpo4cCAUlr+2RIu8q9kUuiIfsp84ZefJNX5XiY=",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\css\\general.css"
@@ -794,6 +836,27 @@
       "OriginalItemSpec": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css"
     },
     {
+      "Identity": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\gha56wklcl-gjujddv2kv.gz",
+      "SourceId": "CongressSystem",
+      "SourceType": "Discovered",
+      "ContentRoot": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\",
+      "BasePath": "_content/CongressSystem",
+      "RelativePath": "js/UpdatePerfil#[.{fingerprint=gjujddv2kv}]?.js.gz",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Alternative",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\js\\UpdatePerfil.js",
+      "AssetTraitName": "Content-Encoding",
+      "AssetTraitValue": "gzip",
+      "Fingerprint": "t73clltfxh",
+      "Integrity": "tyvunbThFWO/UPQv9U8RAwUkiG2GHz6QQ8kpI3JGgaM=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\js\\UpdatePerfil.js"
+    },
+    {
       "Identity": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\hodz0fxr4h-dv84voh479.gz",
       "SourceId": "CongressSystem",
       "SourceType": "Discovered",
@@ -855,6 +918,27 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css.map"
+    },
+    {
+      "Identity": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\ixrubhx0b4-plw9n79xya.gz",
+      "SourceId": "CongressSystem",
+      "SourceType": "Discovered",
+      "ContentRoot": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\",
+      "BasePath": "_content/CongressSystem",
+      "RelativePath": "js/ConfirmDelete#[.{fingerprint=plw9n79xya}]?.js.gz",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Alternative",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\js\\ConfirmDelete.js",
+      "AssetTraitName": "Content-Encoding",
+      "AssetTraitValue": "gzip",
+      "Fingerprint": "839czxdy21",
+      "Integrity": "BDDn6R7zc+hCGRSoo1arhYyvDlGb0PX7xC3X8kGtoZA=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\js\\ConfirmDelete.js"
     },
     {
       "Identity": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\iynjd590sr-48y08845bh.gz",
@@ -1151,12 +1235,12 @@
       "OriginalItemSpec": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\imagenes\\iconos_sb\\icono_ticket.svg"
     },
     {
-      "Identity": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\m2vd078cee-2g4b7xiu7m.gz",
+      "Identity": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\m2vd078cee-u3f1ejsy2t.gz",
       "SourceId": "CongressSystem",
       "SourceType": "Discovered",
       "ContentRoot": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\",
       "BasePath": "_content/CongressSystem",
-      "RelativePath": "js/sidebar#[.{fingerprint=2g4b7xiu7m}]?.js.gz",
+      "RelativePath": "js/sidebar#[.{fingerprint=u3f1ejsy2t}]?.js.gz",
       "AssetKind": "All",
       "AssetMode": "All",
       "AssetRole": "Alternative",
@@ -1165,8 +1249,8 @@
       "RelatedAsset": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\js\\sidebar.js",
       "AssetTraitName": "Content-Encoding",
       "AssetTraitValue": "gzip",
-      "Fingerprint": "nkvubmldrz",
-      "Integrity": "V452VzwGt/0jeEFpQ4NdkX99jgdf0pWG3lcXDvRfAIA=",
+      "Fingerprint": "uu3i7r0l0b",
+      "Integrity": "BteWri3zBidnvIIP0Ls8FndTyfK+nkKep0nFF5Taes4=",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\js\\sidebar.js"
@@ -1214,12 +1298,12 @@
       "OriginalItemSpec": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js"
     },
     {
-      "Identity": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\nt4p1y7wbn-rvtju7nyma.gz",
+      "Identity": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\nt4p1y7wbn-w1hbblixna.gz",
       "SourceId": "CongressSystem",
       "SourceType": "Discovered",
       "ContentRoot": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\",
       "BasePath": "_content/CongressSystem",
-      "RelativePath": "css/sidebar#[.{fingerprint=rvtju7nyma}]?.css.gz",
+      "RelativePath": "css/sidebar#[.{fingerprint=w1hbblixna}]?.css.gz",
       "AssetKind": "All",
       "AssetMode": "All",
       "AssetRole": "Alternative",
@@ -1228,8 +1312,8 @@
       "RelatedAsset": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\css\\sidebar.css",
       "AssetTraitName": "Content-Encoding",
       "AssetTraitValue": "gzip",
-      "Fingerprint": "jivttjyrj0",
-      "Integrity": "NXIFOVXbqaH9IA8K5v36hVGZQ8S5qyNYBUvwkrYfCKY=",
+      "Fingerprint": "n9zhqbtn0a",
+      "Integrity": "y8IwzT1zXrF1kmSTIu/VG1e0S2igrFcDkL7wQpUuxE4=",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\css\\sidebar.css"
@@ -1900,8 +1984,8 @@
       "RelatedAsset": "",
       "AssetTraitName": "",
       "AssetTraitValue": "",
-      "Fingerprint": "bd66ojee8p",
-      "Integrity": "vwmM8vNRNL0rTRHmiVrBz5VHDVveyCoL8wIRR3WUAbY=",
+      "Fingerprint": "6nr5130p1e",
+      "Integrity": "zhc1gsdN833isQ4Hvxzb9qlC0KD1xXGJyXIl60wbvO4=",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\css\\general.css"
@@ -1921,8 +2005,8 @@
       "RelatedAsset": "",
       "AssetTraitName": "",
       "AssetTraitValue": "",
-      "Fingerprint": "rvtju7nyma",
-      "Integrity": "+ZdJ4n9w2/WxURVyG164xF01vXHLydpqZDDPdP22igc=",
+      "Fingerprint": "w1hbblixna",
+      "Integrity": "FOrlUCGXIp5ZafSLxfLWu9eu3dPzoBh5jewb8tTZvNQ=",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\css\\sidebar.css"
@@ -2516,6 +2600,69 @@
       "OriginalItemSpec": "wwwroot\\imagenes\\ImagenSenior.JPG"
     },
     {
+      "Identity": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\js\\AlertTicket.js",
+      "SourceId": "CongressSystem",
+      "SourceType": "Discovered",
+      "ContentRoot": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\",
+      "BasePath": "_content/CongressSystem",
+      "RelativePath": "js/AlertTicket#[.{fingerprint}]?.js",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "ez3egt182r",
+      "Integrity": "VkDIfyRPPqPKKdVnJ6xlAPbyZcalfjHa506StN9u2Xs=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\js\\AlertTicket.js"
+    },
+    {
+      "Identity": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\js\\ConfirmDelete.js",
+      "SourceId": "CongressSystem",
+      "SourceType": "Discovered",
+      "ContentRoot": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\",
+      "BasePath": "_content/CongressSystem",
+      "RelativePath": "js/ConfirmDelete#[.{fingerprint}]?.js",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "plw9n79xya",
+      "Integrity": "TdDWGUdotTIcFe11GzDrcSphoaNL/rKtL0IFSmlyj20=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\js\\ConfirmDelete.js"
+    },
+    {
+      "Identity": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\js\\pensumFilter.js",
+      "SourceId": "CongressSystem",
+      "SourceType": "Discovered",
+      "ContentRoot": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\",
+      "BasePath": "_content/CongressSystem",
+      "RelativePath": "js/pensumFilter#[.{fingerprint}]?.js",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "2303jeen2d",
+      "Integrity": "0lHB1ZgLhCHkaoLafzD9bMyUmE0HShmjd7MLt2ySmSo=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\js\\pensumFilter.js"
+    },
+    {
       "Identity": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\js\\Record.js",
       "SourceId": "CongressSystem",
       "SourceType": "Discovered",
@@ -2551,8 +2698,8 @@
       "RelatedAsset": "",
       "AssetTraitName": "",
       "AssetTraitValue": "",
-      "Fingerprint": "2g4b7xiu7m",
-      "Integrity": "QhYUM98d34QcXnmzqLVwBXKeMdi7pR1BXEjabaqqhxE=",
+      "Fingerprint": "u3f1ejsy2t",
+      "Integrity": "ujxSp6Cj3rNKarIDbFkSoStpXYlY1YpD/jFsjO0Nue4=",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\js\\sidebar.js"
@@ -2577,6 +2724,27 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\js\\site.js"
+    },
+    {
+      "Identity": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\js\\UpdatePerfil.js",
+      "SourceId": "CongressSystem",
+      "SourceType": "Discovered",
+      "ContentRoot": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\",
+      "BasePath": "_content/CongressSystem",
+      "RelativePath": "js/UpdatePerfil#[.{fingerprint}]?.js",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "gjujddv2kv",
+      "Integrity": "XBJl/yIYCvEGCrni+IHZVTY1p9/9YuZPiK1YrS5RiT8=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\js\\UpdatePerfil.js"
     },
     {
       "Identity": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css",
@@ -4437,13 +4605,13 @@
       ]
     },
     {
-      "Route": "css/general.bd66ojee8p.css",
-      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\blnzcr7ojw-bd66ojee8p.gz",
+      "Route": "css/general.6nr5130p1e.css",
+      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\blnzcr7ojw-6nr5130p1e.gz",
       "Selectors": [
         {
           "Name": "Content-Encoding",
           "Value": "gzip",
-          "Quality": "0.001254705144"
+          "Quality": "0.000853242321"
         }
       ],
       "ResponseHeaders": [
@@ -4453,15 +4621,15 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "796"
+          "Value": "1171"
         },
         {
           "Name": "ETag",
-          "Value": "\"45UKWZV+pKUjs/4hBt5s6VwnUTKZwI3xpdfbM+7E4OE=\""
+          "Value": "\"gy3BdBpo4cCAUlr+2RIu8q9kUuiIfsp84ZefJNX5XiY=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:10:53 GMT"
+          "Value": "Fri, 22 Aug 2025 02:22:05 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -4481,13 +4649,13 @@
         },
         {
           "Name": "ETag",
-          "Value": "W/\"vwmM8vNRNL0rTRHmiVrBz5VHDVveyCoL8wIRR3WUAbY=\""
+          "Value": "W/\"zhc1gsdN833isQ4Hvxzb9qlC0KD1xXGJyXIl60wbvO4=\""
         }
       ],
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "bd66ojee8p"
+          "Value": "6nr5130p1e"
         },
         {
           "Name": "label",
@@ -4495,12 +4663,12 @@
         },
         {
           "Name": "integrity",
-          "Value": "sha256-vwmM8vNRNL0rTRHmiVrBz5VHDVveyCoL8wIRR3WUAbY="
+          "Value": "sha256-zhc1gsdN833isQ4Hvxzb9qlC0KD1xXGJyXIl60wbvO4="
         }
       ]
     },
     {
-      "Route": "css/general.bd66ojee8p.css",
+      "Route": "css/general.6nr5130p1e.css",
       "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\css\\general.css",
       "Selectors": [],
       "ResponseHeaders": [
@@ -4510,7 +4678,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "2393"
+          "Value": "3830"
         },
         {
           "Name": "Content-Type",
@@ -4518,11 +4686,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"vwmM8vNRNL0rTRHmiVrBz5VHDVveyCoL8wIRR3WUAbY=\""
+          "Value": "\"zhc1gsdN833isQ4Hvxzb9qlC0KD1xXGJyXIl60wbvO4=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:10:53 GMT"
+          "Value": "Fri, 22 Aug 2025 02:22:05 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -4532,7 +4700,7 @@
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "bd66ojee8p"
+          "Value": "6nr5130p1e"
         },
         {
           "Name": "label",
@@ -4540,13 +4708,13 @@
         },
         {
           "Name": "integrity",
-          "Value": "sha256-vwmM8vNRNL0rTRHmiVrBz5VHDVveyCoL8wIRR3WUAbY="
+          "Value": "sha256-zhc1gsdN833isQ4Hvxzb9qlC0KD1xXGJyXIl60wbvO4="
         }
       ]
     },
     {
-      "Route": "css/general.bd66ojee8p.css.gz",
-      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\blnzcr7ojw-bd66ojee8p.gz",
+      "Route": "css/general.6nr5130p1e.css.gz",
+      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\blnzcr7ojw-6nr5130p1e.gz",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -4555,7 +4723,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "796"
+          "Value": "1171"
         },
         {
           "Name": "Content-Type",
@@ -4563,11 +4731,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"45UKWZV+pKUjs/4hBt5s6VwnUTKZwI3xpdfbM+7E4OE=\""
+          "Value": "\"gy3BdBpo4cCAUlr+2RIu8q9kUuiIfsp84ZefJNX5XiY=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:10:53 GMT"
+          "Value": "Fri, 22 Aug 2025 02:22:05 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -4585,7 +4753,7 @@
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "bd66ojee8p"
+          "Value": "6nr5130p1e"
         },
         {
           "Name": "label",
@@ -4593,18 +4761,18 @@
         },
         {
           "Name": "integrity",
-          "Value": "sha256-45UKWZV+pKUjs/4hBt5s6VwnUTKZwI3xpdfbM+7E4OE="
+          "Value": "sha256-gy3BdBpo4cCAUlr+2RIu8q9kUuiIfsp84ZefJNX5XiY="
         }
       ]
     },
     {
       "Route": "css/general.css",
-      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\blnzcr7ojw-bd66ojee8p.gz",
+      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\blnzcr7ojw-6nr5130p1e.gz",
       "Selectors": [
         {
           "Name": "Content-Encoding",
           "Value": "gzip",
-          "Quality": "0.001254705144"
+          "Quality": "0.000853242321"
         }
       ],
       "ResponseHeaders": [
@@ -4614,15 +4782,15 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "796"
+          "Value": "1171"
         },
         {
           "Name": "ETag",
-          "Value": "\"45UKWZV+pKUjs/4hBt5s6VwnUTKZwI3xpdfbM+7E4OE=\""
+          "Value": "\"gy3BdBpo4cCAUlr+2RIu8q9kUuiIfsp84ZefJNX5XiY=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:10:53 GMT"
+          "Value": "Fri, 22 Aug 2025 02:22:05 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -4642,13 +4810,13 @@
         },
         {
           "Name": "ETag",
-          "Value": "W/\"vwmM8vNRNL0rTRHmiVrBz5VHDVveyCoL8wIRR3WUAbY=\""
+          "Value": "W/\"zhc1gsdN833isQ4Hvxzb9qlC0KD1xXGJyXIl60wbvO4=\""
         }
       ],
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-vwmM8vNRNL0rTRHmiVrBz5VHDVveyCoL8wIRR3WUAbY="
+          "Value": "sha256-zhc1gsdN833isQ4Hvxzb9qlC0KD1xXGJyXIl60wbvO4="
         }
       ]
     },
@@ -4663,7 +4831,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "2393"
+          "Value": "3830"
         },
         {
           "Name": "Content-Type",
@@ -4671,11 +4839,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"vwmM8vNRNL0rTRHmiVrBz5VHDVveyCoL8wIRR3WUAbY=\""
+          "Value": "\"zhc1gsdN833isQ4Hvxzb9qlC0KD1xXGJyXIl60wbvO4=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:10:53 GMT"
+          "Value": "Fri, 22 Aug 2025 02:22:05 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -4685,13 +4853,13 @@
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-vwmM8vNRNL0rTRHmiVrBz5VHDVveyCoL8wIRR3WUAbY="
+          "Value": "sha256-zhc1gsdN833isQ4Hvxzb9qlC0KD1xXGJyXIl60wbvO4="
         }
       ]
     },
     {
       "Route": "css/general.css.gz",
-      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\blnzcr7ojw-bd66ojee8p.gz",
+      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\blnzcr7ojw-6nr5130p1e.gz",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -4700,7 +4868,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "796"
+          "Value": "1171"
         },
         {
           "Name": "Content-Type",
@@ -4708,11 +4876,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"45UKWZV+pKUjs/4hBt5s6VwnUTKZwI3xpdfbM+7E4OE=\""
+          "Value": "\"gy3BdBpo4cCAUlr+2RIu8q9kUuiIfsp84ZefJNX5XiY=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Wed, 13 Aug 2025 06:10:53 GMT"
+          "Value": "Fri, 22 Aug 2025 02:22:05 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -4730,18 +4898,18 @@
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-45UKWZV+pKUjs/4hBt5s6VwnUTKZwI3xpdfbM+7E4OE="
+          "Value": "sha256-gy3BdBpo4cCAUlr+2RIu8q9kUuiIfsp84ZefJNX5XiY="
         }
       ]
     },
     {
       "Route": "css/sidebar.css",
-      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\nt4p1y7wbn-rvtju7nyma.gz",
+      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\nt4p1y7wbn-w1hbblixna.gz",
       "Selectors": [
         {
           "Name": "Content-Encoding",
           "Value": "gzip",
-          "Quality": "0.000775795190"
+          "Quality": "0.000609384522"
         }
       ],
       "ResponseHeaders": [
@@ -4751,15 +4919,15 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "1288"
+          "Value": "1640"
         },
         {
           "Name": "ETag",
-          "Value": "\"NXIFOVXbqaH9IA8K5v36hVGZQ8S5qyNYBUvwkrYfCKY=\""
+          "Value": "\"y8IwzT1zXrF1kmSTIu/VG1e0S2igrFcDkL7wQpUuxE4=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 15 Aug 2025 04:56:24 GMT"
+          "Value": "Fri, 22 Aug 2025 02:23:19 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -4779,13 +4947,13 @@
         },
         {
           "Name": "ETag",
-          "Value": "W/\"+ZdJ4n9w2/WxURVyG164xF01vXHLydpqZDDPdP22igc=\""
+          "Value": "W/\"FOrlUCGXIp5ZafSLxfLWu9eu3dPzoBh5jewb8tTZvNQ=\""
         }
       ],
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-+ZdJ4n9w2/WxURVyG164xF01vXHLydpqZDDPdP22igc="
+          "Value": "sha256-FOrlUCGXIp5ZafSLxfLWu9eu3dPzoBh5jewb8tTZvNQ="
         }
       ]
     },
@@ -4800,7 +4968,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "3947"
+          "Value": "5293"
         },
         {
           "Name": "Content-Type",
@@ -4808,11 +4976,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"+ZdJ4n9w2/WxURVyG164xF01vXHLydpqZDDPdP22igc=\""
+          "Value": "\"FOrlUCGXIp5ZafSLxfLWu9eu3dPzoBh5jewb8tTZvNQ=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 15 Aug 2025 04:56:24 GMT"
+          "Value": "Fri, 22 Aug 2025 02:23:19 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -4822,13 +4990,13 @@
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-+ZdJ4n9w2/WxURVyG164xF01vXHLydpqZDDPdP22igc="
+          "Value": "sha256-FOrlUCGXIp5ZafSLxfLWu9eu3dPzoBh5jewb8tTZvNQ="
         }
       ]
     },
     {
       "Route": "css/sidebar.css.gz",
-      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\nt4p1y7wbn-rvtju7nyma.gz",
+      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\nt4p1y7wbn-w1hbblixna.gz",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -4837,7 +5005,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "1288"
+          "Value": "1640"
         },
         {
           "Name": "Content-Type",
@@ -4845,11 +5013,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"NXIFOVXbqaH9IA8K5v36hVGZQ8S5qyNYBUvwkrYfCKY=\""
+          "Value": "\"y8IwzT1zXrF1kmSTIu/VG1e0S2igrFcDkL7wQpUuxE4=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 15 Aug 2025 04:56:24 GMT"
+          "Value": "Fri, 22 Aug 2025 02:23:19 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -4867,18 +5035,18 @@
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-NXIFOVXbqaH9IA8K5v36hVGZQ8S5qyNYBUvwkrYfCKY="
+          "Value": "sha256-y8IwzT1zXrF1kmSTIu/VG1e0S2igrFcDkL7wQpUuxE4="
         }
       ]
     },
     {
-      "Route": "css/sidebar.rvtju7nyma.css",
-      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\nt4p1y7wbn-rvtju7nyma.gz",
+      "Route": "css/sidebar.w1hbblixna.css",
+      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\nt4p1y7wbn-w1hbblixna.gz",
       "Selectors": [
         {
           "Name": "Content-Encoding",
           "Value": "gzip",
-          "Quality": "0.000775795190"
+          "Quality": "0.000609384522"
         }
       ],
       "ResponseHeaders": [
@@ -4888,15 +5056,15 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "1288"
+          "Value": "1640"
         },
         {
           "Name": "ETag",
-          "Value": "\"NXIFOVXbqaH9IA8K5v36hVGZQ8S5qyNYBUvwkrYfCKY=\""
+          "Value": "\"y8IwzT1zXrF1kmSTIu/VG1e0S2igrFcDkL7wQpUuxE4=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 15 Aug 2025 04:56:24 GMT"
+          "Value": "Fri, 22 Aug 2025 02:23:19 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -4916,13 +5084,13 @@
         },
         {
           "Name": "ETag",
-          "Value": "W/\"+ZdJ4n9w2/WxURVyG164xF01vXHLydpqZDDPdP22igc=\""
+          "Value": "W/\"FOrlUCGXIp5ZafSLxfLWu9eu3dPzoBh5jewb8tTZvNQ=\""
         }
       ],
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "rvtju7nyma"
+          "Value": "w1hbblixna"
         },
         {
           "Name": "label",
@@ -4930,12 +5098,12 @@
         },
         {
           "Name": "integrity",
-          "Value": "sha256-+ZdJ4n9w2/WxURVyG164xF01vXHLydpqZDDPdP22igc="
+          "Value": "sha256-FOrlUCGXIp5ZafSLxfLWu9eu3dPzoBh5jewb8tTZvNQ="
         }
       ]
     },
     {
-      "Route": "css/sidebar.rvtju7nyma.css",
+      "Route": "css/sidebar.w1hbblixna.css",
       "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\css\\sidebar.css",
       "Selectors": [],
       "ResponseHeaders": [
@@ -4945,7 +5113,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "3947"
+          "Value": "5293"
         },
         {
           "Name": "Content-Type",
@@ -4953,11 +5121,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"+ZdJ4n9w2/WxURVyG164xF01vXHLydpqZDDPdP22igc=\""
+          "Value": "\"FOrlUCGXIp5ZafSLxfLWu9eu3dPzoBh5jewb8tTZvNQ=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 15 Aug 2025 04:56:24 GMT"
+          "Value": "Fri, 22 Aug 2025 02:23:19 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -4967,7 +5135,7 @@
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "rvtju7nyma"
+          "Value": "w1hbblixna"
         },
         {
           "Name": "label",
@@ -4975,13 +5143,13 @@
         },
         {
           "Name": "integrity",
-          "Value": "sha256-+ZdJ4n9w2/WxURVyG164xF01vXHLydpqZDDPdP22igc="
+          "Value": "sha256-FOrlUCGXIp5ZafSLxfLWu9eu3dPzoBh5jewb8tTZvNQ="
         }
       ]
     },
     {
-      "Route": "css/sidebar.rvtju7nyma.css.gz",
-      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\nt4p1y7wbn-rvtju7nyma.gz",
+      "Route": "css/sidebar.w1hbblixna.css.gz",
+      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\nt4p1y7wbn-w1hbblixna.gz",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -4990,7 +5158,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "1288"
+          "Value": "1640"
         },
         {
           "Name": "Content-Type",
@@ -4998,11 +5166,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"NXIFOVXbqaH9IA8K5v36hVGZQ8S5qyNYBUvwkrYfCKY=\""
+          "Value": "\"y8IwzT1zXrF1kmSTIu/VG1e0S2igrFcDkL7wQpUuxE4=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 15 Aug 2025 04:56:24 GMT"
+          "Value": "Fri, 22 Aug 2025 02:23:19 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -5020,7 +5188,7 @@
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "rvtju7nyma"
+          "Value": "w1hbblixna"
         },
         {
           "Name": "label",
@@ -5028,7 +5196,7 @@
         },
         {
           "Name": "integrity",
-          "Value": "sha256-NXIFOVXbqaH9IA8K5v36hVGZQ8S5qyNYBUvwkrYfCKY="
+          "Value": "sha256-y8IwzT1zXrF1kmSTIu/VG1e0S2igrFcDkL7wQpUuxE4="
         }
       ]
     },
@@ -11865,6 +12033,900 @@
       ]
     },
     {
+      "Route": "js/AlertTicket.ez3egt182r.js",
+      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\0wgslnhjyp-ez3egt182r.gz",
+      "Selectors": [
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip",
+          "Quality": "0.002898550725"
+        }
+      ],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "344"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"FVX+/bGL3MrkGrm6xIMEWvRFNT56qMZdRpunP1WjDbg=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 21 Aug 2025 06:05:05 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "W/\"VkDIfyRPPqPKKdVnJ6xlAPbyZcalfjHa506StN9u2Xs=\""
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "ez3egt182r"
+        },
+        {
+          "Name": "label",
+          "Value": "js/AlertTicket.js"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-VkDIfyRPPqPKKdVnJ6xlAPbyZcalfjHa506StN9u2Xs="
+        }
+      ]
+    },
+    {
+      "Route": "js/AlertTicket.ez3egt182r.js",
+      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\js\\AlertTicket.js",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "564"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"VkDIfyRPPqPKKdVnJ6xlAPbyZcalfjHa506StN9u2Xs=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 21 Aug 2025 06:05:05 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "ez3egt182r"
+        },
+        {
+          "Name": "label",
+          "Value": "js/AlertTicket.js"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-VkDIfyRPPqPKKdVnJ6xlAPbyZcalfjHa506StN9u2Xs="
+        }
+      ]
+    },
+    {
+      "Route": "js/AlertTicket.ez3egt182r.js.gz",
+      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\0wgslnhjyp-ez3egt182r.gz",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "344"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"FVX+/bGL3MrkGrm6xIMEWvRFNT56qMZdRpunP1WjDbg=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 21 Aug 2025 06:05:05 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "ez3egt182r"
+        },
+        {
+          "Name": "label",
+          "Value": "js/AlertTicket.js.gz"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-FVX+/bGL3MrkGrm6xIMEWvRFNT56qMZdRpunP1WjDbg="
+        }
+      ]
+    },
+    {
+      "Route": "js/AlertTicket.js",
+      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\0wgslnhjyp-ez3egt182r.gz",
+      "Selectors": [
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip",
+          "Quality": "0.002898550725"
+        }
+      ],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "344"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"FVX+/bGL3MrkGrm6xIMEWvRFNT56qMZdRpunP1WjDbg=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 21 Aug 2025 06:05:05 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "W/\"VkDIfyRPPqPKKdVnJ6xlAPbyZcalfjHa506StN9u2Xs=\""
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-VkDIfyRPPqPKKdVnJ6xlAPbyZcalfjHa506StN9u2Xs="
+        }
+      ]
+    },
+    {
+      "Route": "js/AlertTicket.js",
+      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\js\\AlertTicket.js",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "564"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"VkDIfyRPPqPKKdVnJ6xlAPbyZcalfjHa506StN9u2Xs=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 21 Aug 2025 06:05:05 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-VkDIfyRPPqPKKdVnJ6xlAPbyZcalfjHa506StN9u2Xs="
+        }
+      ]
+    },
+    {
+      "Route": "js/AlertTicket.js.gz",
+      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\0wgslnhjyp-ez3egt182r.gz",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "344"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"FVX+/bGL3MrkGrm6xIMEWvRFNT56qMZdRpunP1WjDbg=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 21 Aug 2025 06:05:05 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-FVX+/bGL3MrkGrm6xIMEWvRFNT56qMZdRpunP1WjDbg="
+        }
+      ]
+    },
+    {
+      "Route": "js/ConfirmDelete.js",
+      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\ixrubhx0b4-plw9n79xya.gz",
+      "Selectors": [
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip",
+          "Quality": "0.002747252747"
+        }
+      ],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "363"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"BDDn6R7zc+hCGRSoo1arhYyvDlGb0PX7xC3X8kGtoZA=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 21 Aug 2025 06:40:48 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "W/\"TdDWGUdotTIcFe11GzDrcSphoaNL/rKtL0IFSmlyj20=\""
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-TdDWGUdotTIcFe11GzDrcSphoaNL/rKtL0IFSmlyj20="
+        }
+      ]
+    },
+    {
+      "Route": "js/ConfirmDelete.js",
+      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\js\\ConfirmDelete.js",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "621"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"TdDWGUdotTIcFe11GzDrcSphoaNL/rKtL0IFSmlyj20=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 21 Aug 2025 06:40:48 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-TdDWGUdotTIcFe11GzDrcSphoaNL/rKtL0IFSmlyj20="
+        }
+      ]
+    },
+    {
+      "Route": "js/ConfirmDelete.js.gz",
+      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\ixrubhx0b4-plw9n79xya.gz",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "363"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"BDDn6R7zc+hCGRSoo1arhYyvDlGb0PX7xC3X8kGtoZA=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 21 Aug 2025 06:40:48 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-BDDn6R7zc+hCGRSoo1arhYyvDlGb0PX7xC3X8kGtoZA="
+        }
+      ]
+    },
+    {
+      "Route": "js/ConfirmDelete.plw9n79xya.js",
+      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\ixrubhx0b4-plw9n79xya.gz",
+      "Selectors": [
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip",
+          "Quality": "0.002747252747"
+        }
+      ],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "363"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"BDDn6R7zc+hCGRSoo1arhYyvDlGb0PX7xC3X8kGtoZA=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 21 Aug 2025 06:40:48 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "W/\"TdDWGUdotTIcFe11GzDrcSphoaNL/rKtL0IFSmlyj20=\""
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "plw9n79xya"
+        },
+        {
+          "Name": "label",
+          "Value": "js/ConfirmDelete.js"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-TdDWGUdotTIcFe11GzDrcSphoaNL/rKtL0IFSmlyj20="
+        }
+      ]
+    },
+    {
+      "Route": "js/ConfirmDelete.plw9n79xya.js",
+      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\js\\ConfirmDelete.js",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "621"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"TdDWGUdotTIcFe11GzDrcSphoaNL/rKtL0IFSmlyj20=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 21 Aug 2025 06:40:48 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "plw9n79xya"
+        },
+        {
+          "Name": "label",
+          "Value": "js/ConfirmDelete.js"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-TdDWGUdotTIcFe11GzDrcSphoaNL/rKtL0IFSmlyj20="
+        }
+      ]
+    },
+    {
+      "Route": "js/ConfirmDelete.plw9n79xya.js.gz",
+      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\ixrubhx0b4-plw9n79xya.gz",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "363"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"BDDn6R7zc+hCGRSoo1arhYyvDlGb0PX7xC3X8kGtoZA=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 21 Aug 2025 06:40:48 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "plw9n79xya"
+        },
+        {
+          "Name": "label",
+          "Value": "js/ConfirmDelete.js.gz"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-BDDn6R7zc+hCGRSoo1arhYyvDlGb0PX7xC3X8kGtoZA="
+        }
+      ]
+    },
+    {
+      "Route": "js/pensumFilter.2303jeen2d.js",
+      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\1z8ha5l9zm-2303jeen2d.gz",
+      "Selectors": [
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip",
+          "Quality": "0.002415458937"
+        }
+      ],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "413"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"eGzZXwTh4JF/iecUQo9ehGqj5dkQYATMEbdRfy2osgU=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 21 Aug 2025 20:58:27 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "W/\"0lHB1ZgLhCHkaoLafzD9bMyUmE0HShmjd7MLt2ySmSo=\""
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "2303jeen2d"
+        },
+        {
+          "Name": "label",
+          "Value": "js/pensumFilter.js"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-0lHB1ZgLhCHkaoLafzD9bMyUmE0HShmjd7MLt2ySmSo="
+        }
+      ]
+    },
+    {
+      "Route": "js/pensumFilter.2303jeen2d.js",
+      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\js\\pensumFilter.js",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "1337"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"0lHB1ZgLhCHkaoLafzD9bMyUmE0HShmjd7MLt2ySmSo=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 21 Aug 2025 20:58:27 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "2303jeen2d"
+        },
+        {
+          "Name": "label",
+          "Value": "js/pensumFilter.js"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-0lHB1ZgLhCHkaoLafzD9bMyUmE0HShmjd7MLt2ySmSo="
+        }
+      ]
+    },
+    {
+      "Route": "js/pensumFilter.2303jeen2d.js.gz",
+      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\1z8ha5l9zm-2303jeen2d.gz",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "413"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"eGzZXwTh4JF/iecUQo9ehGqj5dkQYATMEbdRfy2osgU=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 21 Aug 2025 20:58:27 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "2303jeen2d"
+        },
+        {
+          "Name": "label",
+          "Value": "js/pensumFilter.js.gz"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-eGzZXwTh4JF/iecUQo9ehGqj5dkQYATMEbdRfy2osgU="
+        }
+      ]
+    },
+    {
+      "Route": "js/pensumFilter.js",
+      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\1z8ha5l9zm-2303jeen2d.gz",
+      "Selectors": [
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip",
+          "Quality": "0.002415458937"
+        }
+      ],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "413"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"eGzZXwTh4JF/iecUQo9ehGqj5dkQYATMEbdRfy2osgU=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 21 Aug 2025 20:58:27 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "W/\"0lHB1ZgLhCHkaoLafzD9bMyUmE0HShmjd7MLt2ySmSo=\""
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-0lHB1ZgLhCHkaoLafzD9bMyUmE0HShmjd7MLt2ySmSo="
+        }
+      ]
+    },
+    {
+      "Route": "js/pensumFilter.js",
+      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\js\\pensumFilter.js",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "1337"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"0lHB1ZgLhCHkaoLafzD9bMyUmE0HShmjd7MLt2ySmSo=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 21 Aug 2025 20:58:27 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-0lHB1ZgLhCHkaoLafzD9bMyUmE0HShmjd7MLt2ySmSo="
+        }
+      ]
+    },
+    {
+      "Route": "js/pensumFilter.js.gz",
+      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\1z8ha5l9zm-2303jeen2d.gz",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "413"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"eGzZXwTh4JF/iecUQo9ehGqj5dkQYATMEbdRfy2osgU=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 21 Aug 2025 20:58:27 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-eGzZXwTh4JF/iecUQo9ehGqj5dkQYATMEbdRfy2osgU="
+        }
+      ]
+    },
+    {
       "Route": "js/Record.3b2mbdxiii.js",
       "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\8dk63onjes-3b2mbdxiii.gz",
       "Selectors": [
@@ -12163,13 +13225,13 @@
       ]
     },
     {
-      "Route": "js/sidebar.2g4b7xiu7m.js",
-      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\m2vd078cee-2g4b7xiu7m.gz",
+      "Route": "js/sidebar.js",
+      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\m2vd078cee-u3f1ejsy2t.gz",
       "Selectors": [
         {
           "Name": "Content-Encoding",
           "Value": "gzip",
-          "Quality": "0.002049180328"
+          "Quality": "0.001305483029"
         }
       ],
       "ResponseHeaders": [
@@ -12179,19 +13241,19 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "487"
+          "Value": "765"
         },
         {
           "Name": "ETag",
-          "Value": "\"V452VzwGt/0jeEFpQ4NdkX99jgdf0pWG3lcXDvRfAIA=\""
+          "Value": "\"BteWri3zBidnvIIP0Ls8FndTyfK+nkKep0nFF5Taes4=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
+          "Value": "Fri, 22 Aug 2025 02:21:56 GMT"
         },
         {
           "Name": "Cache-Control",
-          "Value": "max-age=31536000, immutable"
+          "Value": "no-cache"
         },
         {
           "Name": "Content-Encoding",
@@ -12207,26 +13269,18 @@
         },
         {
           "Name": "ETag",
-          "Value": "W/\"QhYUM98d34QcXnmzqLVwBXKeMdi7pR1BXEjabaqqhxE=\""
+          "Value": "W/\"ujxSp6Cj3rNKarIDbFkSoStpXYlY1YpD/jFsjO0Nue4=\""
         }
       ],
       "EndpointProperties": [
         {
-          "Name": "fingerprint",
-          "Value": "2g4b7xiu7m"
-        },
-        {
-          "Name": "label",
-          "Value": "js/sidebar.js"
-        },
-        {
           "Name": "integrity",
-          "Value": "sha256-QhYUM98d34QcXnmzqLVwBXKeMdi7pR1BXEjabaqqhxE="
+          "Value": "sha256-ujxSp6Cj3rNKarIDbFkSoStpXYlY1YpD/jFsjO0Nue4="
         }
       ]
     },
     {
-      "Route": "js/sidebar.2g4b7xiu7m.js",
+      "Route": "js/sidebar.js",
       "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\js\\sidebar.js",
       "Selectors": [],
       "ResponseHeaders": [
@@ -12236,7 +13290,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "1476"
+          "Value": "2347"
         },
         {
           "Name": "Content-Type",
@@ -12244,11 +13298,156 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"QhYUM98d34QcXnmzqLVwBXKeMdi7pR1BXEjabaqqhxE=\""
+          "Value": "\"ujxSp6Cj3rNKarIDbFkSoStpXYlY1YpD/jFsjO0Nue4=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
+          "Value": "Fri, 22 Aug 2025 02:21:56 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-ujxSp6Cj3rNKarIDbFkSoStpXYlY1YpD/jFsjO0Nue4="
+        }
+      ]
+    },
+    {
+      "Route": "js/sidebar.js.gz",
+      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\m2vd078cee-u3f1ejsy2t.gz",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "765"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"BteWri3zBidnvIIP0Ls8FndTyfK+nkKep0nFF5Taes4=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 22 Aug 2025 02:21:56 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-BteWri3zBidnvIIP0Ls8FndTyfK+nkKep0nFF5Taes4="
+        }
+      ]
+    },
+    {
+      "Route": "js/sidebar.u3f1ejsy2t.js",
+      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\m2vd078cee-u3f1ejsy2t.gz",
+      "Selectors": [
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip",
+          "Quality": "0.001305483029"
+        }
+      ],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "765"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"BteWri3zBidnvIIP0Ls8FndTyfK+nkKep0nFF5Taes4=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 22 Aug 2025 02:21:56 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "W/\"ujxSp6Cj3rNKarIDbFkSoStpXYlY1YpD/jFsjO0Nue4=\""
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "u3f1ejsy2t"
+        },
+        {
+          "Name": "label",
+          "Value": "js/sidebar.js"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-ujxSp6Cj3rNKarIDbFkSoStpXYlY1YpD/jFsjO0Nue4="
+        }
+      ]
+    },
+    {
+      "Route": "js/sidebar.u3f1ejsy2t.js",
+      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\js\\sidebar.js",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "2347"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"ujxSp6Cj3rNKarIDbFkSoStpXYlY1YpD/jFsjO0Nue4=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 22 Aug 2025 02:21:56 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -12258,7 +13457,7 @@
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "2g4b7xiu7m"
+          "Value": "u3f1ejsy2t"
         },
         {
           "Name": "label",
@@ -12266,13 +13465,13 @@
         },
         {
           "Name": "integrity",
-          "Value": "sha256-QhYUM98d34QcXnmzqLVwBXKeMdi7pR1BXEjabaqqhxE="
+          "Value": "sha256-ujxSp6Cj3rNKarIDbFkSoStpXYlY1YpD/jFsjO0Nue4="
         }
       ]
     },
     {
-      "Route": "js/sidebar.2g4b7xiu7m.js.gz",
-      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\m2vd078cee-2g4b7xiu7m.gz",
+      "Route": "js/sidebar.u3f1ejsy2t.js.gz",
+      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\m2vd078cee-u3f1ejsy2t.gz",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -12281,7 +13480,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "487"
+          "Value": "765"
         },
         {
           "Name": "Content-Type",
@@ -12289,11 +13488,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"V452VzwGt/0jeEFpQ4NdkX99jgdf0pWG3lcXDvRfAIA=\""
+          "Value": "\"BteWri3zBidnvIIP0Ls8FndTyfK+nkKep0nFF5Taes4=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
+          "Value": "Fri, 22 Aug 2025 02:21:56 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -12311,7 +13510,7 @@
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "2g4b7xiu7m"
+          "Value": "u3f1ejsy2t"
         },
         {
           "Name": "label",
@@ -12319,144 +13518,7 @@
         },
         {
           "Name": "integrity",
-          "Value": "sha256-V452VzwGt/0jeEFpQ4NdkX99jgdf0pWG3lcXDvRfAIA="
-        }
-      ]
-    },
-    {
-      "Route": "js/sidebar.js",
-      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\m2vd078cee-2g4b7xiu7m.gz",
-      "Selectors": [
-        {
-          "Name": "Content-Encoding",
-          "Value": "gzip",
-          "Quality": "0.002049180328"
-        }
-      ],
-      "ResponseHeaders": [
-        {
-          "Name": "Accept-Ranges",
-          "Value": "bytes"
-        },
-        {
-          "Name": "Content-Length",
-          "Value": "487"
-        },
-        {
-          "Name": "ETag",
-          "Value": "\"V452VzwGt/0jeEFpQ4NdkX99jgdf0pWG3lcXDvRfAIA=\""
-        },
-        {
-          "Name": "Last-Modified",
-          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
-        },
-        {
-          "Name": "Cache-Control",
-          "Value": "no-cache"
-        },
-        {
-          "Name": "Content-Encoding",
-          "Value": "gzip"
-        },
-        {
-          "Name": "Vary",
-          "Value": "Content-Encoding"
-        },
-        {
-          "Name": "Content-Type",
-          "Value": "text/javascript"
-        },
-        {
-          "Name": "ETag",
-          "Value": "W/\"QhYUM98d34QcXnmzqLVwBXKeMdi7pR1BXEjabaqqhxE=\""
-        }
-      ],
-      "EndpointProperties": [
-        {
-          "Name": "integrity",
-          "Value": "sha256-QhYUM98d34QcXnmzqLVwBXKeMdi7pR1BXEjabaqqhxE="
-        }
-      ]
-    },
-    {
-      "Route": "js/sidebar.js",
-      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\js\\sidebar.js",
-      "Selectors": [],
-      "ResponseHeaders": [
-        {
-          "Name": "Accept-Ranges",
-          "Value": "bytes"
-        },
-        {
-          "Name": "Content-Length",
-          "Value": "1476"
-        },
-        {
-          "Name": "Content-Type",
-          "Value": "text/javascript"
-        },
-        {
-          "Name": "ETag",
-          "Value": "\"QhYUM98d34QcXnmzqLVwBXKeMdi7pR1BXEjabaqqhxE=\""
-        },
-        {
-          "Name": "Last-Modified",
-          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
-        },
-        {
-          "Name": "Cache-Control",
-          "Value": "no-cache"
-        }
-      ],
-      "EndpointProperties": [
-        {
-          "Name": "integrity",
-          "Value": "sha256-QhYUM98d34QcXnmzqLVwBXKeMdi7pR1BXEjabaqqhxE="
-        }
-      ]
-    },
-    {
-      "Route": "js/sidebar.js.gz",
-      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\m2vd078cee-2g4b7xiu7m.gz",
-      "Selectors": [],
-      "ResponseHeaders": [
-        {
-          "Name": "Accept-Ranges",
-          "Value": "bytes"
-        },
-        {
-          "Name": "Content-Length",
-          "Value": "487"
-        },
-        {
-          "Name": "Content-Type",
-          "Value": "text/javascript"
-        },
-        {
-          "Name": "ETag",
-          "Value": "\"V452VzwGt/0jeEFpQ4NdkX99jgdf0pWG3lcXDvRfAIA=\""
-        },
-        {
-          "Name": "Last-Modified",
-          "Value": "Fri, 15 Aug 2025 01:53:44 GMT"
-        },
-        {
-          "Name": "Cache-Control",
-          "Value": "no-cache"
-        },
-        {
-          "Name": "Content-Encoding",
-          "Value": "gzip"
-        },
-        {
-          "Name": "Vary",
-          "Value": "Content-Encoding"
-        }
-      ],
-      "EndpointProperties": [
-        {
-          "Name": "integrity",
-          "Value": "sha256-V452VzwGt/0jeEFpQ4NdkX99jgdf0pWG3lcXDvRfAIA="
+          "Value": "sha256-BteWri3zBidnvIIP0Ls8FndTyfK+nkKep0nFF5Taes4="
         }
       ]
     },
@@ -12755,6 +13817,304 @@
         {
           "Name": "integrity",
           "Value": "sha256-465WqepNnI4ENLgQJFXrL2gtI20GCfeLK3JAtugOzpA="
+        }
+      ]
+    },
+    {
+      "Route": "js/UpdatePerfil.gjujddv2kv.js",
+      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\gha56wklcl-gjujddv2kv.gz",
+      "Selectors": [
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip",
+          "Quality": "0.001915708812"
+        }
+      ],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "521"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"tyvunbThFWO/UPQv9U8RAwUkiG2GHz6QQ8kpI3JGgaM=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 22 Aug 2025 03:23:09 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "W/\"XBJl/yIYCvEGCrni+IHZVTY1p9/9YuZPiK1YrS5RiT8=\""
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "gjujddv2kv"
+        },
+        {
+          "Name": "label",
+          "Value": "js/UpdatePerfil.js"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-XBJl/yIYCvEGCrni+IHZVTY1p9/9YuZPiK1YrS5RiT8="
+        }
+      ]
+    },
+    {
+      "Route": "js/UpdatePerfil.gjujddv2kv.js",
+      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\js\\UpdatePerfil.js",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "993"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"XBJl/yIYCvEGCrni+IHZVTY1p9/9YuZPiK1YrS5RiT8=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 22 Aug 2025 03:23:09 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "gjujddv2kv"
+        },
+        {
+          "Name": "label",
+          "Value": "js/UpdatePerfil.js"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-XBJl/yIYCvEGCrni+IHZVTY1p9/9YuZPiK1YrS5RiT8="
+        }
+      ]
+    },
+    {
+      "Route": "js/UpdatePerfil.gjujddv2kv.js.gz",
+      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\gha56wklcl-gjujddv2kv.gz",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "521"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"tyvunbThFWO/UPQv9U8RAwUkiG2GHz6QQ8kpI3JGgaM=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 22 Aug 2025 03:23:09 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "gjujddv2kv"
+        },
+        {
+          "Name": "label",
+          "Value": "js/UpdatePerfil.js.gz"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-tyvunbThFWO/UPQv9U8RAwUkiG2GHz6QQ8kpI3JGgaM="
+        }
+      ]
+    },
+    {
+      "Route": "js/UpdatePerfil.js",
+      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\gha56wklcl-gjujddv2kv.gz",
+      "Selectors": [
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip",
+          "Quality": "0.001915708812"
+        }
+      ],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "521"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"tyvunbThFWO/UPQv9U8RAwUkiG2GHz6QQ8kpI3JGgaM=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 22 Aug 2025 03:23:09 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "W/\"XBJl/yIYCvEGCrni+IHZVTY1p9/9YuZPiK1YrS5RiT8=\""
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-XBJl/yIYCvEGCrni+IHZVTY1p9/9YuZPiK1YrS5RiT8="
+        }
+      ]
+    },
+    {
+      "Route": "js/UpdatePerfil.js",
+      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\wwwroot\\js\\UpdatePerfil.js",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "993"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"XBJl/yIYCvEGCrni+IHZVTY1p9/9YuZPiK1YrS5RiT8=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 22 Aug 2025 03:23:09 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-XBJl/yIYCvEGCrni+IHZVTY1p9/9YuZPiK1YrS5RiT8="
+        }
+      ]
+    },
+    {
+      "Route": "js/UpdatePerfil.js.gz",
+      "AssetFile": "D:\\Usuarios\\Ronal\\Escritorio\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\Debug\\net9.0\\compressed\\gha56wklcl-gjujddv2kv.gz",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "521"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"tyvunbThFWO/UPQv9U8RAwUkiG2GHz6QQ8kpI3JGgaM=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Fri, 22 Aug 2025 03:23:09 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-tyvunbThFWO/UPQv9U8RAwUkiG2GHz6QQ8kpI3JGgaM="
         }
       ]
     },

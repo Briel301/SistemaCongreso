@@ -1,0 +1,78 @@
+﻿@model CongressSystem.Models.Persona;
+@using System.Security.Claims
+@{
+    ViewData["Title"] = "Perfil";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@{
+    var idPerson = User.FindFirst("idPerson")?.Value;
+    var roleName = User.FindFirst("rolName")?.Value;
+}
+
+@if (TempData["AlertTitle"] != null)
+{
+    @await Html.PartialAsync("_SweetAlert")
+}
+
+
+<h1>Actualizar mi perfil de @roleName</h1>
+
+<p>Agregar algun texto sobre al cambiar la carrera se le asignara a sus congresos correspondientes 
+
+    *Algún front que se encargue*
+</p>
+
+
+<form asp-controller="Home" asp-action="Perfil" id="UpdatePerfil" method="post" data-rol="@User.FindFirst(ClaimTypes.Role)?.Value">
+
+    <input type="hidden" asp-for="CodigoPersona" />
+
+    @Html.AntiForgeryToken()
+
+    @if(User.IsInRole("4"))
+    {
+        <label>Carne:</label>
+        <input type="text" asp-for="CarnePersona" required /><br /><br />
+    }
+
+    <label>Nombres:</label>
+    <input type="text" asp-for="NombresPersona" required /><br /><br />
+
+    <label>Apellidos:</label>
+    <input type="text" asp-for="ApellidosPersona" required /><br /><br />
+
+    <label>Correo:</label>
+    <input type="email" asp-for="CorreoPersona" required /><br /><br />
+
+    @if (User.IsInRole("4")) {
+        <label>Facultad:</label>
+        <select asp-items="ViewBag.Facultades" required id="Facultad">
+            <option disabled>Seleccione una facultad</option>
+        </select><br /><br />
+
+        <label>Carrera:</label>
+        <select asp-for="IdCarrera" asp-items="ViewBag.Carreras" id="Carrera" required>
+            <option disabled>Seleccione una carrera</option>
+        </select><br /><br />
+
+        <label>Jornada:</label>
+        <select asp-for="IdJornada" asp-items="ViewBag.Jornadas" id="Jornada" required>
+            <option disabled>Seleccione una jornada</option>
+        </select><br /><br /> 
+    
+    }
+
+    <button type="submit">Actualizar</button>
+    
+</form>
+
+@* convertir a boton con class boostrap *@
+ <a asp-controller="Home" asp-action="Index">Cancelar</a>
+
+
+@section scripts {
+<script src="~/js/pensumFilter.js"></script>
+<script src="~/js/UpdatePerfil.js"></script>
+}
+

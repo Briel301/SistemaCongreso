@@ -1,6 +1,8 @@
+D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\js\AlertTicket.js
 D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css.map
 D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.css.map
 D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\imagenes\iconos_sb\icono_jornada.svg
+D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\js\pensumFilter.js
 D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap.min.css
 D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\jquery-validation\dist\jquery.validate.min.js
 D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\js\bootstrap.esm.min.js.map
@@ -35,9 +37,11 @@ D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwro
 D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\imagenes\iconos_sb\icono_facultad(provisional).svg
 D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\imagenes\iconos_sb\icono_semestre.svg
 D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.min.css
+D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\js\UpdatePerfil.js
 D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\imagenes\iconos_sb\icono_inicio.svg
 D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\imagenes\iconos_sb\icono_listado.svg
 D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.min.css.map
+D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\js\ConfirmDelete.js
 D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\jquery-validation-unobtrusive\dist\jquery.validate.unobtrusive.min.js
 D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\js\bootstrap.esm.min.js
 D:\Usuarios\Ronal\Escritorio\SistemaCongreso\CongressSystem\CongressSystem\wwwroot\lib\bootstrap\dist\css\bootstrap.css
@@ -113,9 +117,13 @@ wwwroot\imagenes\iconos_sb\icono-ciclo.svg
 wwwroot\imagenes\iconos_sb\icono-usuario.svg
 wwwroot\imagenes\Imagen_Division.JPG
 wwwroot\imagenes\ImagenSenior.JPG
+wwwroot\js\AlertTicket.js
+wwwroot\js\ConfirmDelete.js
+wwwroot\js\pensumFilter.js
 wwwroot\js\Record.js
 wwwroot\js\sidebar.js
 wwwroot\js\site.js
+wwwroot\js\UpdatePerfil.js
 wwwroot\lib\bootstrap\dist\css\bootstrap.css
 wwwroot\lib\bootstrap\dist\css\bootstrap.css.map
 wwwroot\lib\bootstrap\dist\css\bootstrap.min.css
