@@ -52,12 +52,12 @@ namespace CongressSystem.Controllers
         }
 
         // POST: Congreso/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("IdCongreso,IdCiclo,TituloCongreso,SubtituloCongreso,FechaInicio,DescripcionCongreso,LugarCongreso,LogoCongreso,EstadoCongreso,FechaFin,DetalleFecha,FotoDescripcion")] Congreso congreso)
         {
+            ModelState.Remove("IdCicloNavigation");
+
             if (ModelState.IsValid)
             {
                 _context.Add(congreso);
@@ -86,8 +86,6 @@ namespace CongressSystem.Controllers
         }
 
         // POST: Congreso/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("IdCongreso,IdCiclo,TituloCongreso,SubtituloCongreso,FechaInicio,DescripcionCongreso,LugarCongreso,LogoCongreso,EstadoCongreso,FechaFin,DetalleFecha,FotoDescripcion")] Congreso congreso)
@@ -96,6 +94,8 @@ namespace CongressSystem.Controllers
             {
                 return NotFound();
             }
+
+            ModelState.Remove("IdCicloNavigation");
 
             if (ModelState.IsValid)
             {
@@ -106,7 +106,7 @@ namespace CongressSystem.Controllers
                 }
                 catch (DbUpdateConcurrencyException)
                 {
-                    if (!CongresoExists(congreso.IdCongreso))
+                    if (!_context.Congresos.Any(e => e.IdCongreso == congreso.IdCongreso))     
                     {
                         return NotFound();
                     }
@@ -146,12 +146,20 @@ namespace CongressSystem.Controllers
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var congreso = await _context.Congresos.FindAsync(id);
-            if (congreso != null)
+            if (congreso == null)
+                return NotFound();
+
+            try
             {
                 _context.Congresos.Remove(congreso);
+                await _context.SaveChangesAsync();
+            }
+            catch (DbUpdateException ex)
+            {
+                ModelState.AddModelError(string.Empty, "No se puede borrar porque hay registros dependientes.");
+                return View(congreso);
             }
 
-            await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
 

@@ -9,7 +9,6 @@ using CongressSystem.Models;
 
 namespace CongressSystem.Controllers
 {
-    //[Route("Congresista")]
     public class CongresistaController : Controller
     {
         private readonly CongressSystemContext _context;
@@ -19,7 +18,7 @@ namespace CongressSystem.Controllers
             _context = context;
         }
 
-        // GET: Congresista
+        // GET: Congresista 
         public async Task<IActionResult> Index()
         {
             var congressSystemContext = _context.Congresista.Include(c => c.CodigoAbreviaturaNavigation);
@@ -55,7 +54,6 @@ namespace CongressSystem.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("CodigoCongresista,CodigoAbreviatura,NombresCongresista,BiografiaCongresista,FotoCongresista,ProfesionConferencista,EstadoCongresista")] Congresistum congresistum)
         {
-            // Elimina validación de la navegación
             ModelState.Remove("CodigoAbreviaturaNavigation");
 
             if (ModelState.IsValid)
@@ -97,7 +95,6 @@ namespace CongressSystem.Controllers
                 return NotFound();
             }
 
-            // Evitamos que la navegación sea requerida
             ModelState.Remove("CodigoAbreviaturaNavigation");
 
             if (ModelState.IsValid)
@@ -160,7 +157,6 @@ namespace CongressSystem.Controllers
             }
             catch (DbUpdateException ex)
             {
-                // Aquí capturas violaciones de FK
                 ModelState.AddModelError(string.Empty, "No se puede borrar porque hay registros dependientes.");
                 return View(congresistum);
             }
