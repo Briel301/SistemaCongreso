@@ -1,0 +1,171 @@
+﻿@{
+    ViewData["Title"] = "Gestión de Congresos";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Gestión de Congresos</h2>
+
+    <!-- Botón Agregar -->
+    <div class="text-end mb-3">
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalAgregarCongreso">
+            Agregar Congreso
+        </button>
+    </div>
+
+    <!-- Tabla Responsive -->
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle text-center">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Ciclo</th>
+                    <th>Título</th>
+                    <th>Subtítulo</th>
+                    <th>Fecha Inicio</th>
+                    <th>Fecha Fin</th>
+                    <th>Lugar</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>2025</td>
+                    <td>Congreso Internacional</td>
+                    <td>Innovación y Tecnología</td>
+                    <td>2025-09-01</td>
+                    <td>2025-09-05</td>
+                    <td>Ciudad de Guatemala</td>
+                    <td><span class="badge bg-success">Activo</span></td>
+                    <td>
+                        <div class="d-flex flex-wrap gap-2 justify-content-center">
+                            <button class="btn btn-sm" style="background-color:#E2711D; color:white;" data-bs-toggle="modal" data-bs-target="#modalEditarCongreso">
+                                Editar
+                            </button>
+                            <button class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#modalEliminarCongreso">
+                                Eliminar
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal Agregar Congreso -->
+<div class="modal fade" id="modalAgregarCongreso" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Agregar Congreso</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">ID Ciclo</label>
+                            <input type="text" class="form-control" placeholder="Ej: 2025">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Título Congreso</label>
+                            <input type="text" class="form-control" placeholder="Título">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Subtítulo Congreso</label>
+                            <input type="text" class="form-control" placeholder="Subtítulo">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Lugar</label>
+                            <input type="text" class="form-control" placeholder="Lugar del Congreso">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Fecha Inicio</label>
+                            <input type="date" class="form-control">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Fecha Fin</label>
+                            <input type="date" class="form-control">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Detalle Fecha</label>
+                            <input type="text" class="form-control" placeholder="Detalle de la fecha">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Logo Congreso</label>
+                            <input type="file" class="form-control">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Foto Descripción</label>
+                            <input type="file" class="form-control">
+                        </div>
+                        <div class="col-md-12">
+                            <label class="form-label">Descripción</label>
+                            <textarea class="form-control" rows="3" placeholder="Descripción del Congreso"></textarea>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="estadoAgregarCongreso">
+                                <label class="form-check-label" for="estadoAgregarCongreso">Activo</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-end mt-3">
+                        <button type="button" class="btn btn-success">Guardar</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Editar Congreso -->
+<div class="modal fade" id="modalEditarCongreso" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Editar Congreso</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <!-- Se puede reutilizar el mismo formulario de Agregar con valores cargados -->
+                <form>
+                    <div class="mb-3">
+                        <label class="form-label">Título Congreso</label>
+                        <input type="text" class="form-control" value="Congreso Internacional">
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="estadoEditarCongreso" checked>
+                        <label class="form-check-label" for="estadoEditarCongreso">Activo</label>
+                    </div>
+                    <div class="text-end mt-3">
+                        <button type="button" class="btn btn-success">Guardar Cambios</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Eliminar Congreso -->
+<div class="modal fade" id="modalEliminarCongreso" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Eliminar Congreso</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center">
+                <p>¿Está seguro de que desea eliminar este congreso?</p>
+                <div class="d-flex gap-2 justify-content-center">
+                    <button type="button" class="btn btn-danger">Eliminar</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
