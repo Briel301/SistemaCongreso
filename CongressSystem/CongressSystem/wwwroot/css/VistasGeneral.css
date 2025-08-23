@@ -1,0 +1,32 @@
+﻿/*Esta Hoja de estilos está diseñada para albergar los estilos de las vistas
+que el sistema va a utilizar, si desea crear un estilo para un elemento en específico,
+porfavor de crear una clase específica para ese elemento, y no usar nombres comunes de bootstrap
+ni nombres de etiquetas de html, para evitar errores, también comenten sus nombres para ver que etiquetas son de cada quien
+*/
+
+/*Creadas por Alan*/
+.imagenUsuario {
+    width: 16rem;
+}
+
+@media (max-width:931px) {
+    .imagenUsuario {
+        width: 8rem;
+    }
+}
+
+.fondoTitulo {
+    background-color: #3D405B;
+    padding: 1.5rem;
+    color: white;
+    border-radius: 5px;
+}
+
+.colorLabel {
+    color: #3D405B;
+}
+
+.bordeFormulario {
+    border: solid 0.05rem #CFBDBD;
+    border-radius: 5px;
+}
