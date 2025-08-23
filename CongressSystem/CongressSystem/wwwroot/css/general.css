@@ -1,4 +1,4 @@
-﻿body {
+﻿﻿body {
     overflow-x: hidden;
 }
 
@@ -12,32 +12,38 @@
     background-position: center;
     background-repeat: no-repeat;
 }
+
 .imagenDivision {
     background-image: url('/Imagenes/Imagen_Division.JPG');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
 }
+
 .bannerDivision {
     height: 30vh;
 }
 
 .lineaTitulo {
-    width: 120px; /* Aproximadamente el ancho de 5 letras */
+    width: 120px;
     height: 4px;
-    background-color: white; /* O el color que prefieras */
+    background-color: white;
     margin-top: 8px;
 }
+
 .elementoNav {
     color: white !important;
 }
+
 .ladoIzquierdo {
     background-color: #3D405B;
 }
+
 .ladoDerecho {
     background-color: #AA1A2D;
     overflow-x: hidden;
 }
+
 .fondoIcono {
     background-color: #F4F1DE;
     width: 180px;
@@ -45,27 +51,33 @@
     border-radius: 50%;
 }
 
-.imagenConfe{
-    width:530px;
+.imagenConfe {
+    width: 530px;
 }
+
 .fondoConferencista {
-    padding:30px;
+    padding: 30px;
     background-color: rgb(170, 26, 45);
     border-radius: 50%;
-    cursor:pointer;
+    cursor: pointer;
 }
-.subtituloConferencista{
+
+.subtituloConferencista {
     margin-bottom: -15px;
 }
+
 .cartaSistemas {
     background-color: #3D405B;
 }
+
 .cartaIndustrial {
     background-color: #417B5A;
 }
+
 .cartaEconomicas {
     background-color: #E2711D;
 }
+
 .botonInicio {
     color: black !important;
     background-color: white;
@@ -73,11 +85,12 @@
     border: none;
     border-radius: 6px;
     font-weight: bold;
-    transition: background-color 0.3s ease, transform 0.3s ease;
+    transition: background-color 0.1s ease, transform 0.3s ease;
 }
+
     .botonInicio:hover {
         background-color: #3D405B;
-        color:white !important;
+        color: white !important;
     }
 
 .botonLogin {
@@ -94,6 +107,25 @@
     .botonLogin:hover {
         background-color: #417B5A;
     }
+
+/* Ajustes para pantallas grandes */
+@media (min-width: 992px) {
+    .botonInicio {
+        padding: 8px 24px;
+        font-size: 18px;
+        border-radius: 30px;
+    }
+}
+
+/* Ajustes para pantallas pequeñas */
+@media (max-width: 576px) {
+    .botonInicio {
+        width: 100%;
+        padding: 10px 30px;
+        font-size: 20px;
+        border-radius: 35px;
+    }
+}
 
 .labelCustom {
     font-size: 25px
@@ -117,4 +149,49 @@
     border-radius: 8px;
     border-color: black;
     border-width: 2px;
+}
+
+/* Fondo azul y texto blanco del offcanvas */
+.offcanvas.offcanvas-end {
+    background-color: #3D405B; /* Azul oscuro, puedes cambiarlo */
+    color: white;
+}
+
+/* Asegura que los links del menú sigan siendo blancos */
+.offcanvas .nav-link {
+    color: white !important;
+}
+
+    /* Efecto hover */
+    .offcanvas .nav-link:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+
+/* OFFCANVAS: que siempre esté listo en ancho completo (sin esperar al .show) */
+/* Botón dentro del offcanvas */
+.offcanvas .botonInicio {
+    display: block; /* ocupa todo el ancho disponible */
+    width: 100%;
+    margin-top: 1rem;
+    padding: 12px 30px;
+    font-size: 20px;
+    border-radius: 35px;
+}
+
+/* Botón dentro del navbar normal */
+.navbar .botonInicio {
+    display: inline-block;
+    width: auto;
+    margin-top: 0;
+    padding: 6px 16px;
+    font-size: 16px;
+    border-radius: 6px;
+}
+
+@media (min-width: 992px) {
+    .navbar .botonInicio {
+        padding: 8px 24px;
+        font-size: 18px;
+        border-radius: 8px;
+    }
 }

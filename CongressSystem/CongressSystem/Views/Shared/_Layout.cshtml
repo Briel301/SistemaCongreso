@@ -1,5 +1,4 @@
-﻿﻿
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -10,24 +9,27 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/sidebar.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/CongressSystem.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/VistasGeneral.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
 </head>
 <body>
     <header>
         <div class="left">
             <div class="menu-container">
                 <div class="menu">
-                    <div></div>
-                    <div></div>
-                    <div></div>
+                    <img src="~/imagenes/iconos_sb/icono_menu.svg" class="icono_menu" alt="" />
                 </div>
             </div>
-        </div>
-        <div class="right">
             <div class="brand">
                 <img src="~/imagenes/EmprendeTecLogo.png" alt="icon-emprendetec" class="logo" />
             </div>
-            <a class="btn-logout text-white" asp-controller="Home" asp-action="GoOut">
-                Cerrar Sesión
+        </div>
+        <div class="right">
+            <a asp-controller="Home" asp-action="Perfil" class="btn-usuario">
+                <img src="~/imagenes/iconos_sb/icono-usuario.svg" class="icon_logout" alt="" />
+            </a>
+            <a asp-controller="Home" asp-action="GoOut" class="btn-logout text-white">
+                <img src="~/imagenes/iconos_sb/icono_logout.svg" class="icon_logout" alt="" />
             </a>
         </div>
     </header>
@@ -37,7 +39,6 @@
                 <ul>
                     <li>
                         <a asp-controller="Home" asp-action="Index">
-                            <!--Link para la vista-->
                             <img src="~/imagenes/iconos_sb/icono_inicio.svg" alt="" />
                             <span>
                                 Inicio
@@ -47,7 +48,6 @@
                     <li>
                         <p class="m-0 ms-3 p-0 text-white fw-bold">PERSONA</p>
                         <a asp-controller="Home" asp-action="Privacy">
-                            <!--Link para la vista-->
                             <img src="~/imagenes/iconos_sb/icono_listado.svg" alt="" />
                             <span>
                                 Listado Asistentes
@@ -56,7 +56,6 @@
                     </li>
                     <li>
                         <a asp-controller="Congress" asp-action="Asistencia">
-                            <!--Link para la vista-->
                             <img src="~/imagenes/iconos_sb/icono-asistencia.svg" alt="" />
                             <span>
                                 Tomar Asistencia
@@ -74,6 +73,15 @@
                         </a>
                     </li>
                     <li>
+                        <a asp-controller="Congress" asp-action="Ticket">
+                            <img src="~/imagenes/iconos_sb/icono_ticket.svg" alt="" />
+                            <span>
+                                Tickets
+                            </span>
+                        </a>
+                    </li>
+                    <li>
+                    <li>
                         <a asp-controller="Congress" asp-action="Conferencia">
                             <img src="~/imagenes/iconos_sb/icono_conferencia.svg" alt="" />
                             <span>
@@ -90,6 +98,7 @@
                         </a>
                     </li>
                     <li>
+                        <p class="m-0 ms-3 p-0 text-white fw-bold">PENSUM</p>
                         <a asp-controller="Academic" asp-action="Ciclo">
                             <img src="~/imagenes/iconos_sb/icono-ciclo.svg" alt="" />
                             <span>
@@ -98,7 +107,6 @@
                         </a>
                     </li>
                     <li>
-                        <p class="m-0 ms-3 p-0 text-white fw-bold">PENSUM</p>
                         <a asp-controller="Pensum" asp-action="Pensum">
                             <img src="~/imagenes/iconos_sb/icono_pensum.svg" alt="" />
                             <span>
@@ -146,9 +154,19 @@
                             </span>
                         </a>
                     </li>
+                    <li>
+                        <p class="m-0 ms-3 p-0 text-white fw-bold">Otros</p>
+                        <a asp-controller="Home" asp-action="Perfil">
+                            <img src="~/imagenes/iconos_sb/icono-usuario.svg" alt="" />
+                            <span>
+                                Datos Personales
+                            </span>
+                        </a>
+                    </li>
                 </ul>
             </nav>
         </div>
+        <div class="overlay"></div>
         <div class="container-fluid content-container justify-content-center">
             <main role="main" class="pb-3">
                 @RenderBody()
@@ -158,6 +176,7 @@
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/sidebar.js" asp-append-version="true"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

@@ -1,9 +1,27 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+
+using CongressSystem.Models;
+using CongressSystem.Services;
+using CongressSystem.Utils;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
+using X.PagedList.Extensions;
+
 
 namespace CongressSystem.Controllers
 {
+
+    [Authorize]
     public class CongressController : Controller
     {
+        public readonly CongressSystemContext _DBContext;
+
+        public CongressController(CongressSystemContext context)
+        {
+            _DBContext = context;
+        }
+
         [HttpGet]
         public IActionResult Congresista()
         {
@@ -37,15 +55,133 @@ namespace CongressSystem.Controllers
         }
 
         [HttpGet]
-        public IActionResult Ticket()
+        public IActionResult Ticket(int? page, int? idCongreso, string busqueda)
         {
-            return View();
+            int pageNumber = page ?? 1;
+            int pageSize = 10;
+
+            var lista = _DBContext.Tickets.AsQueryable();
+
+            //lista segun congreso
+            if (idCongreso.HasValue)
+                lista = lista.Where(t => t.IdCongreso == idCongreso.Value);
+
+            //filtro segun input buscar
+            if (!string.IsNullOrEmpty(busqueda))
+                lista = lista.Where(t => t.Ticket1.Contains(busqueda));
+
+            var pagedList = lista.OrderByDescending(t => t.CodigoTicket)
+                                 .ToPagedList(pageNumber, pageSize);
+
+            //lista todos los congresos
+            var congresos = _DBContext.Congresos
+                .Where(f => f.EstadoCongreso)
+                .Include(c => c.IdCicloNavigation)
+                .ToList();
+
+            ViewBag.Congresos = new SelectList(congresos, "IdCongreso", "TituloCongreso", idCongreso);
+
+            //copia de elementos a buscar
+            ViewBag.Busqueda = busqueda ?? "";
+            ViewBag.IdCongresoSeleccionado = idCongreso;
+
+            //select del modal
+            ViewBag.CongresoSesionUnico = new SelectList(congresos, "IdCongreso", "TituloCongreso", idCongreso);
+
+            return View(pagedList);
         }
+
+        public IActionResult ExportarTickets(int idCongreso)
+        {
+            var tickets = _DBContext.Tickets
+                .Where(t => t.IdCongreso == idCongreso)
+                .Select(t => new
+                {
+                    t.CodigoTicket,
+                    t.Ticket1,
+                    Estado = t.EstadoTicket ? "Registrado" : "Disponible"
+                })
+                .ToList();
+
+            var servicio = new ExportService();
+            var propiedades = new List<string> { "CodigoTicket", "Ticket1", "Estado" };
+            var archivo = servicio.ExportToExcel(tickets, propiedades, "Tickets");
+            var nombreArchivo = $"Tickets_{DateTime.Now:MMdd}.xlsx";
+
+            return File(archivo, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", nombreArchivo);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Ticket(int Cantidad)
+        {
+            try
+            {
+                int? idCongresoActivo = HttpContext.Session.GetInt32("IdCongresoActivo");
+
+                var tickets = new List<Ticket>();
+               
+                for (int i = 0; i < Cantidad; i++)
+                {
+                    string ticketTemporal = TicketUtil.GenerateTicketNumber(idCongresoActivo);
+                    tickets.Add(new Ticket
+                    {
+                        IdCongreso = idCongresoActivo,
+                        EstadoTicket = false,
+                        Ticket1 = ticketTemporal
+                    });
+                }
+
+                _DBContext.Tickets.AddRange(tickets);
+                await _DBContext.SaveChangesAsync();
+
+                foreach (var ticket in tickets)
+                {
+                    ticket.Ticket1 = ticket.Ticket1 + $"{ticket.CodigoTicket:D3}";
+                }
+
+                _DBContext.Tickets.UpdateRange(tickets);
+                await _DBContext.SaveChangesAsync();
+
+                AlertUtil.SetAlert(this, "¡Éxito!", $"Se han creado {Cantidad} tickets", "success");
+            }
+            catch (Exception ex)
+            {
+                AlertUtil.SetAlert(this, "¡Error!", $"Ocurrió un error: {ex.Message}", "error");
+            }
+
+            return RedirectToAction("Ticket", "Congress");
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult EliminarTicket (int idTicket)
+        {
+
+            try
+            {
+                Ticket oTicket = _DBContext.Tickets.Where(t => t.CodigoTicket == idTicket).FirstOrDefault();
+
+                _DBContext.Tickets.Remove(oTicket);
+                _DBContext.SaveChanges();
+
+                AlertUtil.SetAlert(this, "¡Éxito!", "El ticket seleccionado ha sido eliminado correctamente.", "success");
+
+            }
+            catch (Exception ex)
+            {
+                AlertUtil.SetAlert(this, "¡Error!", $"Ocurrió un error: {ex.Message}", "error");
+            }
+
+            return RedirectToAction("Ticket", "Congress");
+        }
+
+
 
         [HttpGet]
         public IActionResult Asistencia()
         {
-            return View();
+           return View();
         }
     }
 }

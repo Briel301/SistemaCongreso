@@ -13,5 +13,13 @@ namespace CongressSystem.Utils
             controller.TempData["ConfirmButtonText"] = confirmText;
             controller.TempData["AlertTimer"] = timer;
         }
+
+        public static void confirmAlert(Controller controller, string title, string text, string icon)
+        {
+            controller.TempData["AlertTitle"] = title;
+            controller.TempData["AlertText"] = text;
+            controller.TempData["AlertIcon"] = icon;
+        }
+        
     }
 }

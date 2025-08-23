@@ -1,16 +1,121 @@
-﻿
+﻿@using X.PagedList
+@using X.PagedList.Mvc.Core
+
+@model IPagedList<CongressSystem.Models.Ticket>
+
 @{
     ViewData["Title"] = "Ticket";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<div class="container my-4">
-    <div class="row">
-        <div class="col-12">
-            <div class="p-5 rounded shadow text-center" style="background-color: #3d405b; color: white;">
-                <h1 class="h3 fw-bold mb-1">Registro de Tickets</h1>
+@if (TempData["AlertTitle"] != null)
+{
+    @await Html.PartialAsync("_SweetAlert")
+}
+
+<div>
+
+    <button type="button" data-bs-toggle="modal" data-bs-target="#crearTicketModal">
+        Crear nuevos tickets
+    </button>
+    <br /><br />
+
+    <!--busquedas por numero de ticket-->
+    <form method="get" asp-action="Ticket">
+        <select id="selectCongreso" name="idCongreso" asp-items="ViewBag.Congresos" onchange="this.form.submit()"></select>
+        <input type="text" name="busqueda" placeholder="num ticket" value="@ViewBag.Busqueda" />
+        <button type="submit">Buscar</button>
+    </form>
+
+    <!-- excel -->
+    <form id="formExportar" asp-action="ExportarTickets" method="post">
+        <input type="hidden" id="idCongresoExport" name="idCongreso" value="" />
+        <button type="submit">Exportar Excel</button>
+    </form>
+
+    <label>Cantidad de tickets: @Model.TotalItemCount</label>
+    <br /><br />
+
+    <!--lista de tickest -->
+    @if (Model != null && Model.Any())
+    {
+        <table>
+            <thead>
+                <tr>
+                    <th>---------------ID---------------</th>
+                    <th>--------Número de serie---------</th>
+                    <th>-------------Estado-------------</th>
+                    <th>---------Fecha Registro---------<th>
+                    <th>------------Acciones------------<th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var ticket in Model)
+                {
+                    <tr>
+                        <td>@ticket.CodigoTicket</td>
+                        <td>@ticket.Ticket1</td>
+                        <td>@(ticket.EstadoTicket && ticket.FechaRegistro.HasValue ? "Registrado" : "Disponible")</td>
+                        <td>@(ticket.FechaRegistro.HasValue ? ticket.FechaRegistro.Value.ToString("dd/MM/yyyy") : "Pendiente")</td>                
+                        <td>
+                            <form asp-controller="Congress" asp-action="EliminarTicket" asp-route-idTicket="@ticket.CodigoTicket" id="ConfirmDelet" method="post">
+                                <button type="submit">Eliminar</button>
+                            </form>
+                        </td> 
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p>No hay tickets</p>
+    }
+
+    <!-- paginacion -->
+        @Html.PagedListPager(
+                 Model,
+                 page => Url.Action("Ticket", new { page, idCongreso = ViewBag.IdCongresoSeleccionado, busqueda = ViewBag.Busqueda }),
+                 new PagedListRenderOptions
+        {
+            LiElementClasses = new[] { "page-item" },
+            PageClasses = new[] { "page-link" },
+            DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
+            DisplayLinkToNextPage = PagedListDisplayMode.Always,
+            DisplayLinkToFirstPage = PagedListDisplayMode.Never,
+            DisplayLinkToLastPage = PagedListDisplayMode.Never,
+            MaximumPageNumbersToDisplay = 5
+    })
+
+    <!-- modal-->
+    <div class="modal fade" id="crearTicketModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form method="post" id="CreateTicket">
+                    @Html.AntiForgeryToken()
+                    
+                        <h5 class="modal-title">Crear Tickets</h5>
+                        <label>Congreso Perteneciente:</label><br />
+                        <select asp-items="ViewBag.CongresoSesionUnico"></select><br /><br />
+                        <label>Cantidad:</label><br />
+                        <input type="number" name="Cantidad" required />       
+                        <button type="submit">Crear tickets</button>
+                </form>
             </div>
         </div>
     </div>
 </div>
 
+
+@section scripts {
+
+    <script>
+        const selectCongreso = document.getElementById('selectCongreso');
+        const inputHidden = document.getElementById('idCongresoExport');
+        inputHidden.value = selectCongreso.value;
+        selectCongreso.addEventListener('change', function() {inputHidden.value = this.value;});
+    </script>
+
+    <script src="~/js/AlertTicket.js"></script>
+    <script src="~/js/ConfirmDelete.js"></script>
+}
