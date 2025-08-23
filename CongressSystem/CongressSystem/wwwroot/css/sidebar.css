@@ -1,4 +1,4 @@
-﻿﻿* {
+﻿* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -158,16 +158,16 @@ header {
 
 /* Contenedor de contenido (Desktop) */
 .content-container {
-    padding-left: 17.3rem;
+    padding-left: 18rem;
     height: calc(100vh - 52px);
-    overflow-y: auto;
+    overflow: visible; /* no barras extras */
     transition: padding-left 0.3s ease;
     box-sizing: border-box;
 }
 
 /* CORRECCIÓN APLICADA AQUÍ */
 .sidebar.collapsed ~ .content-container {
-    padding-left: 4.6rem;
+    padding-left: 5.3rem;
 }
 
 .icon_logout {
