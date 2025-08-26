@@ -101,6 +101,7 @@ namespace CongressSystem.Controllers
                     t.Ticket1,
                     Estado = t.EstadoTicket ? "Registrado" : "Disponible"
                 })
+                .OrderBy(t => t.CodigoTicket)
                 .ToList();
 
             var servicio = new ExportService();

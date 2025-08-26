@@ -1,7 +1,10 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace CongressSystem.Controllers
 {
+    [Authorize]
     public class PersonController : Controller
     {
         //pendientes de vista posible separcion de vistas por roles

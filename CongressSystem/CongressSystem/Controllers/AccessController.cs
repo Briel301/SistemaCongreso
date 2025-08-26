@@ -108,14 +108,14 @@ namespace CongressSystem.Controllers
 
             if (ticketFound == null)
             {
-                AlertUtil.SetAlert(this, "¡Aviso!", "Numero de ticket no valido o ya registrado", "warning");
+                AlertUtil.SetAlert(this, "¡Aviso!", "Número de ticket no valido o ya registrado", "warning");
                 return View(model);
             }
 
             HttpContext.Session.SetString("CodigoValido", "true");
             HttpContext.Session.SetString("TicketIngresado", ticketFound.Ticket1);
 
-            AlertUtil.SetAlert(this, "¡Exito!", "Numero de ticket valido", "success", timer:1500);
+            AlertUtil.SetAlert(this, "¡Exito!", "Número de ticket valido", "success", timer:1500);
             return RedirectToAction("Record", "Access");
         }
 

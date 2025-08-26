@@ -4,6 +4,11 @@
 	ViewData["Title"] = "Login";
 	Layout = "~/Views/Shared/_LayoutAccess.cshtml";
 }
+
+@section Scripts {
+	<partial name="_ValidationScriptsPartial" />
+}
+
 <div>
 	<style>
 		.login-container {
@@ -94,13 +99,13 @@
 
 		<div class="form-group">
 			<label> Usuario: </label>
-			<input class="form-control form-control-lg" PlaceHolder="usuarioejemplo123" required
-				asp-for="Usuario"/>
+			<input class="form-control form-control-lg" PlaceHolder="Número de ticket" asp-for="Usuario"/>
+			<span asp-validation-for="Usuario" class="text-danger"></span>
 		</div>
 		<div class="form-group">
 			<label>Contraseña</label>
-			<input type="password" class="form-control form-control-lg" PlaceHolder="contraseña123" required
-				asp-for="Password"/>
+			<input type="password" class="form-control form-control-lg" PlaceHolder="Contraseña" asp-for="Password"/>
+			<span asp-validation-for="Password" class="text-danger"></span>
 		</div>
 
 		<div class="link-register">

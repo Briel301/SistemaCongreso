@@ -6,6 +6,8 @@ namespace CongressSystem.ViewModels
     public class RecordVM
     {
 
+        //arreglar este modelo para nostrar alertas
+
         public Persona oPersona { get; set; }
 
         public int? idFacu { get; set; }

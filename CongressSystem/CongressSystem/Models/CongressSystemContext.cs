@@ -361,9 +361,13 @@ public partial class CongressSystemContext : DbContext
 
         modelBuilder.Entity<Persona>(entity =>
         {
-            entity.HasKey(e => e.CodigoPersona).HasName("PK__Persona__CD2887CA34D1FC84");
+            entity.ToTable("Persona", t =>
+            {
+                t.HasTrigger("Ingreso");
+                t.HasTrigger("Cambio");
+            });
 
-            entity.ToTable("Persona");
+            entity.HasKey(e => e.CodigoPersona).HasName("PK__Persona__CD2887CA34D1FC84");
 
             entity.Property(e => e.CodigoPersona).HasColumnName("codigo_persona");
             entity.Property(e => e.ApellidosPersona)
@@ -408,6 +412,7 @@ public partial class CongressSystemContext : DbContext
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK__Persona__id_rol__6A30C649");
         });
+
 
         modelBuilder.Entity<Rol>(entity =>
         {

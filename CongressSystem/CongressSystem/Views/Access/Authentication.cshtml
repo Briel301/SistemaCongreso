@@ -4,6 +4,11 @@
 	Layout = "~/Views/Shared/_LayoutAccess.cshtml";
 }
 
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+
+
 <style>
     body {
         background-color: #f7f9fc;
@@ -98,11 +103,16 @@
         <form asp-controller="Access" asp-action="Authentication" method="post">
 
             @Html.AntiForgeryToken()
-
+			
             <div class="input-container">
-                <input asp-for="Ticket" type="text" class="form-control" placeholder="Ingrese su Ticket" />
+                
+                <input asp-for="Ticket" type="text" class="form-control" type="text" id="ticket" maxlength="17"
+                       style="text-transform: uppercase;" placeholder="XXXXXXXX-XXXXXXXX" />
                 <span class="icon-info" data-bs-toggle="modal" data-bs-target="#infoModal">&#9432;</span>
-            </div>
+			</div>
+            
+            <span asp-validation-for="Ticket" class="text-danger"></span>
+
             <a asp-controller="Access" asp-action="Record" class="text-danger"></a>
 
             <button type="submit" class="login-btn">Autenticar</button>
@@ -134,3 +144,5 @@
         </div>
     </div>
 </div>
+
+<script src="~/js/ValidationTicket.js"></script>

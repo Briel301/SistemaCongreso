@@ -1,0 +1,155 @@
+﻿@using X.PagedList
+@using X.PagedList.Mvc.Core
+@model IPagedList<CongressSystem.Models.AsignacionCurso>
+
+@{
+    ViewData["Title"] = "AsignacionCurso";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+
+    table {
+    border-collapse: collapse; 
+    width: 50%; 
+    }
+
+    th, td {
+    border: 1px solid #ddd;
+    padding: 8px; 
+    text-align: left; 
+    }
+
+    th {
+    background-color: #f2f2f2; 
+    color: #333; 
+    }
+
+    tr:nth-child(even) { 
+    background-color: #f9f9f9;
+    }
+
+</style>
+
+<h1>Mis cursos</h1>
+
+<p>Agregar mensaje para el alumno sobre sus asignaciones de cursos</p>
+
+<form asp-controller="Alumno" asp-action="AsignacionCurso" method="post">
+
+    <label>Semestre:</label>
+    <select asp-items="ViewBag.Semestres" id="semestre">
+        <option selected disabled>Seleccione un semestre</option>
+    </select>
+
+    <label>Jornada:</label>
+    <select id="jornada">
+        <option selected disabled>Seleccione una jornada</option>
+    </select>
+
+    <label>Curso:</label>
+    <select id="curso" name="idAsignacion" required>
+        <option selected disabled>Seleccione un curso</option>
+    </select>
+
+    <button type="submit">Asignar</button>
+
+</form>
+
+<br />
+<br />
+
+<p>Cantidad de Cursos asignados: @Model.TotalItemCount</p>
+
+@if (Model != null && Model.Any())
+{
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Codigo Curso</th>
+                <th>Nombre curso</th>
+                <th>Semestre</th>
+                <th>Jornada</th>
+                <th>Acción</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var asig in Model)
+            { 
+                <tr>
+                    <td>@asig.IdDetallePensum</td>
+                    <td>@asig.IdDetallePensumNavigation.IdCursoNavigation.NombreCurso</td>
+					<td>@asig.IdDetallePensumNavigation.IdPensumNavigation.IdSemestreNavigation.NombreSemestre</td>
+					<td>@asig.IdDetallePensumNavigation.IdPensumNavigation.IdJornadaNavigation.NombreJornada</td>
+                    <td>
+                        <button>Eliminar</button>
+                    </td>
+                </tr>
+            }
+    </tbody>
+    </table>
+
+    <br />
+    <br />
+    <!-- paginacion -->
+    @Html.PagedListPager(Model, page => Url.Action("AsignacionCurso", new { page }),
+    new PagedListRenderOptions{
+        LiElementClasses = new[] { "page-item" },
+        PageClasses = new[] { "page-link" },
+        DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
+        DisplayLinkToNextPage = PagedListDisplayMode.Always,
+        MaximumPageNumbersToDisplay = 5
+    })
+
+}
+else
+{
+    <p>Aún no tienes cursos asignados</p>
+}
+
+
+
+<script>
+    document.getElementById("semestre").addEventListener("change", function () {
+        var idSemestre = this.value;
+
+        fetch('/Alumno/ObtenerJornadas?idSemestre=' + idSemestre)
+            .then(response => response.json())
+            .then(data => {
+                var selectJornada = document.getElementById("jornada");
+                selectJornada.innerHTML = '<option selected disabled>Seleccione una jornada</option>';
+
+                // limpio también cursos cuando cambio semestre
+                document.getElementById("curso").innerHTML = '<option selected disabled>Seleccione un curso</option>';
+
+                data.forEach(c => {
+                    var option = document.createElement("option");
+                    option.value = c.idPensum; // IdPensum lo usas después para traer cursos
+                    option.text = c.nombreJornada;
+                    selectJornada.add(option);
+                });
+            });
+    });
+
+    document.getElementById("jornada").addEventListener("change", function () {
+        var idPensum = this.value;
+
+        fetch('/Alumno/ObtenerCursos?idPensum=' + idPensum)
+            .then(response => response.json())
+            .then(data => {
+                var selectCurso = document.getElementById("curso");
+                selectCurso.innerHTML = '<option selected disabled>Seleccione un curso</option>';
+
+                data.forEach(c => {
+                    var option = document.createElement("option");
+                    option.value = c.idDetallePensum;
+                    option.text = c.nombreCurso;
+                    selectCurso.add(option);
+                });
+            });
+    });
+</script>
+
