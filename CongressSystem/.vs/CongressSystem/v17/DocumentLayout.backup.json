@@ -3,16 +3,32 @@
   "WorkspaceRootPath": "D:\\congreso\\SistemaCongreso\\CongressSystem\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|d:\\congreso\\sistemacongreso\\congresssystem\\congresssystem\\controllers\\exposicioncontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|solutionrelative:congresssystem\\controllers\\exposicioncontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|d:\\congreso\\sistemacongreso\\congresssystem\\congresssystem\\views\\congresista\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|solutionrelative:congresssystem\\views\\congresista\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|d:\\congreso\\sistemacongreso\\congresssystem\\congresssystem\\controllers\\congresocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|solutionrelative:congresssystem\\controllers\\congresocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|d:\\congreso\\sistemacongreso\\congresssystem\\congresssystem\\views\\congresista\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|solutionrelative:congresssystem\\views\\congresista\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|d:\\congreso\\sistemacongreso\\congresssystem\\congresssystem\\models\\congreso.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|solutionrelative:congresssystem\\models\\congreso.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|d:\\congreso\\sistemacongreso\\congresssystem\\congresssystem\\views\\congresista\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|solutionrelative:congresssystem\\views\\congresista\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|d:\\congreso\\sistemacongreso\\congresssystem\\congresssystem\\views\\congresista\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|solutionrelative:congresssystem\\views\\congresista\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|d:\\congreso\\sistemacongreso\\congresssystem\\congresssystem\\viewmodels\\congresistavm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|solutionrelative:congresssystem\\viewmodels\\congresistavm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|d:\\congreso\\sistemacongreso\\congresssystem\\congresssystem\\models\\congresistum.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|solutionrelative:congresssystem\\models\\congresistum.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|d:\\congreso\\sistemacongreso\\congresssystem\\congresssystem\\controllers\\congresistacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|solutionrelative:congresssystem\\controllers\\congresistacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -22,47 +38,88 @@
       "DocumentGroups": [
         {
           "DockedWidth": 73,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 11,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "Congreso.cs",
-              "DocumentMoniker": "D:\\congreso\\SistemaCongreso\\CongressSystem\\CongressSystem\\Models\\Congreso.cs",
-              "RelativeDocumentMoniker": "CongressSystem\\Models\\Congreso.cs",
-              "ToolTip": "D:\\congreso\\SistemaCongreso\\CongressSystem\\CongressSystem\\Models\\Congreso.cs",
-              "RelativeToolTip": "CongressSystem\\Models\\Congreso.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 6,
+              "Title": "CongresistaController.cs",
+              "DocumentMoniker": "D:\\congreso\\SistemaCongreso\\CongressSystem\\CongressSystem\\Controllers\\CongresistaController.cs",
+              "RelativeDocumentMoniker": "CongressSystem\\Controllers\\CongresistaController.cs",
+              "ToolTip": "D:\\congreso\\SistemaCongreso\\CongressSystem\\CongressSystem\\Controllers\\CongresistaController.cs",
+              "RelativeToolTip": "CongressSystem\\Controllers\\CongresistaController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAN8AAAATAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-22T00:11:34.343Z",
+              "WhenOpened": "2025-08-22T02:24:28.625Z",
               "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Congresistum.cs",
+              "DocumentMoniker": "D:\\congreso\\SistemaCongreso\\CongressSystem\\CongressSystem\\Models\\Congresistum.cs",
+              "RelativeDocumentMoniker": "CongressSystem\\Models\\Congresistum.cs",
+              "ToolTip": "D:\\congreso\\SistemaCongreso\\CongressSystem\\CongressSystem\\Models\\Congresistum.cs",
+              "RelativeToolTip": "CongressSystem\\Models\\Congresistum.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAA7AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-25T21:53:28.218Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "CongresistaVM.cs",
+              "DocumentMoniker": "D:\\congreso\\SistemaCongreso\\CongressSystem\\CongressSystem\\ViewModels\\CongresistaVM.cs",
+              "RelativeDocumentMoniker": "CongressSystem\\ViewModels\\CongresistaVM.cs",
+              "ToolTip": "D:\\congreso\\SistemaCongreso\\CongressSystem\\CongressSystem\\ViewModels\\CongresistaVM.cs",
+              "RelativeToolTip": "CongressSystem\\ViewModels\\CongresistaVM.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAA7AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-25T19:09:06.109Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\congreso\\SistemaCongreso\\CongressSystem\\CongressSystem\\Views\\Congresista\\Index.cshtml",
+              "RelativeDocumentMoniker": "CongressSystem\\Views\\Congresista\\Index.cshtml",
+              "ToolTip": "D:\\congreso\\SistemaCongreso\\CongressSystem\\CongressSystem\\Views\\Congresista\\Index.cshtml",
+              "RelativeToolTip": "CongressSystem\\Views\\Congresista\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB8AAABGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-25T22:08:54.045Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "D:\\congreso\\SistemaCongreso\\CongressSystem\\CongressSystem\\Views\\Congresista\\Edit.cshtml",
+              "RelativeDocumentMoniker": "CongressSystem\\Views\\Congresista\\Edit.cshtml",
+              "ToolTip": "D:\\congreso\\SistemaCongreso\\CongressSystem\\CongressSystem\\Views\\Congresista\\Edit.cshtml",
+              "RelativeToolTip": "CongressSystem\\Views\\Congresista\\Edit.cshtml",
+              "ViewState": "AgIAACAAAAAAMzMzMzMbwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-26T04:46:38.603Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "CongresoController.cs",
-              "DocumentMoniker": "D:\\congreso\\SistemaCongreso\\CongressSystem\\CongressSystem\\Controllers\\CongresoController.cs",
-              "RelativeDocumentMoniker": "CongressSystem\\Controllers\\CongresoController.cs",
-              "ToolTip": "D:\\congreso\\SistemaCongreso\\CongressSystem\\CongressSystem\\Controllers\\CongresoController.cs",
-              "RelativeToolTip": "CongressSystem\\Controllers\\CongresoController.cs",
-              "ViewState": "AgIAAIsAAAAAAAAAAAAYwJkAAAAuAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-22T00:11:43.359Z",
-              "IsPinned": true,
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "ExposicionController.cs",
-              "DocumentMoniker": "D:\\congreso\\SistemaCongreso\\CongressSystem\\CongressSystem\\Controllers\\ExposicionController.cs",
-              "RelativeDocumentMoniker": "CongressSystem\\Controllers\\ExposicionController.cs",
-              "ToolTip": "D:\\congreso\\SistemaCongreso\\CongressSystem\\CongressSystem\\Controllers\\ExposicionController.cs",
-              "RelativeToolTip": "CongressSystem\\Controllers\\ExposicionController.cs",
-              "ViewState": "AgIAAJwAAAAAAAAAAAAIwLEAAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-22T01:09:09.273Z",
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "D:\\congreso\\SistemaCongreso\\CongressSystem\\CongressSystem\\Views\\Congresista\\Delete.cshtml",
+              "RelativeDocumentMoniker": "CongressSystem\\Views\\Congresista\\Delete.cshtml",
+              "ToolTip": "D:\\congreso\\SistemaCongreso\\CongressSystem\\CongressSystem\\Views\\Congresista\\Delete.cshtml",
+              "RelativeToolTip": "CongressSystem\\Views\\Congresista\\Delete.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADAAAAA+AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-26T04:41:30.916Z",
               "EditorCaption": ""
             },
             {
@@ -84,6 +141,19 @@
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "D:\\congreso\\SistemaCongreso\\CongressSystem\\CongressSystem\\Views\\Congresista\\Details.cshtml",
+              "RelativeDocumentMoniker": "CongressSystem\\Views\\Congresista\\Details.cshtml",
+              "ToolTip": "D:\\congreso\\SistemaCongreso\\CongressSystem\\CongressSystem\\Views\\Congresista\\Details.cshtml",
+              "RelativeToolTip": "CongressSystem\\Views\\Congresista\\Details.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-25T22:20:36.368Z",
+              "EditorCaption": ""
             }
           ]
         },

@@ -1,11 +1,8 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using CongressSystem.Models;
+using CongressSystem.ViewModels;
 
 namespace CongressSystem.Controllers
 {
@@ -18,14 +15,7 @@ namespace CongressSystem.Controllers
             _context = context;
         }
 
-        // GET: Congresista 
-        public async Task<IActionResult> Index()
-        {
-            var congressSystemContext = _context.Congresista.Include(c => c.CodigoAbreviaturaNavigation);
-            return View(await congressSystemContext.ToListAsync());
-        }
-
-        // GET: Congresista/Details/5
+        // GET: Details
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -33,141 +23,208 @@ namespace CongressSystem.Controllers
                 return NotFound();
             }
 
-            var congresistum = await _context.Congresista
+            var entity = await _context.Congresista
                 .Include(c => c.CodigoAbreviaturaNavigation)
                 .FirstOrDefaultAsync(m => m.CodigoCongresista == id);
-            if (congresistum == null)
+
+            if (entity == null)
             {
                 return NotFound();
             }
 
-            return View(congresistum);
+            var vm = new CongresistaVM
+            {
+                CodigoCongresista = entity.CodigoCongresista,
+                CodigoAbreviatura = entity.CodigoAbreviatura,
+                NombresCongresista = entity.NombresCongresista,
+                BiografiaCongresista = entity.BiografiaCongresista,
+                ProfesionConferencista = entity.ProfesionConferencista,
+                EstadoCongresista = entity.EstadoCongresista,
+                FotoCongresista = entity.FotoCongresista != null ? "[Imagen cargada]" : "Sin imagen",
+                NombreAbreviatura = entity.CodigoAbreviaturaNavigation.Abreviatura1 
+
+            };
+
+            return View(vm);
         }
 
+        // GET: Congresista
+        public async Task<IActionResult> Index()
+        {
+            var lista = await _context.Congresista
+                .Include(c => c.CodigoAbreviaturaNavigation)
+                .Select(c => new CongresistaVM
+                {
+                    CodigoCongresista = c.CodigoCongresista,
+                    CodigoAbreviatura = c.CodigoAbreviatura,
+                    NombresCongresista = c.NombresCongresista,
+                    BiografiaCongresista = c.BiografiaCongresista,
+                    ProfesionConferencista = c.ProfesionConferencista,
+                    EstadoCongresista = c.EstadoCongresista,
+                    NombreAbreviatura = c.CodigoAbreviaturaNavigation.Abreviatura1
+                })
+                .ToListAsync();
+
+            return View(lista);
+        }
+
+        // GET: Congresista/Create
         public IActionResult Create()
         {
-            ViewData["CodigoAbreviatura"] = new SelectList(_context.Abreviaturas, "CodigoAbreviatura", "CodigoAbreviatura");
-            return View();
+            var vm = new CongresistaVM
+            {
+                Abreviaturas = _context.Abreviaturas
+                    .Select(a => new SelectListItem
+                    {
+                        Value = a.CodigoAbreviatura.ToString(),
+                        Text = a.Abreviatura1
+                    }).ToList()
+            };
+            return View(vm);
         }
 
+        // POST: Congresista/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("CodigoCongresista,CodigoAbreviatura,NombresCongresista,BiografiaCongresista,FotoCongresista,ProfesionConferencista,EstadoCongresista")] Congresistum congresistum)
+        public async Task<IActionResult> Create(CongresistaVM vm)
         {
-            ModelState.Remove("CodigoAbreviaturaNavigation");
-
             if (ModelState.IsValid)
             {
-                _context.Add(congresistum);
+                var entity = new Congresistum
+                {
+                    CodigoAbreviatura = vm.CodigoAbreviatura,
+                    NombresCongresista = vm.NombresCongresista,
+                    BiografiaCongresista = vm.BiografiaCongresista ?? "",
+                    ProfesionConferencista = vm.ProfesionConferencista ?? "",
+                    EstadoCongresista = vm.EstadoCongresista
+                };
+
+                _context.Add(entity);
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
 
-            ViewData["CodigoAbreviatura"] = new SelectList(_context.Abreviaturas, "CodigoAbreviatura", "CodigoAbreviatura", congresistum.CodigoAbreviatura);
-            return View(congresistum);
+            vm.Abreviaturas = _context.Abreviaturas
+                .Select(a => new SelectListItem
+                {
+                    Value = a.CodigoAbreviatura.ToString(),
+                    Text = a.Abreviatura1
+                }).ToList();
+
+            return View(vm);
         }
 
         // GET: Congresista/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
+            if (id == null) return NotFound();
 
-            var congresistum = await _context.Congresista.FindAsync(id);
-            if (congresistum == null)
-            {
-                return NotFound();
-            }
+            var congresista = await _context.Congresista.FindAsync(id);
+            if (congresista == null) return NotFound();
 
-            ViewData["CodigoAbreviatura"] = new SelectList(_context.Abreviaturas, "CodigoAbreviatura", "CodigoAbreviatura", congresistum.CodigoAbreviatura);
-            return View(congresistum);
+            var vm = new CongresistaVM
+            {
+                CodigoCongresista = congresista.CodigoCongresista,
+                CodigoAbreviatura = congresista.CodigoAbreviatura,
+                NombresCongresista = congresista.NombresCongresista,
+                BiografiaCongresista = congresista.BiografiaCongresista,
+                ProfesionConferencista = congresista.ProfesionConferencista,
+                EstadoCongresista = congresista.EstadoCongresista,
+                Abreviaturas = _context.Abreviaturas
+                    .Select(a => new SelectListItem
+                    {
+                        Value = a.CodigoAbreviatura.ToString(),
+                        Text = a.Abreviatura1
+                    }).ToList()
+            };
+
+            return View(vm);
         }
 
         // POST: Congresista/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("CodigoCongresista,CodigoAbreviatura,NombresCongresista,BiografiaCongresista,FotoCongresista,ProfesionConferencista,EstadoCongresista")] Congresistum congresistum)
+        public async Task<IActionResult> Edit(int id, CongresistaVM vm)
         {
-            if (id != congresistum.CodigoCongresista)
-            {
-                return NotFound();
-            }
+            if (id != vm.CodigoCongresista) return NotFound();
 
-            ModelState.Remove("CodigoAbreviaturaNavigation");
-
-            if (ModelState.IsValid)
+            if (!ModelState.IsValid)
             {
-                try
-                {
-                    _context.Update(congresistum);
-                    await _context.SaveChangesAsync();
-                }
-                catch (DbUpdateConcurrencyException)
-                {
-                    if (!_context.Congresista.Any(e => e.CodigoCongresista == congresistum.CodigoCongresista))
+                vm.Abreviaturas = _context.Abreviaturas
+                    .Select(a => new SelectListItem
                     {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
-                }
-                return RedirectToAction(nameof(Index));
+                        Value = a.CodigoAbreviatura.ToString(),
+                        Text = a.Abreviatura1
+                    }).ToList();
+
+                return View(vm);
             }
 
-            ViewData["CodigoAbreviatura"] = new SelectList(_context.Abreviaturas, "CodigoAbreviatura", "CodigoAbreviatura", congresistum.CodigoAbreviatura);
-            return View(congresistum);
-        }
+            var model = await _context.Congresista.FindAsync(id);
+            if (model == null) return NotFound();
 
+            model.CodigoAbreviatura = vm.CodigoAbreviatura;
+            model.NombresCongresista = vm.NombresCongresista;
+            model.BiografiaCongresista = vm.BiografiaCongresista ?? "";
+            model.ProfesionConferencista = vm.ProfesionConferencista ?? "";
+            model.EstadoCongresista = vm.EstadoCongresista;
 
-        // GET: Congresista/Delete/5
-        public async Task<IActionResult> Delete(int? id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var congresistum = await _context.Congresista
-                .Include(c => c.CodigoAbreviaturaNavigation)
-                .FirstOrDefaultAsync(m => m.CodigoCongresista == id);
-            if (congresistum == null)
-            {
-                return NotFound();
-            }
-
-            return View(congresistum);
-        }
-
-        [HttpPost, ActionName("Delete")]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteConfirmed(int id)
-        {
-            var congresistum = await _context.Congresista.FindAsync(id);
-            if (congresistum == null)
-                return NotFound();
-
-            try
-            {
-                _context.Congresista.Remove(congresistum);
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateException ex)
-            {
-                ModelState.AddModelError(string.Empty, "No se puede borrar porque hay registros dependientes.");
-                return View(congresistum);
-            }
+            _context.Update(model);
+            await _context.SaveChangesAsync();
 
             return RedirectToAction(nameof(Index));
         }
 
-
-        private bool CongresistumExists(int id)
+        // GET: Congresista/Delete/5
+        public async Task<IActionResult> Delete(int? id)
         {
-            return _context.Congresista.Any(e => e.CodigoCongresista == id);
+            if (id == null) return NotFound();
+
+            var congresista = await _context.Congresista
+                .Include(c => c.CodigoAbreviaturaNavigation)
+                .FirstOrDefaultAsync(c => c.CodigoCongresista == id);
+
+            if (congresista == null) return NotFound();
+
+            var vm = new CongresistaVM
+            {
+                CodigoCongresista = congresista.CodigoCongresista,
+                CodigoAbreviatura = congresista.CodigoAbreviatura,
+                NombresCongresista = congresista.NombresCongresista,
+                BiografiaCongresista = congresista.BiografiaCongresista,
+                ProfesionConferencista = congresista.ProfesionConferencista,
+                EstadoCongresista = congresista.EstadoCongresista,
+                NombreAbreviatura = congresista.CodigoAbreviaturaNavigation.Abreviatura1 
+
+            };
+
+            return View(vm);
+        }
+
+        // POST: Congresista/Delete/5
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteConfirmed(int id)
+        {
+            var model = await _context.Congresista.FindAsync(id);
+            if (model == null) return NotFound();
+
+            try
+            {
+                _context.Congresista.Remove(model);
+                await _context.SaveChangesAsync();
+            }
+            catch (DbUpdateException)
+            {
+                ModelState.AddModelError(string.Empty, "No se puede borrar porque hay registros dependientes.");
+                return View(new CongresistaVM
+                {
+                    CodigoCongresista = model.CodigoCongresista,
+                    NombresCongresista = model.NombresCongresista
+                });
+            }
+
+            return RedirectToAction(nameof(Index));
         }
     }
 }

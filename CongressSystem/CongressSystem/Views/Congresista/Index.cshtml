@@ -1,4 +1,4 @@
-@model IEnumerable<CongressSystem.Models.Congresistum>
+@model IEnumerable<CongressSystem.ViewModels.CongresistaVM>
 
 @{
     ViewData["Title"] = "Index";
@@ -27,8 +27,9 @@
             <th>
                 @Html.DisplayNameFor(model => model.EstadoCongresista)
             </th>
+            
             <th>
-                @Html.DisplayNameFor(model => model.CodigoAbreviaturaNavigation)
+                @Html.DisplayNameFor(model => model.NombreAbreviatura)
             </th>
             <th></th>
         </tr>
@@ -51,8 +52,9 @@
             <td>
                 @Html.DisplayFor(modelItem => item.EstadoCongresista)
             </td>
+
             <td>
-                @Html.DisplayFor(modelItem => item.CodigoAbreviaturaNavigation.CodigoAbreviatura)
+                @Html.DisplayFor(modelItem => item.NombreAbreviatura)
             </td>
             <td>
                 <a asp-action="Edit" asp-route-id="@item.CodigoCongresista">Edit</a> |
