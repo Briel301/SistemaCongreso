@@ -3,7 +3,7 @@
 
 <h1>Mis conferencias</h1>  
 
-@if (Model != null || Model.Any())
+@if (Model != null && Model.Any())
 {
     <div class="row">
         @foreach (var asistencia in Model)
@@ -14,21 +14,26 @@
 
             // Determinar estado
             string estado;
+            string color;
             if (!asistencia.FechaAsistencia.HasValue && !asistencia.EstadoAsistencia && exposicion.FechaExposicion > DateTime.Now)
             {
                 estado = "Pendiente";
+                color = "bg-warning text-dark";
             }
             else if (asistencia.EstadoAsistencia && exposicion.FechaExposicion != null)
             {
                 estado = "Presente";
+                color = "bg-success text-white";
             }
             else if (!asistencia.EstadoAsistencia && exposicion.FechaExposicion <= DateTime.Now)
             {
                 estado = "Ausente";
+                color = "bg-danger text-white";
             }
             else
             {
                 estado = "Pendiente";
+                color = "bg-warning text-dark";
             }
 
             <div class="col-md-4 mb-3">
@@ -36,12 +41,18 @@
                     <div class="card-body">
                         <h5 class="card-title">@exposicion.NombreExposicion</h5>
 
-                        <p class="card-text">
-                            <strong>Fecha y hora de conferencia:</strong> @exposicion.FechaExposicion<br />
-                            <strong>Salón:</strong> @exposicion.SalaExposicion<br />
-                            <strong>Congresista:</strong> @abreviatura.Abreviatura1 @congresista.NombresCongresista<br />
-                            <strong>Estado:</strong> @estado <br />
-                            <strong>Fecha asistencia:</strong> @asistencia.FechaAsistencia <br />
+                        <p><strong>Fecha y hora de conferencia:</strong> @exposicion.FechaExposicion</p>
+                        <p><strong>Salón:</strong> @exposicion.SalaExposicion</p>
+                        <p><strong>Congresista:</strong> @abreviatura.Abreviatura1 @congresista.NombresCongresista</p>
+
+                        <p>
+                            <strong>Estado:</strong>
+                            <span class="badge @color">@estado</span>
+                        </p>
+
+                        <p>
+                            <strong>Fecha asistencia:</strong>
+                            @(asistencia.FechaAsistencia.HasValue? asistencia.FechaAsistencia : "N/A")
                         </p>
                     </div>
                 </div>
@@ -51,6 +62,5 @@
 }
 else
 {
-    <p>No tiene conferencias asigandas</p>
+    <p>No tiene conferencias asignadas</p>
 }
-

@@ -26,8 +26,12 @@ public class HomeController : Controller
     [HttpGet]
     public async Task<IActionResult> Index()
     {
+        var congresoActivo = _DBContext.Congresos
+                   .Where(c => c.EstadoCongreso)
+                   .OrderByDescending(c => c.FechaInicio)
+                   .FirstOrDefault();
 
-        int? idCongreso = HttpContext.Session.GetInt32("IdCongresoActivo");
+        int? idCongreso = congresoActivo?.IdCongreso;
 
         if (!idCongreso.HasValue)
         {

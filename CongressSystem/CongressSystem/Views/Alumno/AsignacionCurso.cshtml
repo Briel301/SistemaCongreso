@@ -71,9 +71,10 @@
                     <td>@asig.IdDetallePensumNavigation.IdPensumNavigation.IdSemestreNavigation.NombreSemestre</td>
                     <td>@asig.IdDetallePensumNavigation.IdPensumNavigation.IdJornadaNavigation.NombreJornada</td>
                     <td>
-                        <form asp-action="EliminarAsignacion" method="post">
-                            <input type="hidden" name="idAsignacion" value="@asig.IdAsignacion" />
-                            <button type="submit">Eliminar</button>
+                        <form asp-controller="Alumno" asp-action="EliminarAsignacion" asp-route-idAsignacion="@asig.IdAsignacion" id="ConfirmDelet" method="post">
+                            <button type="submit">
+                                Eliminar
+                            </button>
                         </form>
                     </td>
                 </tr>
@@ -97,42 +98,5 @@ else
     <p>Aún no tienes cursos asignados</p>
 }
 
-<script>
-    document.getElementById("semestre").addEventListener("change", function () {
-        var idSemestre = this.value;
-
-        fetch('/Alumno/ObtenerJornadas?idSemestre=' + idSemestre)
-            .then(response => response.json())
-            .then(data => {
-                var selectJornada = document.getElementById("jornada");
-                selectJornada.innerHTML = '<option selected disabled>Seleccione una jornada</option>';
-
-                document.getElementById("curso").innerHTML = '<option selected disabled>Seleccione un curso</option>';
-
-                data.forEach(c => {
-                    var option = document.createElement("option");
-                    option.value = c.idPensum;
-                    option.text = c.nombreJornada;
-                    selectJornada.add(option);
-                });
-            });
-    });
-
-    document.getElementById("jornada").addEventListener("change", function () {
-        var idPensum = this.value;
-
-        fetch('/Alumno/ObtenerCursos?idPensum=' + idPensum)
-            .then(response => response.json())
-            .then(data => {
-                var selectCurso = document.getElementById("curso");
-                selectCurso.innerHTML = '<option selected disabled>Seleccione un curso</option>';
-
-                data.forEach(c => {
-                    var option = document.createElement("option");
-                    option.value = c.idDetallePensum;
-                    option.text = c.nombreCurso;
-                    selectCurso.add(option);
-                });
-            });
-    });
-</script>
+<script src="~/js/AsignacionCurso.js"></script>
+<script src="~/js/ConfirmDelete.js"></script>

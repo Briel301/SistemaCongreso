@@ -93,7 +93,7 @@
                             </td>
                             <td>@(ticket.FechaRegistro.HasValue ? ticket.FechaRegistro.Value.ToString("dd/MM/yyyy") : "Pendiente")</td>
                             <td>
-                                <form asp-controller="Congress" asp-action="EliminarTicket" asp-route-idTicket="@ticket.CodigoTicket" id="ConfirmDelet" method="post">
+                                <form asp-controller="Congress" asp-action="EliminarAsignacion" asp-route-idTicket="@ticket.CodigoTicket" id="ConfirmDelet" method="post">
                                     <button class="btn btn-sm btn-danger" type="submit">
                                         <i class="bi bi-trash"></i>
                                     </button>
