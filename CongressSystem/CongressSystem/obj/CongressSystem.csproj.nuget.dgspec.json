@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\VICTUS\\Desktop\\SistemaCongreso\\CongressSystem\\CongressSystem\\CongressSystem.csproj": {}
+    "F:\\Programacion III\\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\\CongressSystem\\CongressSystem\\CongressSystem.csproj": {}
   },
   "projects": {
-    "C:\\Users\\VICTUS\\Desktop\\SistemaCongreso\\CongressSystem\\CongressSystem\\CongressSystem.csproj": {
+    "F:\\Programacion III\\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\\CongressSystem\\CongressSystem\\CongressSystem.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\VICTUS\\Desktop\\SistemaCongreso\\CongressSystem\\CongressSystem\\CongressSystem.csproj",
+        "projectUniqueName": "F:\\Programacion III\\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\\CongressSystem\\CongressSystem\\CongressSystem.csproj",
         "projectName": "CongressSystem",
-        "projectPath": "C:\\Users\\VICTUS\\Desktop\\SistemaCongreso\\CongressSystem\\CongressSystem\\CongressSystem.csproj",
-        "packagesPath": "C:\\Users\\VICTUS\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\VICTUS\\Desktop\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\",
+        "projectPath": "F:\\Programacion III\\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\\CongressSystem\\CongressSystem\\CongressSystem.csproj",
+        "packagesPath": "C:\\Users\\Briel\\.nuget\\packages\\",
+        "outputPath": "F:\\Programacion III\\sistema-para-el-control-de-actividades-del-congreso-emprendetect-udeo-2025\\CongressSystem\\CongressSystem\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
-          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+          "D:\\visual studio 2022\\componentes\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\VICTUS\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\Briel\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -96,7 +96,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.304/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files (x86)\\dotnet\\sdk\\9.0.303/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

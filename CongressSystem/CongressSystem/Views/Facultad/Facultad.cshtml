@@ -1,9 +1,8 @@
-﻿@model CongressSystem.Models.Carrera
+﻿@model List<CongressSystem.Models.Facultad>
 
 @{
     ViewData["Title"] = "Gestión de Facultades";
 }
-
 
 <div class="container mt-4">
     <h2 class="text-center mb-4">Gestión de Facultades</h2>
@@ -27,21 +26,32 @@
                 </tr>
             </thead>
             <tbody>
-                <tr>
-                    <td>1</td>
-                    <td>Facultad de Ingeniería</td>
-                    <td><span class="badge bg-success">Activo</span></td>
-                    <td>
-                        <div class="d-flex flex-wrap gap-2 justify-content-center">
-                            <button class="btn btn-sm" style="background-color:#E2711D; color:white;" data-bs-toggle="modal" data-bs-target="#modalEditar">
-                                Editar
-                            </button>
-                            <button class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#modalEliminar">
-                                Eliminar
-                            </button>
-                        </div>
-                    </td>
-                </tr>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.IdFacultad</td>
+                        <td>@item.NombreFacultad</td>
+                        <td>
+                            <span class="badge @(item.EstadoFacultad ? "bg-success" : "bg-danger")">
+                                @(item.EstadoFacultad ? "Activo" : "Inactivo")
+                            </span>
+                        </td>
+                        <td>
+                            <div class="d-flex flex-wrap gap-2 justify-content-center">
+                                <button class="btn btn-sm" style="background-color:#E2711D; color:white;"
+                                        data-bs-toggle="modal" data-bs-target="#modalEditar"
+                                        onclick="cargarDatosEditar(@item.IdFacultad, '@item.NombreFacultad', @item.EstadoFacultad.ToString().ToLower())">
+                                    Editar
+                                </button>
+                                <button class="btn btn-sm btn-danger"
+                                        data-bs-toggle="modal" data-bs-target="#modalEliminar"
+                                        onclick="cargarIdEliminar(@item.IdFacultad)">
+                                    Eliminar
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                }
             </tbody>
         </table>
     </div>
@@ -55,22 +65,22 @@
                 <h5 class="modal-title">Agregar Facultad</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
-            <div class="modal-body">
-                <form>
+            <form asp-action="Crear" method="post">
+                <div class="modal-body">
                     <div class="mb-3">
                         <label class="form-label">Nombre Facultad</label>
-                        <input type="text" class="form-control" placeholder="Ingrese nombre de la facultad">
+                        <input type="text" class="form-control" name="NombreFacultad" required>
                     </div>
                     <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="estadoAgregar">
+                        <input class="form-check-input" type="checkbox" name="EstadoFacultad" id="estadoAgregar" checked>
                         <label class="form-check-label" for="estadoAgregar">Activo</label>
                     </div>
-                    <div class="text-end mt-3">
-                        <button type="button" class="btn btn-success">Guardar</button>
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                    </div>
-                </form>
-            </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-success">Guardar</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                </div>
+            </form>
         </div>
     </div>
 </div>
@@ -83,22 +93,23 @@
                 <h5 class="modal-title">Editar Facultad</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
-            <div class="modal-body">
-                <form>
+            <form asp-action="Editar" method="post">
+                <div class="modal-body">
+                    <input type="hidden" id="editIdFacultad" name="IdFacultad">
                     <div class="mb-3">
                         <label class="form-label">Nombre Facultad</label>
-                        <input type="text" class="form-control" value="Facultad de Ingeniería">
+                        <input type="text" class="form-control" id="editNombreFacultad" name="NombreFacultad" required>
                     </div>
                     <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="estadoEditar" checked>
-                        <label class="form-check-label" for="estadoEditar">Activo</label>
+                        <input class="form-check-input" type="checkbox" name="EstadoFacultad" id="editEstadoFacultad">
+                        <label class="form-check-label" for="editEstadoFacultad">Activo</label>
                     </div>
-                    <div class="text-end mt-3">
-                        <button type="button" class="btn btn-success">Guardar Cambios</button>
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                    </div>
-                </form>
-            </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-success">Guardar Cambios</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                </div>
+            </form>
         </div>
     </div>
 </div>
@@ -111,13 +122,30 @@
                 <h5 class="modal-title">Eliminar Facultad</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
-            <div class="modal-body text-center">
-                <p>¿Está seguro de que desea eliminar esta facultad?</p>
-                <div class="d-flex gap-2 justify-content-center">
-                    <button type="button" class="btn btn-danger">Eliminar</button>
+            <form asp-action="Eliminar" method="post">
+                <div class="modal-body text-center">
+                    <input type="hidden" id="deleteIdFacultad" name="id">
+                    <p>¿Está seguro de que desea eliminar esta facultad?</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-danger">Eliminar</button>
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
                 </div>
-            </div>
+            </form>
         </div>
     </div>
 </div>
+
+@section Scripts {
+    <script>
+        function cargarDatosEditar(id, nombre, estado) {
+            document.getElementById('editIdFacultad').value = id;
+            document.getElementById('editNombreFacultad').value = nombre;
+            document.getElementById('editEstadoFacultad').checked = estado;
+        }
+
+        function cargarIdEliminar(id) {
+            document.getElementById('deleteIdFacultad').value = id;
+        }
+    </script>
+}
