@@ -1,14 +1,14 @@
-﻿﻿@{
+﻿
+﻿@{
     ViewData["Title"] = "Página de Inicio";
-}
 
-@{
     var idPerson = User.FindFirst("idPerson")?.Value;
     var name = User.FindFirst("name")?.Value;
     var lastName = User.FindFirst("lastName")?.Value;
     var role = User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value;
     var roleName = User.FindFirst("rolName")?.Value;
 }
+
 
 @if (TempData["AlertTitle"] != null)
 {
@@ -19,10 +19,18 @@
 <div class="d-flex flex-column align-items-center mt-3">
     <h1 class="text-center">@roleName: <span class="text-primary">
             @name @lastName
-    </span></h1>
-   
+        </span></h1>
+
     <a class="btn btn-primary " asp-controller="Alumno" asp-action="AsignacionCurso">Asignación de curso Temporal</a>
 
 </div>
 
-@await Html.PartialAsync("Partials/_DashboardAdmin")
+@if (User.IsInRole("1") || User.IsInRole("2"))
+{
+    @await Html.PartialAsync("Partials/_DashboardAdmin")
+}
+else
+{
+    @await Html.PartialAsync("Partials/_ResumenAsistencias")
+}
+

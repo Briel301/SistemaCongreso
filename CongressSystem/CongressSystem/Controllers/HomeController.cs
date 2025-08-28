@@ -8,6 +8,8 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using CongressSystem.Utils;
 using System.Security.Claims;
+using CongressSystem.ViewModels;
+using System.Collections.Generic;
 
 namespace CongressSystem.Controllers;
 
@@ -21,9 +23,89 @@ public class HomeController : Controller
         _DBContext = context;
     }
 
-    public IActionResult Index()
+    [HttpGet]
+    public async Task<IActionResult> Index()
     {
-        return View();
+
+        int? idCongreso = HttpContext.Session.GetInt32("IdCongresoActivo");
+
+        if (!idCongreso.HasValue)
+        {
+            return RedirectToAction("Index", "HomePage");
+        }
+
+        if (User.IsInRole("1") || User.IsInRole("2"))
+        {   
+
+            var congreso = await _DBContext.Congresos.Include(c => c.IdCicloNavigation).FirstOrDefaultAsync(c => c.IdCongreso == idCongreso.Value);
+
+            int cantidadConferencias = await _DBContext.ExposicionCarreras
+                .Where(ep => ep.EstadoExpoCarrera == true && ep.CodigoExposicionNavigation.IdCongreso == idCongreso.Value && ep.CodigoExposicionNavigation.EstadoExposicion == true)
+                .Select(ep => ep.CodigoExposicion)
+                .Distinct()
+                .CountAsync();
+
+            int cantidadCongresistas = await _DBContext.ExposicionCarreras
+                .Where(ep => ep.EstadoExpoCarrera == true
+                             && ep.CodigoExposicionNavigation.IdCongreso == idCongreso.Value
+                             && ep.CodigoExposicionNavigation.EstadoExposicion == true
+                             && ep.CodigoExposicionNavigation.CodigoCongresistaNavigation.EstadoCongresista == true)
+                .Select(ep => ep.CodigoExposicionNavigation.CodigoCongresista)
+                .Distinct()
+                .CountAsync();
+
+            int cantidadPersonas = await _DBContext.Personas
+                .Where(p => p.IdRol != 1 && p.IdRol != 2
+                        && p.EstadoPersona == true
+                        && p.CodigoTicketNavigation.IdCongreso == idCongreso.Value)
+                .CountAsync();
+
+            int ticketsRegistrados = await _DBContext.Tickets
+                .Where(t => t.IdCongreso == idCongreso.Value && t.EstadoTicket == true).CountAsync();
+
+            int ticketsPendientes = await _DBContext.Tickets
+                .Where(t => t.IdCongreso == idCongreso.Value && t.EstadoTicket == false).CountAsync();
+
+            var modelo = new DashBoardVM
+            {
+                ciclo = congreso.IdCicloNavigation.NombreCiclo,
+                NombreCongreso = congreso.TituloCongreso,
+                LugarCongreso = congreso.LugarCongreso,
+                FechaInicio = congreso.FechaInicio,
+                FechaFin = congreso.FechaFin,
+                CantidadConferencias = cantidadConferencias,
+                CantidadCongresistas = cantidadCongresistas,
+                TicketsRegistrados = ticketsRegistrados,
+                TicketsPendientes = ticketsPendientes,
+                TotalTickets = ticketsRegistrados + ticketsPendientes,
+                CantidadPersonas = cantidadPersonas
+            };
+
+            return View(modelo);
+        }
+        else
+        {
+            var idPersonaClaim = User.FindFirst("idPerson")?.Value;
+            int idPersona = int.Parse(idPersonaClaim);
+
+            List<Asistencium> listaAsistencias = _DBContext.Asistencia
+                .Include(a => a.CodigoExpoCarreraNavigation)               
+                    .ThenInclude(ec => ec.CodigoExposicionNavigation)
+                        .ThenInclude(e => e.CodigoCongresistaNavigation)
+                            .ThenInclude(a => a.CodigoAbreviaturaNavigation)
+                .Where(a => a.CodigoPersona == idPersona
+                       && a.CodigoExpoCarreraNavigation.CodigoExposicionNavigation.IdCongreso == idCongreso.Value
+                       && a.CodigoExpoCarreraNavigation.CodigoExposicionNavigation.IdCongresoNavigation.EstadoCongreso == true
+                       )
+                       
+                .ToList();
+
+
+
+            return View(listaAsistencias);
+        }
+
+        
     }
 
     [HttpGet]

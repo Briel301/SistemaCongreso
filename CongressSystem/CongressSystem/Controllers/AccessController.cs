@@ -145,6 +145,19 @@ namespace CongressSystem.Controllers
             return Json(carreras);
         }
 
+
+        [HttpGet]
+        public JsonResult GetJornadas(int carreraId)
+        {
+            var jornadas = _DBContext.Pensums
+                            .Where(c => c.IdCarrera == carreraId)
+                            .Select(c => new { c.IdJornada, c.IdJornadaNavigation.NombreJornada })
+                            .Distinct()
+                            .ToList();
+
+            return Json(jornadas);
+        }
+
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Record(RecordVM model)
@@ -171,18 +184,28 @@ namespace CongressSystem.Controllers
 
                 string password = PasswordUtil.generateRandomPassword();
                 string passwordHash = PasswordUtil.ConvertSHA3_512(password);
-                model.oPersona.PasswordPersona = passwordHash;
-                model.oPersona.IdRol = 4;
-                model.oPersona.CodigoTicket = ticketEntity.CodigoTicket;
-                model.oPersona.UsuarioPersona = ticketEntity.Ticket1;
-                model.oPersona.EstadoPersona = true;
+
+                var persona = new Persona
+                {
+                    CarnePersona = model.CarnePersona,
+                    CorreoPersona = model.CorreoPersona,
+                    NombresPersona = model.NombresPersona,
+                    ApellidosPersona = model.ApellidosPersona,
+                    IdCarrera = model.IdCarrera,
+                    IdJornada = model.IdJornada,
+                    IdRol = 4,
+                    CodigoTicket = ticketEntity.CodigoTicket,
+                    UsuarioPersona = ticketEntity.Ticket1,
+                    PasswordPersona = passwordHash,
+                    EstadoPersona = true
+                };
 
                 //Actualizacion datos del ticket fechaVenta = fechaRegistro
                 ticketEntity.EstadoTicket = true;
                 ticketEntity.FechaRegistro = DateTime.Now;
                 
 
-                _DBContext.Personas.Add(model.oPersona);
+                _DBContext.Personas.Add(persona);
                 await _DBContext.SaveChangesAsync();
 
                 HttpContext.Session.Remove("TicketIngresado");
@@ -191,11 +214,11 @@ namespace CongressSystem.Controllers
                 string path = Path.Combine(Directory.GetCurrentDirectory(), "EmailTemplates", "Credentials_Template.html");
                 string content = System.IO.File.ReadAllText(path);
 
-                string htmlBody = string.Format(content, model.oPersona.NombresPersona, model.oPersona.ApellidosPersona, model.oPersona.UsuarioPersona, password);
+                string htmlBody = string.Format(content, persona.NombresPersona, persona.ApellidosPersona, persona.UsuarioPersona, password);
 
                 var emailDTO = new EmailDTO
                 {
-                    To = model.oPersona.CorreoPersona,
+                    To = persona.CorreoPersona,
                     Subject = "Credenciales de acceso",
                     Body = htmlBody
                 };

@@ -1,35 +1,22 @@
 ﻿@using X.PagedList
 @using X.PagedList.Mvc.Core
-@model IPagedList<CongressSystem.Models.AsignacionCurso>
+@using CongressSystem.ViewModels
+@model AsignacionCursoVM.AsignacionVM
 
 @{
     ViewData["Title"] = "AsignacionCurso";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<style>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
 
-    table {
-    border-collapse: collapse; 
-    width: 50%; 
-    }
+@if (TempData["AlertTitle"] != null)
+{
+    @await Html.PartialAsync("_SweetAlert")
+}
 
-    th, td {
-    border: 1px solid #ddd;
-    padding: 8px; 
-    text-align: left; 
-    }
-
-    th {
-    background-color: #f2f2f2; 
-    color: #333; 
-    }
-
-    tr:nth-child(even) { 
-    background-color: #f9f9f9;
-    }
-
-</style>
 
 <h1>Mis cursos</h1>
 
@@ -37,35 +24,35 @@
 
 <form asp-controller="Alumno" asp-action="AsignacionCurso" method="post">
 
+    @Html.AntiForgeryToken()
+
     <label>Semestre:</label>
-    <select asp-items="ViewBag.Semestres" id="semestre">
+    <select asp-for="NuevaAsignacion.IdSemestre" asp-items="ViewBag.Semestres" id="semestre">
         <option selected disabled>Seleccione un semestre</option>
     </select>
+    <span asp-validation-for="NuevaAsignacion.IdSemestre" class="text-danger"></span>
 
     <label>Jornada:</label>
-    <select id="jornada">
+    <select asp-for="NuevaAsignacion.IdJornada" id="jornada">
         <option selected disabled>Seleccione una jornada</option>
     </select>
+    <span asp-validation-for="NuevaAsignacion.IdJornada" class="text-danger"></span>
 
     <label>Curso:</label>
-    <select id="curso" name="idAsignacion" required>
+    <select asp-for="NuevaAsignacion.IdCurso" id="curso">
         <option selected disabled>Seleccione un curso</option>
     </select>
+    <span asp-validation-for="NuevaAsignacion.IdCurso" class="text-danger"></span>
 
     <button type="submit">Asignar</button>
-
 </form>
 
 <br />
-<br />
+<p>Cantidad de Cursos asignados: @Model.Asignaciones.TotalItemCount</p>
 
-<p>Cantidad de Cursos asignados: @Model.TotalItemCount</p>
-
-@if (Model != null && Model.Any())
+@if (Model.Asignaciones != null && Model.Asignaciones.Any())
 {
-
-    <table>
-
+    <table class="table">
         <thead>
             <tr>
                 <th>Codigo Curso</th>
@@ -75,42 +62,40 @@
                 <th>Acción</th>
             </tr>
         </thead>
-
         <tbody>
-            @foreach (var asig in Model)
-            { 
+            @foreach (var asig in Model.Asignaciones)
+            {
                 <tr>
                     <td>@asig.IdDetallePensum</td>
                     <td>@asig.IdDetallePensumNavigation.IdCursoNavigation.NombreCurso</td>
-					<td>@asig.IdDetallePensumNavigation.IdPensumNavigation.IdSemestreNavigation.NombreSemestre</td>
-					<td>@asig.IdDetallePensumNavigation.IdPensumNavigation.IdJornadaNavigation.NombreJornada</td>
+                    <td>@asig.IdDetallePensumNavigation.IdPensumNavigation.IdSemestreNavigation.NombreSemestre</td>
+                    <td>@asig.IdDetallePensumNavigation.IdPensumNavigation.IdJornadaNavigation.NombreJornada</td>
                     <td>
-                        <button>Eliminar</button>
+                        <form asp-action="EliminarAsignacion" method="post">
+                            <input type="hidden" name="idAsignacion" value="@asig.IdAsignacion" />
+                            <button type="submit">Eliminar</button>
+                        </form>
                     </td>
                 </tr>
             }
-    </tbody>
+        </tbody>
     </table>
 
     <br />
-    <br />
-    <!-- paginacion -->
-    @Html.PagedListPager(Model, page => Url.Action("AsignacionCurso", new { page }),
-    new PagedListRenderOptions{
-        LiElementClasses = new[] { "page-item" },
-        PageClasses = new[] { "page-link" },
-        DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
-        DisplayLinkToNextPage = PagedListDisplayMode.Always,
-        MaximumPageNumbersToDisplay = 5
-    })
-
+    @Html.PagedListPager(Model.Asignaciones, page => Url.Action("AsignacionCurso", new { page }),
+                new PagedListRenderOptions
+        {
+            LiElementClasses = new[] { "page-item" },
+            PageClasses = new[] { "page-link" },
+            DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
+            DisplayLinkToNextPage = PagedListDisplayMode.Always,
+            MaximumPageNumbersToDisplay = 5
+        })
 }
 else
 {
     <p>Aún no tienes cursos asignados</p>
 }
-
-
 
 <script>
     document.getElementById("semestre").addEventListener("change", function () {
@@ -122,12 +107,11 @@ else
                 var selectJornada = document.getElementById("jornada");
                 selectJornada.innerHTML = '<option selected disabled>Seleccione una jornada</option>';
 
-                // limpio también cursos cuando cambio semestre
                 document.getElementById("curso").innerHTML = '<option selected disabled>Seleccione un curso</option>';
 
                 data.forEach(c => {
                     var option = document.createElement("option");
-                    option.value = c.idPensum; // IdPensum lo usas después para traer cursos
+                    option.value = c.idPensum;
                     option.text = c.nombreJornada;
                     selectJornada.add(option);
                 });
@@ -152,4 +136,3 @@ else
             });
     });
 </script>
-

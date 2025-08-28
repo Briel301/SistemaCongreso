@@ -1,0 +1,56 @@
+﻿@model List<CongressSystem.Models.Asistencium>
+
+
+<h1>Mis conferencias</h1>  
+
+@if (Model != null || Model.Any())
+{
+    <div class="row">
+        @foreach (var asistencia in Model)
+        {
+            var exposicion = asistencia.CodigoExpoCarreraNavigation.CodigoExposicionNavigation;
+            var congresista = exposicion.CodigoCongresistaNavigation;
+            var abreviatura = congresista.CodigoAbreviaturaNavigation;
+
+            // Determinar estado
+            string estado;
+            if (!asistencia.FechaAsistencia.HasValue && !asistencia.EstadoAsistencia && exposicion.FechaExposicion > DateTime.Now)
+            {
+                estado = "Pendiente";
+            }
+            else if (asistencia.EstadoAsistencia && exposicion.FechaExposicion != null)
+            {
+                estado = "Presente";
+            }
+            else if (!asistencia.EstadoAsistencia && exposicion.FechaExposicion <= DateTime.Now)
+            {
+                estado = "Ausente";
+            }
+            else
+            {
+                estado = "Pendiente";
+            }
+
+            <div class="col-md-4 mb-3">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">@exposicion.NombreExposicion</h5>
+
+                        <p class="card-text">
+                            <strong>Fecha y hora de conferencia:</strong> @exposicion.FechaExposicion<br />
+                            <strong>Salón:</strong> @exposicion.SalaExposicion<br />
+                            <strong>Congresista:</strong> @abreviatura.Abreviatura1 @congresista.NombresCongresista<br />
+                            <strong>Estado:</strong> @estado <br />
+                            <strong>Fecha asistencia:</strong> @asistencia.FechaAsistencia <br />
+                        </p>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <p>No tiene conferencias asigandas</p>
+}
+

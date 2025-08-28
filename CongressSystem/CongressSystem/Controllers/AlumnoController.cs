@@ -1,5 +1,6 @@
 ﻿using CongressSystem.Models;
 using CongressSystem.Utils;
+using CongressSystem.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -28,17 +29,14 @@ namespace CongressSystem.Controllers
         public IActionResult AsignacionCurso(int? page)
         {
             var Alumno = ObtenerAlumno();
-            if (Alumno == null)
-            {
-                return RedirectToAction("Login", "Access");
-            }
+            if (Alumno == null) return RedirectToAction("Login", "Access");
 
-            // semestres de la carrera del alumno
             var semestresActivos = _DBContext.Pensums
                 .Where(s => s.IdCarrera == Alumno.IdCarrera
                          && s.IdJornadaNavigation.EstadoJornada == true
                          && s.IdSemestreNavigation.EstadoSemestre == true)
                 .Select(s => new { s.IdSemestre, Nombre = s.IdSemestreNavigation.NombreSemestre })
+                .Distinct()
                 .ToList();
 
             ViewBag.Semestres = new SelectList(semestresActivos, "IdSemestre", "Nombre");
@@ -46,7 +44,6 @@ namespace CongressSystem.Controllers
             int pageNumber = page ?? 1;
             int pageSize = 10;
 
-            // Cursos asignados
             var asignaciones = _DBContext.AsignacionCursos
                 .Where(a => a.CodigoPersona == Alumno.CodigoPersona && a.IdCicloNavigation.EstadoCiclo == true)
                 .Include(a => a.IdDetallePensumNavigation)
@@ -60,19 +57,25 @@ namespace CongressSystem.Controllers
                 .OrderBy(a => a.IdAsignacion)
                 .ToPagedList(pageNumber, pageSize);
 
-            return View(asignaciones);
+            var model = new AsignacionCursoVM.AsignacionVM
+            {
+                Asignaciones = asignaciones,
+                NuevaAsignacion = new AsignacionCursoVM.CrearAsignacion()
+            };
+
+            return View(model);
         }
 
         [HttpGet]
         public JsonResult ObtenerJornadas(int idSemestre)
         {
             var Alumno = ObtenerAlumno();
-            if (Alumno == null)
-                return Json(new List<object>());
+            if (Alumno == null) return Json(new List<object>());
 
             var jornadas = _DBContext.Pensums
                 .Where(p => p.IdSemestre == idSemestre && p.IdCarrera == Alumno.IdCarrera)
                 .Select(p => new { p.IdPensum, NombreJornada = p.IdJornadaNavigation.NombreJornada })
+                .Distinct()
                 .ToList();
 
             return Json(jornadas);
@@ -82,16 +85,13 @@ namespace CongressSystem.Controllers
         public JsonResult ObtenerCursos(int idPensum)
         {
             var Alumno = ObtenerAlumno();
-            if (Alumno == null)
-                return Json(new List<object>());
+            if (Alumno == null) return Json(new List<object>());
 
-            //cursos ya asignados
             var cursosAsignados = _DBContext.AsignacionCursos
                 .Where(a => a.CodigoPersona == Alumno.CodigoPersona && a.IdCicloNavigation.EstadoCiclo == true)
                 .Select(a => a.IdDetallePensumNavigation.IdCurso)
                 .ToList();
 
-            // cursos disponibles
             var cursosDisponibles = _DBContext.DetallePensums
                 .Where(dp => dp.IdPensum == idPensum && !cursosAsignados.Contains(dp.IdCurso))
                 .Select(dp => new { dp.IdDetallePensum, NombreCurso = dp.IdCursoNavigation.NombreCurso })
@@ -102,23 +102,26 @@ namespace CongressSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult AsignacionCurso(int idAsignacion)
+        public IActionResult AsignacionCurso(AsignacionCursoVM.CrearAsignacion nuevaAsignacion)
         {
             try
             {
+                if (!ModelState.IsValid)
+                    return RedirectToAction("AsignacionCurso");
+
                 var Alumno = ObtenerAlumno();
-                var ciclo = _DBContext.Ciclos.FirstOrDefault(c => c.EstadoCiclo == true);
+                var ciclo = _DBContext.Ciclos.FirstOrDefault(c => c.EstadoCiclo);
 
                 if (Alumno != null && ciclo != null)
                 {
-                    AsignacionCurso asignacion = new AsignacionCurso
+                    var asignacion = new AsignacionCurso
                     {
                         CodigoPersona = Alumno.CodigoPersona,
                         IdCiclo = ciclo.IdCiclo,
-                        IdDetallePensum = idAsignacion
+                        IdDetallePensum = nuevaAsignacion.IdCurso
                     };
 
-                    _DBContext.AsignacionCursos.Add(asignacion); 
+                    _DBContext.AsignacionCursos.Add(asignacion);
                     _DBContext.SaveChanges();
                 }
                 else
@@ -131,7 +134,35 @@ namespace CongressSystem.Controllers
                 AlertUtil.SetAlert(this, "¡Error!", $"Ocurrió un error: {ex.Message}", "error");
             }
 
-            return RedirectToAction("AsignacionCurso", "Alumno");
+            return RedirectToAction("AsignacionCurso");
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> EliminarAsignacion(int idAsignacion)
+        {
+            try
+            {
+                var oAsignacion = await _DBContext.AsignacionCursos.FirstOrDefaultAsync(a => a.IdAsignacion == idAsignacion);
+
+                if (oAsignacion != null)
+                {
+                    _DBContext.AsignacionCursos.Remove(oAsignacion);
+                    await _DBContext.SaveChangesAsync();
+
+                    AlertUtil.SetAlert(this, "¡Éxito!", "La asignación seleccionada ha sido eliminada.", "success");
+                }
+                else
+                {
+                    AlertUtil.SetAlert(this, "¡Aviso!", "La asignación no existe o ya fue eliminada.", "warning");
+                }
+            }
+            catch (Exception ex)
+            {
+                AlertUtil.SetAlert(this, "¡Error!", $"Ocurrió un error: {ex.Message}", "error");
+            }
+
+            return RedirectToAction("AsignacionCurso");
         }
     }
 }

@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using X.PagedList.Extensions;
+using CongressSystem.ViewModels;
 
 
 namespace CongressSystem.Controllers
@@ -25,6 +26,7 @@ namespace CongressSystem.Controllers
         [HttpGet]
         public IActionResult Congresista()
         {
+
             return View();
         }
 
@@ -156,18 +158,23 @@ namespace CongressSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult EliminarTicket (int idTicket)
+        public async Task<IActionResult> EliminarTicket(int idTicket)
         {
-
             try
             {
-                Ticket oTicket = _DBContext.Tickets.Where(t => t.CodigoTicket == idTicket).FirstOrDefault();
+                var oTicket = await _DBContext.Tickets.FirstOrDefaultAsync(t => t.CodigoTicket == idTicket);
 
-                _DBContext.Tickets.Remove(oTicket);
-                _DBContext.SaveChanges();
+                if (oTicket != null)
+                {
+                    _DBContext.Tickets.Remove(oTicket);
+                    await _DBContext.SaveChangesAsync();
 
-                AlertUtil.SetAlert(this, "¡Éxito!", "El ticket seleccionado ha sido eliminado correctamente.", "success");
-
+                    AlertUtil.SetAlert(this, "¡Éxito!", "El ticket seleccionado ha sido eliminado correctamente.", "success");
+                }
+                else
+                {
+                    AlertUtil.SetAlert(this, "¡Aviso!", "El ticket no existe o ya fue eliminado.", "warning");
+                }
             }
             catch (Exception ex)
             {

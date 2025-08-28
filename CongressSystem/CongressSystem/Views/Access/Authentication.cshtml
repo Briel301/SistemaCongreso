@@ -8,6 +8,10 @@
     <partial name="_ValidationScriptsPartial" />
 }
 
+@if (TempData["AlertTitle"] != null)
+{
+    @await Html.PartialAsync("_SweetAlert")
+}
 
 <style>
     body {
@@ -113,16 +117,16 @@
             
             <span asp-validation-for="Ticket" class="text-danger"></span>
 
-            <a asp-controller="Access" asp-action="Record" class="text-danger"></a>
+			<a asp-controller="Access" asp-action="Record" class="text-danger"></a>
+            
+            <div class="mt-3 mb-4">
+				<a asp-controller="Access" asp-action="Login">¿Ya tienes una cuenta? Ingrese aquí</a>
+			</div>
 
             <button type="submit" class="login-btn">Autenticar</button>
 
-            @if (TempData["AlertTitle"] != null)
-            {
-                @await Html.PartialAsync("_SweetAlert")
-            }
-
         </form>
+
     </div>
 </div>
 
