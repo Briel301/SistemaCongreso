@@ -30,7 +30,7 @@ namespace CongressSystem.Controllers
             return View();
         }
 
-        //pendiente de vista -> evaluas si es necesario
+        //pendiente de vista -> evaluar si es necesario
         [HttpGet]
         public IActionResult Abreviatura()
         {
@@ -120,7 +120,13 @@ namespace CongressSystem.Controllers
         {
             try
             {
-                int? idCongresoActivo = HttpContext.Session.GetInt32("IdCongresoActivo");
+                var congreso = _DBContext.Congresos
+                   .Where(c => c.EstadoCongreso == true)
+                   .OrderByDescending(c => c.FechaInicio)
+                   .FirstOrDefault();
+
+
+                int? idCongresoActivo = congreso.IdCongreso;
 
                 var tickets = new List<Ticket>();
                
@@ -184,12 +190,99 @@ namespace CongressSystem.Controllers
             return RedirectToAction("Ticket", "Congress");
         }
 
-
-
         [HttpGet]
-        public IActionResult Asistencia()
+        public IActionResult Asistencia(int? opcion, string busqueda)
         {
-           return View();
+            var lista = new List<Asistencium>();
+
+            if (!string.IsNullOrEmpty(busqueda))
+            {
+                var listaQuery = _DBContext.Asistencia
+                  .Include(a => a.CodigoPersonaNavigation)
+                      .ThenInclude(p => p.IdCarreraNavigation) 
+                  .Include(a => a.CodigoPersonaNavigation)
+                      .ThenInclude(p => p.IdJornadaNavigation) 
+                  .Include(a => a.CodigoPersonaNavigation)
+                      .ThenInclude(p => p.CodigoTicketNavigation)
+                          .ThenInclude(t => t.IdCongresoNavigation)
+                  .AsQueryable();
+
+                switch (opcion)
+                {
+                    case 1: 
+                        listaQuery = listaQuery.Where(a => a.CodigoPersonaNavigation.CarnePersona.Contains(busqueda));
+                        break;
+                    case 2: 
+                        listaQuery = listaQuery.Where(a => a.CodigoPersonaNavigation.NombresPersona.Contains(busqueda));
+                        break;
+                    case 3: 
+                        listaQuery = listaQuery.Where(a => a.CodigoPersonaNavigation.CodigoTicketNavigation.Ticket1.Contains(busqueda));
+                        break;
+                }
+
+              
+                listaQuery = listaQuery.Where(a => a.CodigoPersonaNavigation.CodigoTicketNavigation.IdCongresoNavigation.EstadoCongreso == true);
+  
+                lista = listaQuery
+                    .GroupBy(a => a.CodigoPersonaNavigation.CodigoPersona)
+                    .Select(g => g.First())
+                    .ToList();
+            }
+
+            ViewBag.OpcionSeleccionada = opcion;
+            ViewBag.Busqueda = busqueda;
+
+            return View(lista);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> RealizarAsistencia(int idPersona)
+        {
+
+
+            try
+            {
+                var congreso = await _DBContext.Congresos
+                .Where(c => c.EstadoCongreso)
+                .OrderByDescending(c => c.FechaInicio)
+                .FirstOrDefaultAsync();
+
+                if (congreso == null)
+                    return RedirectToAction("Asistencia", "Congress");
+
+                var fechaActual = DateTime.Today;
+
+                var asistencias = await _DBContext.Asistencia
+                    .Where(a => a.CodigoPersona == idPersona
+                        && a.EstadoAsistencia == false
+                        && a.CodigoExpoCarreraNavigation.CodigoExposicionNavigation.IdCongreso == congreso.IdCongreso
+                        && a.CodigoExpoCarreraNavigation.CodigoExposicionNavigation.FechaExposicion == fechaActual
+                        && a.CodigoExpoCarreraNavigation.CodigoExposicionNavigation.IdCongresoNavigation.EstadoCongreso == true)
+                    .ToListAsync();
+
+                if (asistencias.Any())
+                {
+                    foreach (var a in asistencias)
+                    {
+                        a.EstadoAsistencia = true;
+                        a.FechaAsistencia = DateTime.Now;
+                    }
+                    _DBContext.SaveChanges();
+
+                    AlertUtil.SetAlert(this, "¡Éxito!", "Se asignaron la asistencias de las conferencias asigndas del dia de hoy.", "success", timer:1500);
+                }
+                else
+                {
+                    AlertUtil.SetAlert(this, "¡Aviso!", "No hay conferencias asignadas para hoy o ya ha registrado su asistencia.", "info", timer: 2000);
+                }
+            }
+            catch (Exception ex)
+            {
+                AlertUtil.SetAlert(this, "¡Error!", $"Ocurrió un error: {ex.Message}", "error");
+            }
+
+            return RedirectToAction("Asistencia", "Congress");
         }
     }
 }

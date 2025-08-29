@@ -150,7 +150,7 @@ namespace CongressSystem.Controllers
                     _DBContext.AsignacionCursos.Remove(oAsignacion);
                     await _DBContext.SaveChangesAsync();
 
-                    AlertUtil.SetAlert(this, "¡Éxito!", "La asignación seleccionada ha sido eliminada.", "success");
+                    AlertUtil.SetAlert(this, "¡Éxito!", "La asignación seleccionada ha sido eliminada.", "success",timer:1500);
                 }
                 else
                 {

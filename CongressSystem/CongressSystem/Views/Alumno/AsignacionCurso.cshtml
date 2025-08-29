@@ -1,4 +1,4 @@
-﻿@using X.PagedList
+﻿﻿@using X.PagedList
 @using X.PagedList.Mvc.Core
 @using CongressSystem.ViewModels
 @model AsignacionCursoVM.AsignacionVM
@@ -17,74 +17,97 @@
     @await Html.PartialAsync("_SweetAlert")
 }
 
+<div class="container py-5">
+    <div class="row">
+        <div class="col-12">
+            <div class="p-5 rounded shadow text-center" style="background-color: #3d405b; color: white;">
+                <h1 class="h3 fw-bold mb-1">Asignacion de Cursos</h1>
+            </div>
+        </div>
+    </div>
+</div>
 
-<h1>Mis cursos</h1>
-
-<p>Agregar mensaje para el alumno sobre sus asignaciones de cursos</p>
+<h4 class="form-label text-center fw-bold mb-4">Por favor seleccione el semestre y jornada de cada curso a asignar <strong class="form-text" style="color:red">Todos los campos son obligatorios *</strong></h4>
 
 <form asp-controller="Alumno" asp-action="AsignacionCurso" method="post">
 
     @Html.AntiForgeryToken()
+    <div class="justify-content-center container rounded-3 bg-body-tertiary mt-3 p-3">
+        <div class="row justify-content-center">
+            <div class="col-sm-12 col-md-4 col-lg-3 text-center">
+                <label class="form-label"> <strong class="form-text" style="color:red">*</strong> Semestre:</label>
+                <select asp-for="NuevaAsignacion.IdSemestre" class="form-select" asp-items="ViewBag.Semestres" id="semestre">
+                    <option selected disabled>Seleccione un semestre</option>
+                </select>
+                <span asp-validation-for="NuevaAsignacion.IdSemestre" class="text-danger"></span>
+            </div>
 
-    <label>Semestre:</label>
-    <select asp-for="NuevaAsignacion.IdSemestre" asp-items="ViewBag.Semestres" id="semestre">
-        <option selected disabled>Seleccione un semestre</option>
-    </select>
-    <span asp-validation-for="NuevaAsignacion.IdSemestre" class="text-danger"></span>
+            <div class="col-sm-12 col-md-4 col-lg-3 text-center">
+                <label class="form-label"> <strong class="form-text" style="color:red">*</strong> Jornada:</label>
+                <select asp-for="NuevaAsignacion.IdJornada" class="form-select" id="jornada">
+                    <option selected disabled>Seleccione una jornada</option>
+                </select>
+                <span asp-validation-for="NuevaAsignacion.IdJornada" class="text-danger"></span>
+            </div>
 
-    <label>Jornada:</label>
-    <select asp-for="NuevaAsignacion.IdJornada" id="jornada">
-        <option selected disabled>Seleccione una jornada</option>
-    </select>
-    <span asp-validation-for="NuevaAsignacion.IdJornada" class="text-danger"></span>
-
-    <label>Curso:</label>
-    <select asp-for="NuevaAsignacion.IdCurso" id="curso">
-        <option selected disabled>Seleccione un curso</option>
-    </select>
-    <span asp-validation-for="NuevaAsignacion.IdCurso" class="text-danger"></span>
-
-    <button type="submit">Asignar</button>
+            <div class="col-sm-12 col-md-4 col-lg-3 text-center">
+                <label class="form-label"> <strong class="form-text" style="color:red">*</strong> Curso:</label>
+                <select asp-for="NuevaAsignacion.IdCurso" class="form-select" id="curso">
+                    <option selected disabled>Seleccione un curso</option>
+                </select>
+                <span asp-validation-for="NuevaAsignacion.IdCurso" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-12 col-sm-12 col-md-4 text-center mt-4">
+                <button class="btn btn-info w-100" type="submit">Asignar</button>
+            </div>
+        </div>
+    </div>
 </form>
 
 <br />
-<p>Cantidad de Cursos asignados: @Model.Asignaciones.TotalItemCount</p>
+<p class="form-label text-center fw-bold">Cantidad de cursos asignados:<strong class="form-label" style="color:red"> @Model.Asignaciones.TotalItemCount </strong></p>
 
 @if (Model.Asignaciones != null && Model.Asignaciones.Any())
 {
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Codigo Curso</th>
-                <th>Nombre curso</th>
-                <th>Semestre</th>
-                <th>Jornada</th>
-                <th>Acción</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var asig in Model.Asignaciones)
-            {
-                <tr>
-                    <td>@asig.IdDetallePensum</td>
-                    <td>@asig.IdDetallePensumNavigation.IdCursoNavigation.NombreCurso</td>
-                    <td>@asig.IdDetallePensumNavigation.IdPensumNavigation.IdSemestreNavigation.NombreSemestre</td>
-                    <td>@asig.IdDetallePensumNavigation.IdPensumNavigation.IdJornadaNavigation.NombreJornada</td>
-                    <td>
-                        <form asp-controller="Alumno" asp-action="EliminarAsignacion" asp-route-idAsignacion="@asig.IdAsignacion" id="ConfirmDelet" method="post">
-                            <button type="submit">
-                                Eliminar
-                            </button>
-                        </form>
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
+    <div class="text-center container rounded-3 bg-body-tertiary mt-3 mb-3 p-3">
+        <div class="table-responsive">
+            <table class="table table-hover table-striped table-bordered text-center">
+                <thead>
+                    <tr>
+                        <th>Codigo Curso</th>
+                        <th>Nombre curso</th>
+                        <th>Semestre</th>
+                        <th>Jornada</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var asig in Model.Asignaciones)
+                    {
+                        <tr>
+                            <td>@asig.IdDetallePensum</td>
+                            <td>@asig.IdDetallePensumNavigation.IdCursoNavigation.NombreCurso</td>
+                            <td>@asig.IdDetallePensumNavigation.IdPensumNavigation.IdSemestreNavigation.NombreSemestre</td>
+                            <td>@asig.IdDetallePensumNavigation.IdPensumNavigation.IdJornadaNavigation.NombreJornada</td>
+                            <td>
+                                <form asp-controller="Alumno" asp-action="EliminarAsignacion" asp-route-idAsignacion="@asig.IdAsignacion" id="ConfirmDelet-@asig.IdAsignacion" method="post">
+                                    <button class="btn btn-sm btn-danger" type="submit">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
 
-    <br />
-    @Html.PagedListPager(Model.Asignaciones, page => Url.Action("AsignacionCurso", new { page }),
-                new PagedListRenderOptions
+        <br />
+        <div class="d-flex justify-content-center">
+            @Html.PagedListPager(Model.Asignaciones, page => Url.Action("AsignacionCurso", new { page }),
+                     new PagedListRenderOptions
         {
             LiElementClasses = new[] { "page-item" },
             PageClasses = new[] { "page-link" },
@@ -92,11 +115,14 @@
             DisplayLinkToNextPage = PagedListDisplayMode.Always,
             MaximumPageNumbersToDisplay = 5
         })
+        </div>
+    </div>
 }
 else
 {
-    <p>Aún no tienes cursos asignados</p>
+    <p class="form-label text-center fw-bold" style="color:red">Aún no tienes cursos asignados</p>
 }
+
 
 <script src="~/js/AsignacionCurso.js"></script>
 <script src="~/js/ConfirmDelete.js"></script>

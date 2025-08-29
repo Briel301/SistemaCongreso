@@ -1,5 +1,5 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -45,115 +45,159 @@
                             </span>
                         </a>
                     </li>
-                    <li>
-                        <p class="m-0 ms-3 p-0 text-white fw-bold">PERSONA</p>
-                        <a asp-controller="Home" asp-action="Privacy">
-                            <img src="~/imagenes/iconos_sb/icono_listado.svg" alt="" />
-                            <span>
-                                Listado Asistentes
-                            </span>
-                        </a>
-                    </li>
-                    <li>
-                        <a asp-controller="Congress" asp-action="Asistencia">
-                            <img src="~/imagenes/iconos_sb/icono-asistencia.svg" alt="" />
-                            <span>
-                                Tomar Asistencia
-                            </span>
-                        </a>
-                    </li>
 
-                    <li>
-                        <p class="m-0 ms-3 p-0 text-white fw-bold">CONGRESO</p>
-                        <a asp-controller="Congress" asp-action="Congreso">
-                            <img src="~/imagenes/iconos_sb/icono_congreso.svg" alt="" />
-                            <span>
-                                Administrar Congresos
-                            </span>
-                        </a>
-                    </li>
-                    <li>
-                        <a asp-controller="Congress" asp-action="Ticket">
-                            <img src="~/imagenes/iconos_sb/icono_ticket.svg" alt="" />
-                            <span>
-                                Tickets
-                            </span>
-                        </a>
-                    </li>
-                    <li>
-                    <li>
-                        <a asp-controller="Congress" asp-action="Conferencia">
-                            <img src="~/imagenes/iconos_sb/icono_conferencia.svg" alt="" />
-                            <span>
-                                Conferencias
-                            </span>
-                        </a>
-                    </li>
-                    <li>
-                        <a asp-controller="Congress" asp-action="Congresista">
-                            <img src="~/imagenes/iconos_sb/icono_congrecista.svg" alt="" />
-                            <span>
-                                Conferencistas
-                            </span>
-                        </a>
-                    </li>
-                    <li>
-                        <p class="m-0 ms-3 p-0 text-white fw-bold">PENSUM</p>
-                        <a asp-controller="Academic" asp-action="Ciclo">
-                            <img src="~/imagenes/iconos_sb/icono-ciclo.svg" alt="" />
-                            <span>
-                                Ciclo
-                            </span>
-                        </a>
-                    </li>
-                    <li>
-                        <a asp-controller="Pensum" asp-action="Pensum">
-                            <img src="~/imagenes/iconos_sb/icono_pensum.svg" alt="" />
-                            <span>
-                                Administrar Pensum
-                            </span>
-                        </a>
-                    </li>
-                    <li>
-                        <a asp-controller="Academic" asp-action="Curso">
-                            <img src="~/imagenes/iconos_sb/icono_curso.svg" alt="" />
-                            <span>
-                                Cursos
-                            </span>
-                        </a>
-                    </li>
-                    <li>
-                        <a asp-controller="Academic" asp-action="Carrera">
-                            <img src="~/imagenes/iconos_sb/icono_carrera.svg" alt="" />
-                            <span>
-                                Carreras
-                            </span>
-                        </a>
-                    </li>
-                    <li>
-                        <a asp-controller="Academic" asp-action="Facultad">
-                            <img src="~/imagenes/iconos_sb/icono_facultad.svg" alt="" />
-                            <span>
-                                Facultades
-                            </span>
-                        </a>
-                    </li>
-                    <li>
-                        <a asp-controller="Academic" asp-action="Jornada">
-                            <img src="~/imagenes/iconos_sb/icono_jornada.svg" alt="" />
-                            <span>
-                                Jornadas
-                            </span>
-                        </a>
-                    </li>
-                    <li>
-                        <a asp-controller="Academic" asp-action="Semestre">
-                            <img src="~/imagenes/iconos_sb/icono_semestre.svg" alt="" />
-                            <span>
-                                Semestre
-                            </span>
-                        </a>
-                    </li>
+                    @if (User.IsInRole("1"))
+                    {
+                        <li>
+                            <p class="m-0 ms-3 p-0 text-white fw-bold">PERSONA</p>
+                            <a asp-controller="Home" asp-action="Privacy">
+                                <img src="~/imagenes/iconos_sb/icono_listado.svg" alt="" />
+                                <span>
+                                    Administradores
+                                </span>
+                            </a>
+                        </li>
+
+                    }
+
+                    @if (User.IsInRole("1") || User.IsInRole("2"))
+                    {
+                        <li>
+                            <a asp-controller="Person" asp-action="Catedratico">
+                                <img src="~/imagenes/iconos_sb/icono_listado.svg" alt="" />
+                                <span>
+                                    Catedráticos
+                                </span>
+                            </a>
+                        </li>
+                        <li>
+                            <a asp-controller="Person" asp-action="Alumnos">
+                                <img src="~/imagenes/iconos_sb/icono_listado.svg" alt="" />
+                                <span>
+                                    Alumnos
+                                </span>
+                            </a>
+                        </li>
+
+                    }
+
+                    @if (User.IsInRole("1") || User.IsInRole("2") || User.IsInRole("3"))
+                    {
+                        <li>
+                            <a asp-controller="Congress" asp-action="Asistencia">
+                                <img src="~/imagenes/iconos_sb/icono-asistencia.svg" alt="" />
+                                <span>
+                                    Tomar Asistencia
+                                </span>
+                            </a>
+                        </li>
+
+                    }
+
+
+                    @if (User.IsInRole("1") || User.IsInRole("2"))
+                    {
+                        <li>
+                            <p class="m-0 ms-3 p-0 text-white fw-bold">CONGRESO</p>
+                            <a asp-controller="Congress" asp-action="Congreso">
+                                <img src="~/imagenes/iconos_sb/icono_congreso.svg" alt="" />
+                                <span>
+                                    Administrar Congresos
+                                </span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a asp-controller="Congress" asp-action="Ticket">
+                                <img src="~/imagenes/iconos_sb/icono_ticket.svg" alt="" />
+                                <span>
+                                    Tickets
+                                </span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a asp-controller="Congress" asp-action="Conferencia">
+                                <img src="~/imagenes/iconos_sb/icono_conferencia.svg" alt="" />
+                                <span>
+                                    Conferencias
+                                </span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a asp-controller="Congress" asp-action="Congresista">
+                                <img src="~/imagenes/iconos_sb/icono_congrecista.svg" alt="" />
+                                <span>
+                                    Conferencistas
+                                </span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <p class="m-0 ms-3 p-0 text-white fw-bold">PENSUM</p>
+                            <a asp-controller="Academic" asp-action="Ciclo">
+                                <img src="~/imagenes/iconos_sb/icono-ciclo.svg" alt="" />
+                                <span>
+                                    Ciclo
+                                </span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a asp-controller="Pensum" asp-action="Pensum">
+                                <img src="~/imagenes/iconos_sb/icono_pensum.svg" alt="" />
+                                <span>
+                                    Administrar Pensum
+                                </span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a asp-controller="Academic" asp-action="Curso">
+                                <img src="~/imagenes/iconos_sb/icono_curso.svg" alt="" />
+                                <span>
+                                    Cursos
+                                </span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a asp-controller="Academic" asp-action="Carrera">
+                                <img src="~/imagenes/iconos_sb/icono_carrera.svg" alt="" />
+                                <span>
+                                    Carreras
+                                </span>
+                            </a>
+                        </li>
+                        <li>
+                            <a asp-controller="Academic" asp-action="Facultad">
+                                <img src="~/imagenes/iconos_sb/icono_facultad.svg" alt="" />
+                                <span>
+                                    Facultades
+                                </span>
+                            </a>
+                        </li>
+                        <li>
+                            <a asp-controller="Academic" asp-action="Jornada">
+                                <img src="~/imagenes/iconos_sb/icono_jornada.svg" alt="" />
+                                <span>
+                                    Jornadas
+                                </span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a asp-controller="Academic" asp-action="Semestre">
+                                <img src="~/imagenes/iconos_sb/icono_semestre.svg" alt="" />
+                                <span>
+                                    Semestre
+                                </span>
+                            </a>
+                        </li>
+
+                    }
+
                     <li>
                         <p class="m-0 ms-3 p-0 text-white fw-bold">Otros</p>
                         <a asp-controller="Home" asp-action="Perfil">
@@ -163,6 +207,20 @@
                             </span>
                         </a>
                     </li>
+
+                    @if (User.IsInRole("4"))
+                    {
+                        <li>
+                            <a asp-controller="Alumno" asp-action="AsignacionCurso">
+                                <img src="~/imagenes/iconos_sb/icono-usuario.svg" alt="" />
+                                <span>
+                                    Asignacion de cursos
+                                </span>
+                            </a>
+                        </li>
+
+                    }
+                                        
                 </ul>
             </nav>
         </div>

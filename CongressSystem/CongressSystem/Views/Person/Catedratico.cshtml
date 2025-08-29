@@ -1,0 +1,200 @@
+﻿@using X.PagedList
+@using X.PagedList.Mvc.Core
+@using CongressSystem.ViewModels
+@model ListasPersonasVM.listaVM
+
+
+@{
+    ViewData["Title"] = "Catedrático";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+
+@if (TempData["AlertTitle"] != null)
+{
+    @await Html.PartialAsync("_SweetAlert")
+}
+
+<style>
+    table {
+        width: 80%;
+        border-collapse: collapse;
+        margin: 20px 0;
+        font-family: sans-serif;
+    }
+
+    th {
+        background-color: #f2f2f2;
+        color: #333;
+        padding: 10px;
+        text-align: left;
+        border: 1px solid #ddd;
+    }
+
+    td {
+        padding: 8px;
+        border: 1px solid #ddd;
+    }
+
+    thead {
+        background-color: #007bff;
+        color: white;
+    }
+
+    tbody tr:nth-child(even) {
+        background-color: #f9f9f9;
+    }
+
+    tbody tr:hover {
+        background-color: #e9ecef;
+    }
+</style>
+
+<h1>Listado de Catedráticos</h1>
+
+<form method="get" asp-action="Catedratico">
+    <label>Filtrar por:</label>
+    <select name="opcion">
+        <option value="1" selected="@(ViewBag.OpcionSeleccionada != null && ViewBag.OpcionSeleccionada == 1 ? "selected" : null)">Nombres</option>
+        <option value="2" selected="@(ViewBag.OpcionSeleccionada != null && ViewBag.OpcionSeleccionada == 2 ? "selected" : null)">Ticket</option>
+    </select>
+
+    <input type="text" name="busqueda" placeholder="Buscar..." value="@(ViewBag.Busqueda ?? "")" />
+    <button type="submit">Buscar</button>
+</form>
+
+<br />
+<br />
+
+<label>Cantidad de catedráticos: @Model.oPersonas.TotalItemCount</label>
+
+<table>
+    <thead>
+        <tr>
+            <th>Nombres y Apellidos</th>
+            <th>Correo</th>
+            <th>Ticket registrado</th>
+            @if (User.IsInRole("1"))
+            {
+                <th>Estado</th>
+            }
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var cate in Model.oPersonas)
+        {
+            <tr>
+                <td>@cate.NombresPersona @cate.ApellidosPersona</td>
+                <td>@cate.CorreoPersona</td>
+                <td>@cate.UsuarioPersona</td>
+
+                @if (User.IsInRole("1"))
+                {
+                    <td>@(cate.EstadoPersona ? "Activo" : "Inactivo")</td>
+                }
+
+                <td>
+                    <a asp-action="Catedratico" asp-route-idEditar="@cate.CodigoPersona">Editar</a>
+
+                    <form asp-controller="Person" asp-action="RestablecerPasswordCate" asp-route-idPersona="@cate.CodigoPersona" id="ConfirmRes-@cate.CodigoPersona" method="post" style="display:inline;">
+                        @Html.AntiForgeryToken()
+                        <button type="submit">Restablecer Contraseña</button>
+                    </form>
+
+                    @if (cate.EstadoPersona)
+                    {
+                        <form asp-controller="Person" asp-action="CambiarEstadoCate" asp-route-idPersona="@cate.CodigoPersona" id="ConfirmDelet-@cate.CodigoPersona" method="post" style="display:inline;">
+                            @Html.AntiForgeryToken()
+                            <button type="submit">Eliminar</button>
+                        </form>
+                    }
+
+                    @if (User.IsInRole("1") && !cate.EstadoPersona)
+                    {
+                        <form asp-controller="Person" asp-action="CambiarEstadoCate" asp-route-idPersona="@cate.CodigoPersona" id="ConfirmAct-@cate.CodigoPersona" method="post" style="display:inline;">
+                            @Html.AntiForgeryToken()
+                            <button type="submit">Activar</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div class="d-flex justify-content-center">
+    @Html.PagedListPager(
+            Model.oPersonas,
+            page => Url.Action("Catedratico", new
+            {
+                page,
+                opcion = ViewBag.OpcionSeleccionada,
+                busqueda = ViewBag.Busqueda
+            }),
+            new PagedListRenderOptions
+    {
+        LiElementClasses = new[] { "page-item" },
+        PageClasses = new[] { "page-link" },
+        DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
+        DisplayLinkToNextPage = PagedListDisplayMode.Always,
+        DisplayLinkToFirstPage = PagedListDisplayMode.Never,
+        DisplayLinkToLastPage = PagedListDisplayMode.Never,
+        MaximumPageNumbersToDisplay = 5
+    })
+</div>
+
+@if (Model.edicion != null)
+{
+    <!-- No tocar este estilo, solo así logré que funcionara -->
+    <div class="modal fade show" style="display:block; background-color: rgba(0,0,0,0.5);">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form method="post" action="@Url.Action("EditarCatedratico", "Person")">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="CodigoPersona" value="@Model.edicion.CodigoPersona" />
+
+                    <div class="modal-header">
+                        <h5 class="modal-title">Editar Alumno</h5>
+                        <a href="@Url.Action("Catedratico")" class="btn-close"></a>
+                    </div>
+
+                    <div class="modal-body">
+
+                        <p>Solo se pueden modificar los datos esenciales para las credenciales. La persona podrá actualizar el resto de su información una vez que tenga acceso a su cuenta.</p>
+
+                        <label>Nombres</label>
+                        <input type="text" name="NombresPersona" value="@Model.edicion.NombresPersona" />
+                        <br />
+                        <span class="text-danger">@Html.ValidationMessage("NombresPersona")</span>
+                        <br /><br />
+
+                        <label>Apellidos</label>
+                        <input type="text" name="ApellidosPersona" value="@Model.edicion.ApellidosPersona" />
+                        <br />
+                        <span class="text-danger">@Html.ValidationMessage("ApellidosPersona")</span>
+                        <br /><br />
+
+                        <label>Correo</label>
+                        <input type="text" name="CorreoPersona" value="@Model.edicion.CorreoPersona" />
+                        <br />
+                        <span class="text-danger">@Html.ValidationMessage("CorreoPersona")</span>
+                        <br /><br />
+                    </div>
+
+                    <div class="modal-footer">
+                        <a href="@Url.Action("Catedratico")">Cancelar</a>
+                        <button type="submit">Guardar Cambios</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+}
+
+<script src="~/js/ConfirmDelete.js"></script>
+<script src="~/js/RestablecerPassword.js"></script>
+<script src="~/js/ActivarRegistro.js"></script>

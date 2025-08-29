@@ -1,16 +1,94 @@
-﻿
+﻿@model List<CongressSystem.Models.Asistencium>
+
 @{
     ViewData["Title"] = "Asistencia";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
+@if (TempData["AlertTitle"] != null)
+{
+    @await Html.PartialAsync("_SweetAlert")
+}
+
 <div class="container my-4">
+
+    <!-- Encabezado -->
     <div class="row">
         <div class="col-12">
             <div class="p-5 rounded shadow text-center" style="background-color: #3d405b; color: white;">
-                <h1 class="h3 fw-bold mb-1">Registro de Asistecias</h1>
+                <h1 class="h3 fw-bold mb-1">Registro de Asistencias</h1>
             </div>
         </div>
     </div>
-</div>
 
+    <!-- Formulario de búsqueda -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <form method="get" asp-action="Asistencia">
+                <label>Filtrar por:</label>
+                <select name="opcion">
+                    <option value="1" selected="@(ViewBag.OpcionSeleccionada != null && ViewBag.OpcionSeleccionada == 1 ? "selected" : null)">Carné</option>
+                    <option value="2" selected="@(ViewBag.OpcionSeleccionada != null && ViewBag.OpcionSeleccionada == 2 ? "selected" : null)">Nombres</option>
+                    <option value="3" selected="@(ViewBag.OpcionSeleccionada != null && ViewBag.OpcionSeleccionada == 3 ? "selected" : null)">Ticket</option>
+                </select>
+
+                <input type="text" name="busqueda" placeholder="Buscar..." value="@(ViewBag.Busqueda ?? "")" />
+                <button type="submit">Buscar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Resultados en cards -->
+    <div class="row mt-4">
+        @if (Model != null && Model.Count > 0)
+        {
+            <h2>Coincidencias encontradas</h2>
+
+            @foreach (var a in Model)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            @if (a.CodigoPersonaNavigation != null)
+                            {
+                                
+                                @if (!string.IsNullOrEmpty(a.CodigoPersonaNavigation.CarnePersona))
+                                {
+                                    <p><strong>Carné:</strong> @a.CodigoPersonaNavigation.CarnePersona</p>
+                                }
+
+                                <p><strong>Nombres:</strong> @a.CodigoPersonaNavigation.NombresPersona</p>
+                                <p><strong>Apellidos:</strong> @a.CodigoPersonaNavigation.ApellidosPersona</p>
+
+                                @if (a.CodigoPersonaNavigation.IdCarreraNavigation != null)
+                                {
+                                    <p><strong>Carrera:</strong> @a.CodigoPersonaNavigation.IdCarreraNavigation.NombreCarrera</p>
+                                }
+
+                                @if (a.CodigoPersonaNavigation.IdJornadaNavigation != null)
+                                {
+                                    <p><strong>Jornada:</strong> @a.CodigoPersonaNavigation.IdJornadaNavigation.NombreJornada</p>
+                                }
+
+
+                                <p><strong>Ticket:</strong> @a.CodigoPersonaNavigation.CodigoTicketNavigation.Ticket1</p>
+                            }
+
+                            <form asp-controller="Congress" asp-action="RealizarAsistencia" asp-route-idPersona="@a.CodigoPersona" method="post" style="display:inline;">
+                                @Html.AntiForgeryToken()
+                                <button type="submit">Realizar asistencia</button>
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12">
+                <div class="alert alert-info text-center">No se encontraron registros.</div>
+            </div>
+        }
+    </div>
+</div>
