@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\marin\\Desktop\\repo\\SistemaCongreso\\CongressSystem\\CongressSystem\\CongressSystem.csproj": {}
+    "C:\\Users\\Randy\\OneDrive\\Documentos\\GitHub\\SistemaCongreso\\CongressSystem\\CongressSystem\\CongressSystem.csproj": {}
   },
   "projects": {
-    "C:\\Users\\marin\\Desktop\\repo\\SistemaCongreso\\CongressSystem\\CongressSystem\\CongressSystem.csproj": {
+    "C:\\Users\\Randy\\OneDrive\\Documentos\\GitHub\\SistemaCongreso\\CongressSystem\\CongressSystem\\CongressSystem.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\marin\\Desktop\\repo\\SistemaCongreso\\CongressSystem\\CongressSystem\\CongressSystem.csproj",
+        "projectUniqueName": "C:\\Users\\Randy\\OneDrive\\Documentos\\GitHub\\SistemaCongreso\\CongressSystem\\CongressSystem\\CongressSystem.csproj",
         "projectName": "CongressSystem",
-        "projectPath": "C:\\Users\\marin\\Desktop\\repo\\SistemaCongreso\\CongressSystem\\CongressSystem\\CongressSystem.csproj",
-        "packagesPath": "C:\\Users\\marin\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\marin\\Desktop\\repo\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\",
+        "projectPath": "C:\\Users\\Randy\\OneDrive\\Documentos\\GitHub\\SistemaCongreso\\CongressSystem\\CongressSystem\\CongressSystem.csproj",
+        "packagesPath": "C:\\Users\\Randy\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\Randy\\OneDrive\\Documentos\\GitHub\\SistemaCongreso\\CongressSystem\\CongressSystem\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\marin\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\Randy\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
