@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using CongressSystem.Controllers;
+using Microsoft.AspNetCore.Mvc;
 
 namespace CongressSystem.Utils
 {
