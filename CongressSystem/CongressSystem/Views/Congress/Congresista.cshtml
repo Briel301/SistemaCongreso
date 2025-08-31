@@ -1,4 +1,8 @@
-﻿
+﻿@using X.PagedList.Mvc.Core
+@using X.PagedList
+
+@model CongressSystem.ViewModels.CongresistaVM
+
 @{
     ViewData["Title"] = "Congresista";
     Layout = "~/Views/Shared/_Layout.cshtml";
@@ -6,11 +10,258 @@
 
 <div class="container my-4">
     <div class="row">
-        <div class="col-12">
-            <div class="p-5 rounded shadow text-center" style="background-color: #3d405b; color: white;">
+        <div class="col-12 text-center">
+            <div class="p-5 rounded shadow" style="background-color: #3d405b; color: white;">
                 <h1 class="h3 fw-bold mb-1">Registro de Congresistas</h1>
+                <button class="btn btn-success mt-3" data-bs-toggle="modal" data-bs-target="#crearModal">
+                    + Nuevo Congresista
+                </button>
             </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-12">
+            <h2 class="h4">Listado de Congresistas</h2>
+
+            <table class="table table-striped table-hover shadow-sm rounded">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Abreviatura</th>
+                        <th>Profesión</th>
+                        <th>Biografía</th>
+                        <th>Foto</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model?.listCongresistas != null && Model.listCongresistas.Any())
+                    {
+                        @foreach (var item in Model.listCongresistas)
+                        {
+                            <tr>
+                                <td>@item.CodigoCongresista</td>
+                                <td>@item.NombresCongresista</td>
+                                <td>@item.CodigoAbreviaturaNavigation?.Abreviatura1</td>
+                                <td>@item.ProfesionConferencista</td>
+                                <td>@item.BiografiaCongresista</td>
+                                <td>
+                                    @if (item.FotoCongresista != null)
+                                    {
+                                        <img src="data:image/png;base64,@Convert.ToBase64String(item.FotoCongresista)"
+                                             alt="Foto" style="width:50px; height:50px; object-fit:cover;" />
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">No hay foto</span>
+                                    }
+                                </td>
+                                <td>@(item.EstadoCongresista ? "Activo" : "Inactivo")</td>
+                                <td>
+                                    <button class="btn btn-primary btn-sm"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#editarModal"
+                                            data-id="@item.CodigoCongresista"
+                                            data-nombre="@item.NombresCongresista"
+                                            data-abreviatura="@item.CodigoAbreviatura"
+                                            data-profesion="@item.ProfesionConferencista"
+                                            data-biografia="@item.BiografiaCongresista"
+                                            data-estado="@item.EstadoCongresista.ToString().ToLower()">
+                                        Editar
+                                    </button>
+
+
+
+                                    <form method="post" asp-action="Eliminar" asp-route-id="@item.CodigoCongresista" style="display:inline;">
+                                        <button class="btn btn-danger btn-sm" type="submit">Eliminar</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="8" class="text-center text-muted">
+                                No hay congresistas registrados.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
         </div>
     </div>
 </div>
 
+<div class="d-flex justify-content-center">
+    @Html.PagedListPager(
+            Model.listCongresistas,
+            page => Url.Action("Congresista", new { page }),
+            new PagedListRenderOptions
+    {
+        UlElementClasses = new[] { "pagination" },
+        LiElementClasses = new[] { "page-item" },
+        PageClasses = new[] { "page-link" }
+    }
+            )
+</div>
+
+
+<!-- modal create -->
+<div class="modal fade" id="crearModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form asp-action="Congresista" method="post">
+                <div class="modal-header">
+                    <h5 class="modal-title">Nuevo Congresista</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label>Nombre</label>
+                        <input type="text" class="form-control" name="oCongresista.NombresCongresista" required />
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label>Abreviatura</label>
+                        <div class="mb-3">
+                            <select name="oCongresista.CodigoAbreviatura" required>
+                                <option value="">-- Seleccionar Abreviatura --</option>
+                                @if (Model.ListaAbreviaturas != null)
+                                {
+                                    foreach (var ab in Model.ListaAbreviaturas)
+                                    {
+                                        <option value="@ab.CodigoAbreviatura">@ab.Abreviatura1</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Profesión</label>
+                        <input type="text" class="form-control" name="oCongresista.ProfesionConferencista" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Biografía</label>
+                        <textarea class="form-control" name="oCongresista.BiografiaCongresista">@Model.oCongresista.BiografiaCongresista</textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Foto</label>
+                        @* <input type="file" class="form-control" name="oCongresista.FotoCongresista" /> *@
+                        <textarea class="form-control" name="oCongresista.FotoCongresista"></textarea>
+                    </div>
+
+                    <input type="hidden" name="oCongresista.EstadoCongresista" value="false" />
+                    <input type="checkbox"
+                           class="form-check-input"
+                           id="chkEstado"
+                           name="oCongresista.EstadoCongresista"
+                           value="true"
+                    @(Model.oCongresista.EstadoCongresista ? "checked" : "") />
+                    <label class="form-check-label" for="chkEstado">Activo</label>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-success">Guardar</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- modal edit -->
+<div class="modal fade" id="editarModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form id="editarForm" method="post" asp-action="Editar">
+                @Html.AntiForgeryToken()
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Editar Congresista</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <input type="hidden" id="editId" name="oCongresista.CodigoCongresista" />
+
+                    <div class="mb-3">
+                        <label>Nombre</label>
+                        <input type="text" class="form-control" id="editNombre" name="oCongresista.NombresCongresista" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Abreviatura</label>
+                        <select class="form-select" id="editAbreviatura" name="oCongresista.CodigoAbreviatura" required>
+                            <option value="">-- Seleccione --</option>
+                            @foreach (var ab in Model.ListaAbreviaturas)
+                            {
+                                <option value="@ab.CodigoAbreviatura">@ab.Abreviatura1</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Profesión</label>
+                        <input type="text" class="form-control" id="editProfesion" name="oCongresista.ProfesionConferencista" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Biografía</label>
+                        <textarea class="form-control" id="editBiografia" name="oCongresista.BiografiaCongresista"></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Foto (temporal: texto)</label>
+                        <input type="text" class="form-control" id="editFoto" name="oCongresista.FotoCongresista" />
+                    </div>
+
+                    <div class="form-check mb-3">
+                        <input class="form-check-input"
+                               type="checkbox"
+                               id="editEstadoCheckbox"
+                               name="oCongresista.EstadoCongresista"
+                               value="true" />
+                        <input type="hidden" id="editEstadoHidden" name="oCongresista.EstadoCongresista" value="false" />
+                        <label class="form-check-label" for="editEstadoCheckbox">Activo</label>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Actualizar</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        var editarModal = document.getElementById('editarModal');
+
+        editarModal.addEventListener('show.bs.modal', function (event) {
+            var button = event.relatedTarget;
+
+            document.getElementById('editId').value = button.getAttribute('data-id');
+            document.getElementById('editNombre').value = button.getAttribute('data-nombre');
+            document.getElementById('editAbreviatura').value = button.getAttribute('data-abreviatura');
+            document.getElementById('editProfesion').value = button.getAttribute('data-profesion');
+            document.getElementById('editBiografia').value = button.getAttribute('data-biografia');
+            document.getElementById('editFoto').value = button.getAttribute('data-foto') || '';
+
+            var estadoStr = button.getAttribute('data-estado'); 
+            var chk = document.getElementById('editEstadoCheckbox');
+            chk.checked = (estadoStr === 'true');
+
+        });
+    </script>
+}

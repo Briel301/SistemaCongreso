@@ -19,7 +19,7 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
         options.ExpireTimeSpan = TimeSpan.FromMinutes(10);
     });
 
-// Add services to the session
+// Add serivices to the sesion
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession(options =>
 {
@@ -32,13 +32,17 @@ builder.Services.AddSession(options =>
 builder.Services.AddControllersWithViews()
     .AddRazorRuntimeCompilation();
 
+// servicio MVC con vistas y runtime compilation
+builder.Services.AddControllersWithViews()
+    .AddRazorRuntimeCompilation();
+
 // Configurar antiforgery
 builder.Services.AddAntiforgery(options =>
 {
     options.HeaderName = "X-CSRF-TOKEN";
 });
 
-// Servicio de correos
+// servico de correos
 builder.Services.AddSingleton<EmailService>();
 
 var app = builder.Build();
@@ -53,15 +57,6 @@ app.UseStaticFiles();
 app.UseRouting();
 
 app.UseSession();
-
-// Evitar que el navegador cachee las páginas después del logout
-app.Use(async (context, next) =>
-{
-    context.Response.Headers["Cache-Control"] = "no-cache, no-store, must-revalidate";
-    context.Response.Headers["Pragma"] = "no-cache";
-    context.Response.Headers["Expires"] = "0";
-    await next();
-});
 
 app.UseAuthentication();
 app.UseAuthorization();

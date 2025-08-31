@@ -1,288 +1,471 @@
-﻿using Microsoft.AspNetCore.Authorization;
-
-using CongressSystem.Models;
-using CongressSystem.Services;
-using CongressSystem.Utils;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using X.PagedList.Extensions;
+using CongressSystem.Models;
 using CongressSystem.ViewModels;
-
+using X.PagedList;
+using CongressSystem.Utils;
+using X.PagedList.Extensions;
 
 namespace CongressSystem.Controllers
 {
-
-    [Authorize]
     public class CongressController : Controller
     {
-        public readonly CongressSystemContext _DBContext;
+        private readonly CongressSystemContext _DBContext;
 
         public CongressController(CongressSystemContext context)
         {
             _DBContext = context;
         }
 
+        //EXPOSICION - CONFERENCIA
+        // index
         [HttpGet]
-        public IActionResult Congresista()
-        {
-
-            return View();
-        }
-
-        //pendiente de vista -> evaluar si es necesario
-        [HttpGet]
-        public IActionResult Abreviatura()
-        {
-            return View();
-        }
-
-        [HttpGet]
-        public IActionResult Congreso()
-        {
-            return View();
-        }
-
-        [HttpGet]
-        public IActionResult Conferencia()
-        {
-            return View();
-        }
-
-        //falta vista posible fusion con conferencia
-        [HttpGet]
-        public IActionResult ConferenciaCarrera()
-        {
-            return View();
-        }
-
-        [HttpGet]
-        public IActionResult Ticket(int? page, int? idCongreso, string busqueda)
+        public IActionResult Conferencia(int? page)
         {
             int pageNumber = page ?? 1;
-            int pageSize = 10;
+            int pageSize = 5;
 
-            var lista = _DBContext.Tickets.AsQueryable();
+            var exposiciones = _DBContext.Exposicions
+                .Include(e => e.IdCongresoNavigation)
+                .Include(e => e.CodigoCongresistaNavigation)
+                .OrderBy(e => e.NombreExposicion)
+                .ToPagedList(pageNumber, pageSize);
 
-            //lista segun congreso
-            if (idCongreso.HasValue)
-                lista = lista.Where(t => t.IdCongreso == idCongreso.Value);
-
-            //filtro segun input buscar
-            if (!string.IsNullOrEmpty(busqueda))
-                lista = lista.Where(t => t.Ticket1.Contains(busqueda));
-
-            var pagedList = lista.OrderByDescending(t => t.CodigoTicket)
-                                 .ToPagedList(pageNumber, pageSize);
-
-            //lista todos los congresos
-            var congresos = _DBContext.Congresos
-                .Where(f => f.EstadoCongreso)
-                .Include(c => c.IdCicloNavigation)
-                .ToList();
-
-            ViewBag.Congresos = new SelectList(congresos, "IdCongreso", "TituloCongreso", idCongreso);
-
-            //copia de elementos a buscar
-            ViewBag.Busqueda = busqueda ?? "";
-            ViewBag.IdCongresoSeleccionado = idCongreso;
-
-            //select del modal
-            ViewBag.CongresoSesionUnico = new SelectList(congresos, "IdCongreso", "TituloCongreso", idCongreso);
-
-            return View(pagedList);
-        }
-
-        public IActionResult ExportarTickets(int idCongreso)
-        {
-            var tickets = _DBContext.Tickets
-                .Where(t => t.IdCongreso == idCongreso)
-                .Select(t => new
+            var vm = new ExposicionVM
+            {
+                ListaExposiciones = exposiciones,
+                oExposicion = new Exposicion()
                 {
-                    t.CodigoTicket,
-                    t.Ticket1,
-                    Estado = t.EstadoTicket ? "Registrado" : "Disponible"
-                })
-                .OrderBy(t => t.CodigoTicket)
-                .ToList();
+                    EstadoExposicion = true,
+                    FechaExposicion = DateTime.Now
+                },
+                ListaCongresos = _DBContext.Congresos.ToList(),
+                ListaCongresistas = _DBContext.Congresista.ToList(),
+                ListaCarreras = _DBContext.ExposicionCarreras.ToList()
+            };
 
-            var servicio = new ExportService();
-            var propiedades = new List<string> { "CodigoTicket", "Ticket1", "Estado" };
-            var archivo = servicio.ExportToExcel(tickets, propiedades, "Tickets");
-            var nombreArchivo = $"Tickets_{DateTime.Now:MMdd}.xlsx";
-
-            return File(archivo, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", nombreArchivo);
+            return View("Conferencia", vm); 
         }
 
+        // create post
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Ticket(int Cantidad)
+        public IActionResult Conferencia(ExposicionVM modelo)
         {
             try
             {
-                var congreso = _DBContext.Congresos
-                   .Where(c => c.EstadoCongreso == true)
-                   .OrderByDescending(c => c.FechaInicio)
-                   .FirstOrDefault();
-
-
-                int? idCongresoActivo = congreso.IdCongreso;
-
-                var tickets = new List<Ticket>();
-               
-                for (int i = 0; i < Cantidad; i++)
+                var nuevaExposicion = new Exposicion
                 {
-                    string ticketTemporal = TicketUtil.GenerateTicketNumber(idCongresoActivo);
-                    tickets.Add(new Ticket
-                    {
-                        IdCongreso = idCongresoActivo,
-                        EstadoTicket = false,
-                        Ticket1 = ticketTemporal
-                    });
-                }
+                    IdCongreso = modelo.oExposicion.IdCongreso,
+                    CodigoCongresista = modelo.oExposicion.CodigoCongresista,
+                    NombreExposicion = modelo.oExposicion.NombreExposicion,
+                    FechaExposicion = modelo.oExposicion.FechaExposicion,
+                    SalaExposicion = modelo.oExposicion.SalaExposicion,
+                    EstadoExposicion = true
+                };
 
-                _DBContext.Tickets.AddRange(tickets);
-                await _DBContext.SaveChangesAsync();
+                _DBContext.Exposicions.Add(nuevaExposicion);
+                _DBContext.SaveChanges();
 
-                foreach (var ticket in tickets)
-                {
-                    ticket.Ticket1 = ticket.Ticket1 + $"{ticket.CodigoTicket:D3}";
-                }
-
-                _DBContext.Tickets.UpdateRange(tickets);
-                await _DBContext.SaveChangesAsync();
-
-                AlertUtil.SetAlert(this, "¡Éxito!", $"Se han creado {Cantidad} tickets", "success");
+                AlertUtil.SetAlert(this, "Éxito", "Se ha agregado una nueva exposición", "success", timer: 20000);
+                return RedirectToAction(nameof(Conferencia));
             }
             catch (Exception ex)
             {
-                AlertUtil.SetAlert(this, "¡Error!", $"Ocurrió un error: {ex.Message}", "error");
-            }
+                AlertUtil.SetAlert(this, "Error", "Error al agregar la exposición: " + ex.Message, "error", timer: 20000);
 
-            return RedirectToAction("Ticket", "Congress");
+                modelo.ListaCongresos = _DBContext.Congresos.ToList();
+                modelo.ListaCongresistas = _DBContext.Congresista.ToList();
+                modelo.ListaCarreras = _DBContext.ExposicionCarreras.ToList();
+
+                return View("Conferencia", modelo); 
+            }
         }
 
+        // edit post
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> EliminarTicket(int idTicket)
+        public IActionResult EditarExposicion(ExposicionVM modelo)
+        {
+            if (modelo?.oExposicion == null)
+            {
+                AlertUtil.SetAlert(this, "Error", "Datos inválidos para actualizar la exposición", "error");
+                return RedirectToAction(nameof(Conferencia));
+            }
+
+            try
+            {
+                var exposicion = _DBContext.Exposicions.Find(modelo.oExposicion.CodigoExposicion);
+                if (exposicion == null)
+                {
+                    AlertUtil.SetAlert(this, "Error", "No se encontró la exposición", "error");
+                    return RedirectToAction(nameof(Conferencia));
+                }
+
+                exposicion.IdCongreso = modelo.oExposicion.IdCongreso;
+                exposicion.CodigoCongresista = modelo.oExposicion.CodigoCongresista;
+                exposicion.NombreExposicion = modelo.oExposicion.NombreExposicion;
+                exposicion.FechaExposicion = modelo.oExposicion.FechaExposicion;
+                exposicion.SalaExposicion = modelo.oExposicion.SalaExposicion;
+                exposicion.EstadoExposicion = modelo.oExposicion.EstadoExposicion;
+
+                _DBContext.SaveChanges();
+
+                AlertUtil.SetAlert(this, "Éxito", "Exposición actualizada correctamente", "success");
+                return RedirectToAction(nameof(Conferencia));
+            }
+            catch (Exception ex)
+            {
+                AlertUtil.SetAlert(this, "Error", $"Error al actualizar la exposición: {ex.Message}", "error");
+
+                modelo.ListaExposiciones = _DBContext.Exposicions
+                    .Include(e => e.IdCongresoNavigation)
+                    .Include(e => e.CodigoCongresistaNavigation)
+                    .OrderBy(e => e.NombreExposicion)
+                    .ToPagedList(1, 5);
+
+                modelo.ListaCongresos = _DBContext.Congresos.ToList();
+                modelo.ListaCongresistas = _DBContext.Congresista.ToList();
+                modelo.ListaCarreras = _DBContext.ExposicionCarreras.ToList();
+
+                return View("Conferencia", modelo); 
+            }
+        }
+
+        // delete post
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult EliminarExposicion(int id)
         {
             try
             {
-                var oTicket = await _DBContext.Tickets.FirstOrDefaultAsync(t => t.CodigoTicket == idTicket);
-
-                if (oTicket != null)
+                var exposicion = _DBContext.Exposicions.Find(id);
+                if (exposicion == null)
                 {
-                    _DBContext.Tickets.Remove(oTicket);
-                    await _DBContext.SaveChangesAsync();
+                    AlertUtil.SetAlert(this, "Error", "No se encontró la exposición", "error");
+                    return RedirectToAction(nameof(Conferencia));
+                }
 
-                    AlertUtil.SetAlert(this, "¡Éxito!", "El ticket seleccionado ha sido eliminado correctamente.", "success");
-                }
-                else
-                {
-                    AlertUtil.SetAlert(this, "¡Aviso!", "El ticket no existe o ya fue eliminado.", "warning");
-                }
+                _DBContext.Exposicions.Remove(exposicion);
+                _DBContext.SaveChanges();
+
+                AlertUtil.SetAlert(this, "Éxito", "Exposición eliminada correctamente", "success");
             }
             catch (Exception ex)
             {
-                AlertUtil.SetAlert(this, "¡Error!", $"Ocurrió un error: {ex.Message}", "error");
+                AlertUtil.SetAlert(this, "Error", "Error al eliminar la exposición: " + ex.Message, "error");
             }
 
-            return RedirectToAction("Ticket", "Congress");
+            return RedirectToAction(nameof(Conferencia));
         }
 
+
+
+        //CONGRESO
+        // index get
         [HttpGet]
-        public IActionResult Asistencia(int? opcion, string busqueda)
+        public IActionResult Congreso(int? page)
         {
-            var lista = new List<Asistencium>();
+            int pageNumber = page ?? 1;
+            int pageSize = 5;
 
-            if (!string.IsNullOrEmpty(busqueda))
+            var congresos = _DBContext.Congresos
+                .Include(c => c.IdCicloNavigation)
+                .OrderBy(c => c.TituloCongreso)
+                .ToPagedList(pageNumber, pageSize);
+
+            var vm = new CongresoVM
             {
-                var listaQuery = _DBContext.Asistencia
-                  .Include(a => a.CodigoPersonaNavigation)
-                      .ThenInclude(p => p.IdCarreraNavigation) 
-                  .Include(a => a.CodigoPersonaNavigation)
-                      .ThenInclude(p => p.IdJornadaNavigation) 
-                  .Include(a => a.CodigoPersonaNavigation)
-                      .ThenInclude(p => p.CodigoTicketNavigation)
-                          .ThenInclude(t => t.IdCongresoNavigation)
-                  .AsQueryable();
+                ListaCongresos = congresos,
+                oCongreso = new Congreso { EstadoCongreso = true },
+                ListaCiclos = _DBContext.Ciclos.ToList()
+            };
 
-                switch (opcion)
-                {
-                    case 1: 
-                        listaQuery = listaQuery.Where(a => a.CodigoPersonaNavigation.CarnePersona.Contains(busqueda));
-                        break;
-                    case 2: 
-                        listaQuery = listaQuery.Where(a => a.CodigoPersonaNavigation.NombresPersona.Contains(busqueda));
-                        break;
-                    case 3: 
-                        listaQuery = listaQuery.Where(a => a.CodigoPersonaNavigation.CodigoTicketNavigation.Ticket1.Contains(busqueda));
-                        break;
-                }
-
-              
-                listaQuery = listaQuery.Where(a => a.CodigoPersonaNavigation.CodigoTicketNavigation.IdCongresoNavigation.EstadoCongreso == true);
-  
-                lista = listaQuery
-                    .GroupBy(a => a.CodigoPersonaNavigation.CodigoPersona)
-                    .Select(g => g.First())
-                    .ToList();
-            }
-
-            ViewBag.OpcionSeleccionada = opcion;
-            ViewBag.Busqueda = busqueda;
-
-            return View(lista);
+            return View("Congreso", vm);
         }
 
+        // create post      
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> RealizarAsistencia(int idPersona)
+        public IActionResult Congreso(CongresoVM modelo, IFormFile? LogoCongresoFile)
         {
+            ModelState.Remove("oCongreso.IdCicloNavigation");
 
+            if (!ModelState.IsValid || modelo.oCongreso == null)
+            {
+                AlertUtil.SetAlert(this, "Error", "Datos inválidos para crear el congreso.", "error");
+                modelo.ListaCongresos = _DBContext.Congresos
+                    .Include(c => c.IdCicloNavigation)
+                    .OrderBy(c => c.TituloCongreso)
+                    .ToPagedList(1, 5);
+                modelo.ListaCiclos = _DBContext.Ciclos.ToList();
+                return View("Congreso", modelo);
+            }
 
             try
             {
-                var congreso = await _DBContext.Congresos
-                .Where(c => c.EstadoCongreso)
-                .OrderByDescending(c => c.FechaInicio)
-                .FirstOrDefaultAsync();
-
-                if (congreso == null)
-                    return RedirectToAction("Asistencia", "Congress");
-
-                var fechaActual = DateTime.Today;
-
-                var asistencias = await _DBContext.Asistencia
-                    .Where(a => a.CodigoPersona == idPersona
-                        && a.EstadoAsistencia == false
-                        && a.CodigoExpoCarreraNavigation.CodigoExposicionNavigation.IdCongreso == congreso.IdCongreso
-                        && a.CodigoExpoCarreraNavigation.CodigoExposicionNavigation.FechaExposicion == fechaActual
-                        && a.CodigoExpoCarreraNavigation.CodigoExposicionNavigation.IdCongresoNavigation.EstadoCongreso == true)
-                    .ToListAsync();
-
-                if (asistencias.Any())
+                if (LogoCongresoFile != null && LogoCongresoFile.Length > 0)
                 {
-                    foreach (var a in asistencias)
-                    {
-                        a.EstadoAsistencia = true;
-                        a.FechaAsistencia = DateTime.Now;
-                    }
-                    _DBContext.SaveChanges();
+                    using var ms = new MemoryStream();
+                    LogoCongresoFile.CopyTo(ms);
+                    modelo.oCongreso.LogoCongreso = ms.ToArray();
+                }
 
-                    AlertUtil.SetAlert(this, "¡Éxito!", "Se asignaron la asistencias de las conferencias asigndas del dia de hoy.", "success", timer:1500);
-                }
-                else
-                {
-                    AlertUtil.SetAlert(this, "¡Aviso!", "No hay conferencias asignadas para hoy o ya ha registrado su asistencia.", "info", timer: 2000);
-                }
+                _DBContext.Congresos.Add(modelo.oCongreso);
+                _DBContext.SaveChanges();
+
+                AlertUtil.SetAlert(this, "Éxito", "Se ha agregado un nuevo congreso", "success", timer: 20000);
+                return RedirectToAction(nameof(Congreso));
             }
             catch (Exception ex)
             {
-                AlertUtil.SetAlert(this, "¡Error!", $"Ocurrió un error: {ex.Message}", "error");
+                AlertUtil.SetAlert(this, "Error", "Error al agregar un nuevo congreso: " + ex.Message, "error", timer: 20000);
+                modelo.ListaCongresos = _DBContext.Congresos
+                    .Include(c => c.IdCicloNavigation)
+                    .OrderBy(c => c.TituloCongreso)
+                    .ToPagedList(1, 5);
+                modelo.ListaCiclos = _DBContext.Ciclos.ToList();
+                return View("Congreso", modelo);
+            }
+        }
+
+        //edit post
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult EditarCongreso(CongresoVM modelo, IFormFile? LogoCongresoFile, IFormFile? FotoDescripcionFile)
+        {
+            if (modelo?.oCongreso == null)
+            {
+                AlertUtil.SetAlert(this, "Error", "Datos inválidos para actualizar el congreso", "error");
+                return RedirectToAction(nameof(Congreso));
             }
 
-            return RedirectToAction("Asistencia", "Congress");
+            try
+            {
+                var congreso = _DBContext.Congresos.Find(modelo.oCongreso.IdCongreso);
+                if (congreso == null)
+                {
+                    AlertUtil.SetAlert(this, "Error", "No se encontró el congreso", "error");
+                    return RedirectToAction(nameof(Congreso));
+                }
+
+                congreso.TituloCongreso = modelo.oCongreso.TituloCongreso;
+                congreso.SubtituloCongreso = modelo.oCongreso.SubtituloCongreso;
+                congreso.DescripcionCongreso = modelo.oCongreso.DescripcionCongreso;
+                congreso.LugarCongreso = modelo.oCongreso.LugarCongreso;
+                congreso.IdCiclo = modelo.oCongreso.IdCiclo;
+                congreso.EstadoCongreso = modelo.oCongreso.EstadoCongreso;
+
+                congreso.FechaInicio = modelo.oCongreso.FechaInicio;
+                congreso.FechaFin = modelo.oCongreso.FechaFin;
+                congreso.DetalleFecha = modelo.oCongreso.DetalleFecha;
+
+                if (LogoCongresoFile != null && LogoCongresoFile.Length > 0)
+                {
+                    using var ms = new MemoryStream();
+                    LogoCongresoFile.CopyTo(ms);
+                    congreso.LogoCongreso = ms.ToArray();
+                }
+
+                if (FotoDescripcionFile != null && FotoDescripcionFile.Length > 0)
+                {
+                    using var ms = new MemoryStream();
+                    FotoDescripcionFile.CopyTo(ms);
+                    congreso.FotoDescripcion = ms.ToArray();
+                }
+
+                _DBContext.SaveChanges();
+
+                AlertUtil.SetAlert(this, "Éxito", "Congreso actualizado correctamente", "success");
+                return RedirectToAction(nameof(Congreso));
+            }
+            catch (Exception ex)
+            {
+                AlertUtil.SetAlert(this, "Error", $"Error al actualizar el congreso: {ex.Message}", "error");
+
+                modelo.ListaCongresos = _DBContext.Congresos
+                    .Include(c => c.IdCicloNavigation)
+                    .OrderBy(c => c.TituloCongreso)
+                    .ToPagedList(1, 5);
+                modelo.ListaCiclos = _DBContext.Ciclos.ToList();
+
+                return View("Congreso", modelo);
+            }
         }
+
+        // delete post
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult EliminarCongreso(int id)
+        {
+            try
+            {
+                var congreso = _DBContext.Congresos.Find(id);
+                if (congreso == null)
+                {
+                    AlertUtil.SetAlert(this, "Error", "No se encontró el congreso", "error");
+                    return RedirectToAction(nameof(Congreso));
+                }
+
+                _DBContext.Congresos.Remove(congreso);
+                _DBContext.SaveChanges();
+
+                AlertUtil.SetAlert(this, "Éxito", "Congreso eliminado correctamente", "success");
+            }
+            catch (Exception ex)
+            {
+                AlertUtil.SetAlert(this, "Error", "Error al eliminar el congreso: " + ex.Message, "error");
+            }
+
+            return RedirectToAction(nameof(Congreso));
+        }
+
+        //CONGRESISTA
+        //index
+        [HttpGet]
+        public IActionResult Congresista(int? page)
+        {
+            int pageNumber = page ?? 1;
+            int pageSize = 5;
+
+            var lista = _DBContext.Abreviaturas.ToList();
+            foreach (var ab in lista)
+            {
+                Console.WriteLine($"Código: {ab.CodigoAbreviatura}, Desc: {ab.Abreviatura1}");
+            }
+
+            var congresistas = _DBContext.Congresista
+                .Include(c => c.CodigoAbreviaturaNavigation)
+                .OrderBy(c => c.NombresCongresista)
+                .ToPagedList(pageNumber, pageSize);
+
+            var listaAbreviaturas = _DBContext.Congresista
+                .Select(c => c.CodigoAbreviaturaNavigation)
+                .Distinct()
+                .ToList();
+
+            var vm = new CongresistaVM
+            {
+                listCongresistas = congresistas,
+                oCongresista = new Congresistum()
+                {
+                    EstadoCongresista = true
+                } ,
+                ListaAbreviaturas = _DBContext.Abreviaturas.ToList()
+            };
+
+            return View("Congresista", vm);
+        }
+
+        //create
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult Congresista(CongresistaVM modelo)
+        {
+            try
+            {
+                var nuevoCongresista = new Congresistum
+                {
+                    NombresCongresista = modelo.oCongresista.NombresCongresista,
+                    CodigoAbreviatura = modelo.oCongresista.CodigoAbreviatura,
+                    BiografiaCongresista = modelo.oCongresista.BiografiaCongresista ?? "",
+                    ProfesionConferencista = modelo.oCongresista.ProfesionConferencista ?? "",
+                    FotoCongresista = modelo.oCongresista.FotoCongresista,
+                    EstadoCongresista = true
+                };
+
+                _DBContext.Congresista.Add(nuevoCongresista);
+                _DBContext.SaveChanges();
+
+                AlertUtil.SetAlert(this, "Exito", "Se ha agregado un nuevo congresista", "success", timer: 20000);
+                return RedirectToAction(nameof(Congresista));
+            }
+            catch (Exception ex)
+            {
+                AlertUtil.SetAlert(this, "Error", "Error al agregar un nuevo congresista: " + ex.Message, "error", timer: 20000);
+                modelo.ListaAbreviaturas = _DBContext.Abreviaturas.ToList(); 
+
+                return View("Congresista", modelo);
+            }
+        }
+
+        // Editar congresista
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult Editar(CongresistaVM modelo)
+        {
+            if (modelo?.oCongresista == null)
+            {
+                AlertUtil.SetAlert(this, "Error", "Datos inválidos para actualizar el congresista", "error");
+                return RedirectToAction(nameof(Congresista));
+            }
+
+            try
+            {
+                var congresista = _DBContext.Congresista.Find(modelo.oCongresista.CodigoCongresista);
+                if (congresista == null)
+                {
+                    AlertUtil.SetAlert(this, "Error", "No se encontró el congresista", "error");
+                    return RedirectToAction(nameof(Congresista));
+                }
+
+                congresista.NombresCongresista = modelo.oCongresista.NombresCongresista;
+                congresista.CodigoAbreviatura = modelo.oCongresista.CodigoAbreviatura;
+                congresista.BiografiaCongresista = modelo.oCongresista.BiografiaCongresista ?? "";
+                congresista.ProfesionConferencista = modelo.oCongresista.ProfesionConferencista ?? "";
+                congresista.EstadoCongresista = modelo.oCongresista.EstadoCongresista;
+
+                if (modelo.oCongresista.FotoCongresista != null)
+                {
+                    congresista.FotoCongresista = modelo.oCongresista.FotoCongresista;
+                }
+
+                _DBContext.SaveChanges();
+
+                AlertUtil.SetAlert(this, "Éxito", "Congresista actualizado correctamente", "success");
+                return RedirectToAction(nameof(Congresista));
+            }
+            catch (Exception ex)
+            {
+                AlertUtil.SetAlert(this, "Error", $"Error al actualizar el congresista: {ex.Message}", "error");
+
+                modelo.listCongresistas = _DBContext.Congresista
+                    .Include(c => c.CodigoAbreviaturaNavigation)
+                    .OrderBy(c => c.NombresCongresista)
+                    .ToPagedList(1, 5);
+                modelo.ListaAbreviaturas = _DBContext.Abreviaturas.ToList();
+
+                return View("Congresista", modelo);
+            }
+        }
+
+
+        //delete
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult Eliminar(int id)
+        {
+            try
+            {
+                var congresista = _DBContext.Congresista.Find(id);
+                if (congresista == null)
+                {
+                    AlertUtil.SetAlert(this, "Error", "No se encontró el congresista", "error");
+                    return RedirectToAction(nameof(Congresista));
+                }
+
+                _DBContext.Congresista.Remove(congresista);
+                _DBContext.SaveChanges();
+
+                AlertUtil.SetAlert(this, "Éxito", "Congresista eliminado correctamente", "success");
+            }
+            catch (Exception ex)
+            {
+                AlertUtil.SetAlert(this, "Error", "Error al eliminar el congresista: " + ex.Message, "error");
+            }
+
+            return RedirectToAction(nameof(Congresista));
+        }
+
     }
 }
