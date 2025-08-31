@@ -3,12 +3,12 @@
   "WorkspaceRootPath": "D:\\congreso\\SistemaCongreso\\CongressSystem\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|d:\\congreso\\sistemacongreso\\congresssystem\\congresssystem\\views\\congress\\congreso.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|solutionrelative:congresssystem\\views\\congress\\congreso.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|d:\\congreso\\sistemacongreso\\congresssystem\\congresssystem\\controllers\\congresscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|solutionrelative:congresssystem\\controllers\\congresscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|d:\\congreso\\sistemacongreso\\congresssystem\\congresssystem\\views\\congress\\congreso.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|solutionrelative:congresssystem\\views\\congress\\congreso.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{235217C6-9276-4651-B6DC-E5CCFB1E48F5}|CongressSystem\\CongressSystem.csproj|d:\\congreso\\sistemacongreso\\congresssystem\\congresssystem\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
@@ -30,7 +30,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 73,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Document",
@@ -47,13 +47,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 0,
               "Title": "CongressController.cs",
               "DocumentMoniker": "D:\\congreso\\SistemaCongreso\\CongressSystem\\CongressSystem\\Controllers\\CongressController.cs",
               "RelativeDocumentMoniker": "CongressSystem\\Controllers\\CongressController.cs",
               "ToolTip": "D:\\congreso\\SistemaCongreso\\CongressSystem\\CongressSystem\\Controllers\\CongressController.cs",
               "RelativeToolTip": "CongressSystem\\Controllers\\CongressController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAABAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAQAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-08-28T11:04:04.357Z",
               "IsPinned": true,
@@ -61,13 +61,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "Congreso.cshtml",
               "DocumentMoniker": "D:\\congreso\\SistemaCongreso\\CongressSystem\\CongressSystem\\Views\\Congress\\Congreso.cshtml",
               "RelativeDocumentMoniker": "CongressSystem\\Views\\Congress\\Congreso.cshtml",
               "ToolTip": "D:\\congreso\\SistemaCongreso\\CongressSystem\\CongressSystem\\Views\\Congress\\Congreso.cshtml",
               "RelativeToolTip": "CongressSystem\\Views\\Congress\\Congreso.cshtml",
-              "ViewState": "AgIAAJQAAAAAAAAAAAAgwK4AAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAM0AAAAAAAAAAAAgwKkAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2025-08-31T06:03:31.586Z",
               "IsPinned": true,
@@ -101,7 +101,7 @@
               "RelativeDocumentMoniker": "CongressSystem\\appsettings.json",
               "ToolTip": "D:\\congreso\\SistemaCongreso\\CongressSystem\\CongressSystem\\appsettings.json",
               "RelativeToolTip": "CongressSystem\\appsettings.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
               "WhenOpened": "2025-08-31T17:29:43.985Z",
               "EditorCaption": ""

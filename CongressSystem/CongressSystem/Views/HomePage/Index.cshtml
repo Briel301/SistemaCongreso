@@ -3,57 +3,39 @@
 @{
     Layout = "~/Views/Shared/_LayoutInformativo.cshtml"; //Para la página informativa existe su propio Layout, es la página que alberga el index.cshtml
 }
-
 <!--Esto es todo el div para la imagen del inicio-->
-<div id="inicio" class="row position-relative bannerCongreso text-white d-flex align-items-center justify-content-center">
+<div class="row position-relative bannerCongreso text-white d-flex align-items-center justify-content-center">
+
     <!-- El Navbar transparente -->
     <nav class="navbar navbar-expand-lg navbar-dark position-absolute top-0 start-0 w-100 z-2 px-4 px-md-5">
         <div class="container">
-            <a class="navbar-brand" href="#inicio">
+            <a class="navbar-brand" href="#">
                 <img src="~/Imagenes/EmprendeTecLogo.png" alt="Emprendetec" width="195" height="32">
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
-
-            <!-- OFFCANVAS -->
-            <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
-                <div class="offcanvas-header">
-                    <h5 class="offcanvas-title" id="offcanvasNavbarLabel">EMPRENDETEC 2025</h5>  <!--Aquí se almacena el nombre del congreso, se puede cambiar dependiendo de que congreso está activo-->
-                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-                </div>
-                <div class="offcanvas-body">
-                    <ul class="navbar-nav justify-content-end flex-grow-1 ms-auto">
-                        <li class="nav-item">
-                            <a class="nav-link active elementoNav" aria-current="page" href="#inicio">INICIO</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link elementoNav" href="#sobreElCongreso">SOBRE EL CONGRESO</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link elementoNav" href="#horarioConfencias">HORARIOS</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link elementoNav" href="#congresistas">CONFERENCISTAS</a>
-                        </li>
-                    </ul>
-
-                    <!-- Botón en el OFFCANVAS (ocupa 100%) -->
-                    <div class="d-grid gap-2 mt-3 d-lg-none">
-                        <a asp-controller="Access" asp-action="Login" class="btn botonInicio">
-                            Ingresar
-                        </a>
-                    </div>
-                </div>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active elementoNav" aria-current="page" href="#">INICIO</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link elementoNav" href="#">SOBRE EL CONGRESO</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link elementoNav" href="#">HORARIOS</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link elementoNav" href="#">CONFERENCISTAS</a>
+                    </li>
+                </ul>
+                <a asp-controller="Access" asp-action="Login" class="btn botonInicio">
+                    Ingresar
+                </a>
             </div>
-
-            <!-- Botón en el NAVBAR normal (desktop) -->
-            <a asp-controller="Access" asp-action="Login" class="btn botonInicio ms-lg-3 d-none d-lg-inline-block">
-                Ingresar
-            </a>
         </div>
     </nav>
-
 
     <!-- La imagen de fondo como tal-->
     <div class="position-absolute top-0 start-0 w-100 h-100 imagenFondo"></div>
@@ -134,7 +116,7 @@
 </div>
 
 <!--Sobre el Congreso-->
-<div id="sobreElCongreso" class="container p-5">
+<div class="container p-5">
     <div class="row">
         <div class="col-lg-6 text-center">
             <img class="imagenConfe img-fluid" src="/Imagenes/ImagenSenior.JPG" />
@@ -185,7 +167,7 @@
     int colorIndex = 0;
 }
 
-<div id="horarioConfencias" class="container mt-5">
+<div class="container mt-5">
     @foreach (var carreraAgrupada in Model.ExposicionCarreras)
     {
         string claseColor = clasesColor[colorIndex % clasesColor.Count];
@@ -250,11 +232,11 @@
 <!-- Apartado de los conferencistas, se le puede dar click a su imagen y se abre un modal con toda la información del conferencista -->
 <!-- Fotografía de los conferencista, con párrafos donde irán sus nombres y profesión -->
 
-<div id="congresistas" class="container mt-5">
+<div class="container mt-5">
     <div class="row">
         @foreach (var c in Model.Congresistas)
         {
-
+            
             var modalId = "modalConferencista_" + c.CodigoCongresistaNavigation.CodigoCongresista;
 
             <div class="col-md-6 col-lg-4 col-sm-12 text-center my-4">
@@ -293,7 +275,7 @@
                             <h1 class="modal-title fs-5" id="tituloModal_@c.CodigoCongresistaNavigation.CodigoCongresista">
                                 @c.CodigoCongresistaNavigation.CodigoAbreviaturaNavigation.Abreviatura1
                                 @c.CodigoCongresistaNavigation.NombresCongresista
-                            </h1>
+                                </h1>
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
                         <div class="modal-body">
@@ -328,3 +310,4 @@
         }
     </div>
 </div>
+
