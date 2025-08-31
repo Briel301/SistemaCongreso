@@ -4,11 +4,6 @@ using CongressSystem.Models;
 using CongressSystem.Services;
 using CongressSystem.Utils;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-
-using X.PagedList;
-using CongressSystem.ViewModels;
-using X.PagedList.Extensions;
 
 
 namespace CongressSystem.Controllers
@@ -17,13 +12,6 @@ namespace CongressSystem.Controllers
     [Authorize]
     public class CongressController : Controller
     {
-        private readonly CongressSystemContext _DBContext;
-
-        public CongressController(CongressSystemContext context)
-        {
-            _DBContext = context;
-        }
-
         [HttpGet]
         public IActionResult Conferencia(int? page)
         {
