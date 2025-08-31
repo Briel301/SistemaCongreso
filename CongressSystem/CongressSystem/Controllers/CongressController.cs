@@ -1,13 +1,20 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Authorization;
+
 using CongressSystem.Models;
-using CongressSystem.ViewModels;
-using X.PagedList;
+using CongressSystem.Services;
 using CongressSystem.Utils;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+
+using X.PagedList;
+using CongressSystem.ViewModels;
 using X.PagedList.Extensions;
+
 
 namespace CongressSystem.Controllers
 {
+
+    [Authorize]
     public class CongressController : Controller
     {
         private readonly CongressSystemContext _DBContext;
@@ -17,152 +24,13 @@ namespace CongressSystem.Controllers
             _DBContext = context;
         }
 
-        //EXPOSICION - CONFERENCIA
-        // index
         [HttpGet]
         public IActionResult Conferencia(int? page)
         {
-            int pageNumber = page ?? 1;
-            int pageSize = 5;
-
-            var exposiciones = _DBContext.Exposicions
-                .Include(e => e.IdCongresoNavigation)
-                .Include(e => e.CodigoCongresistaNavigation)
-                .OrderBy(e => e.NombreExposicion)
-                .ToPagedList(pageNumber, pageSize);
-
-            var vm = new ExposicionVM
-            {
-                ListaExposiciones = exposiciones,
-                oExposicion = new Exposicion()
-                {
-                    EstadoExposicion = true,
-                    FechaExposicion = DateTime.Now
-                },
-                ListaCongresos = _DBContext.Congresos.ToList(),
-                ListaCongresistas = _DBContext.Congresista.ToList(),
-                ListaCarreras = _DBContext.ExposicionCarreras.ToList()
-            };
-
-            return View("Conferencia", vm); 
+            return View();
         }
 
-        // create post
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public IActionResult Conferencia(ExposicionVM modelo)
-        {
-            try
-            {
-                var nuevaExposicion = new Exposicion
-                {
-                    IdCongreso = modelo.oExposicion.IdCongreso,
-                    CodigoCongresista = modelo.oExposicion.CodigoCongresista,
-                    NombreExposicion = modelo.oExposicion.NombreExposicion,
-                    FechaExposicion = modelo.oExposicion.FechaExposicion,
-                    SalaExposicion = modelo.oExposicion.SalaExposicion,
-                    EstadoExposicion = true
-                };
-
-                _DBContext.Exposicions.Add(nuevaExposicion);
-                _DBContext.SaveChanges();
-
-                AlertUtil.SetAlert(this, "Éxito", "Se ha agregado una nueva exposición", "success", timer: 20000);
-                return RedirectToAction(nameof(Conferencia));
-            }
-            catch (Exception ex)
-            {
-                AlertUtil.SetAlert(this, "Error", "Error al agregar la exposición: " + ex.Message, "error", timer: 20000);
-
-                modelo.ListaCongresos = _DBContext.Congresos.ToList();
-                modelo.ListaCongresistas = _DBContext.Congresista.ToList();
-                modelo.ListaCarreras = _DBContext.ExposicionCarreras.ToList();
-
-                return View("Conferencia", modelo); 
-            }
-        }
-
-        // edit post
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public IActionResult EditarExposicion(ExposicionVM modelo)
-        {
-            if (modelo?.oExposicion == null)
-            {
-                AlertUtil.SetAlert(this, "Error", "Datos inválidos para actualizar la exposición", "error");
-                return RedirectToAction(nameof(Conferencia));
-            }
-
-            try
-            {
-                var exposicion = _DBContext.Exposicions.Find(modelo.oExposicion.CodigoExposicion);
-                if (exposicion == null)
-                {
-                    AlertUtil.SetAlert(this, "Error", "No se encontró la exposición", "error");
-                    return RedirectToAction(nameof(Conferencia));
-                }
-
-                exposicion.IdCongreso = modelo.oExposicion.IdCongreso;
-                exposicion.CodigoCongresista = modelo.oExposicion.CodigoCongresista;
-                exposicion.NombreExposicion = modelo.oExposicion.NombreExposicion;
-                exposicion.FechaExposicion = modelo.oExposicion.FechaExposicion;
-                exposicion.SalaExposicion = modelo.oExposicion.SalaExposicion;
-                exposicion.EstadoExposicion = modelo.oExposicion.EstadoExposicion;
-
-                _DBContext.SaveChanges();
-
-                AlertUtil.SetAlert(this, "Éxito", "Exposición actualizada correctamente", "success");
-                return RedirectToAction(nameof(Conferencia));
-            }
-            catch (Exception ex)
-            {
-                AlertUtil.SetAlert(this, "Error", $"Error al actualizar la exposición: {ex.Message}", "error");
-
-                modelo.ListaExposiciones = _DBContext.Exposicions
-                    .Include(e => e.IdCongresoNavigation)
-                    .Include(e => e.CodigoCongresistaNavigation)
-                    .OrderBy(e => e.NombreExposicion)
-                    .ToPagedList(1, 5);
-
-                modelo.ListaCongresos = _DBContext.Congresos.ToList();
-                modelo.ListaCongresistas = _DBContext.Congresista.ToList();
-                modelo.ListaCarreras = _DBContext.ExposicionCarreras.ToList();
-
-                return View("Conferencia", modelo); 
-            }
-        }
-
-        // delete post
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public IActionResult EliminarExposicion(int id)
-        {
-            try
-            {
-                var exposicion = _DBContext.Exposicions.Find(id);
-                if (exposicion == null)
-                {
-                    AlertUtil.SetAlert(this, "Error", "No se encontró la exposición", "error");
-                    return RedirectToAction(nameof(Conferencia));
-                }
-
-                _DBContext.Exposicions.Remove(exposicion);
-                _DBContext.SaveChanges();
-
-                AlertUtil.SetAlert(this, "Éxito", "Exposición eliminada correctamente", "success");
-            }
-            catch (Exception ex)
-            {
-                AlertUtil.SetAlert(this, "Error", "Error al eliminar la exposición: " + ex.Message, "error");
-            }
-
-            return RedirectToAction(nameof(Conferencia));
-        }
-
-
-
-        //CONGRESO
-        // index get
+        //pendiente de vista -> evaluas si es necesario
         [HttpGet]
         public IActionResult Congreso(int? page)
         {
@@ -439,32 +307,16 @@ namespace CongressSystem.Controllers
             }
         }
 
-
-        //delete
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public IActionResult Eliminar(int id)
+        [HttpGet]
+        public IActionResult Ticket()
         {
-            try
-            {
-                var congresista = _DBContext.Congresista.Find(id);
-                if (congresista == null)
-                {
-                    AlertUtil.SetAlert(this, "Error", "No se encontró el congresista", "error");
-                    return RedirectToAction(nameof(Congresista));
-                }
+            return View();
+        }
 
-                _DBContext.Congresista.Remove(congresista);
-                _DBContext.SaveChanges();
-
-                AlertUtil.SetAlert(this, "Éxito", "Congresista eliminado correctamente", "success");
-            }
-            catch (Exception ex)
-            {
-                AlertUtil.SetAlert(this, "Error", "Error al eliminar el congresista: " + ex.Message, "error");
-            }
-
-            return RedirectToAction(nameof(Congresista));
+        [HttpGet]
+        public IActionResult Asistencia()
+        {
+            return View();
         }
 
     }
