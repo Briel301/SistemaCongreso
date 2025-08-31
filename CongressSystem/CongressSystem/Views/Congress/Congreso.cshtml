@@ -33,12 +33,15 @@
                         <th>Lugar</th>
                         <th>Ciclo</th>
                         <th>Logo</th>
-                        <th>Estado</th>
-                        <th>Acciones</th>
 
                         <th>Fecha Inicio</th>
                         <th>Fecha Fin</th>
                         <th>Detalle Fecha</th>
+
+                        <th>Estado</th>
+                        <th>Acciones</th>
+
+                        
 
                     </tr>
                 </thead>
@@ -160,7 +163,7 @@
                         </select>
                     </div>
                     <div class="mb-3">
-                        <label>Logo</label>
+                        <label>Logo(dejar nulo)</label>
                         <input type="file" class="form-control" name="LogoCongresoFile" />
                     </div>
 
@@ -169,30 +172,31 @@
                     <div class="mb-3">
                         <label>Fecha de Inicio</label>
                         <input type="date" class="form-control" name="oCongreso.FechaInicio" required />
-                        @* <input type="date" class="form-control" id="editFechaInicio" name="oCongreso.FechaInicio" required /> *@
 
                     </div>
                     <div class="mb-3">
                         <label>Fecha de Fin</label>
                         <input type="date" class="form-control" name="oCongreso.FechaFin" required />
-                        @* <input type="date" class="form-control" id="editFechaFin" name="oCongreso.FechaFin" required /> *@
 
                     </div>
                     <div class="mb-3">
                         <label>Detalle de Fecha</label>
                         <input type="text" class="form-control" name="oCongreso.DetalleFecha" required />
-                        @* <input type="text" class="form-control" id="editDetalleFecha" name="oCongreso.DetalleFecha" required /> *@
                     </div>
 
 
-
-                    <input type="hidden" name="oCongreso.EstadoCongreso" value="false" />
+                    <div class="mb-3">
+                        <label>Foto de Descripción (dejar nulo)</label>
+                        <input type="file" class="form-control" name="FotoDescripcionFile" />
+                    </div>
+                    
                     <input type="checkbox"
                            class="form-check-input"
                            id="chkEstado"
                            name="oCongreso.EstadoCongreso"
                            value="true"
                            checked />
+                    <input type="hidden" name="oCongreso.EstadoCongreso" value="false" />
                     <label class="form-check-label" for="chkEstado">Activo</label>
                 </div>
                 <div class="modal-footer">
@@ -252,19 +256,16 @@
                     @* cf *@
                     <div class="mb-3">
                         <label>Fecha de Inicio</label>
-                        @* <input type="date" class="form-control" name="oCongreso.FechaInicio" required /> *@
                         <input type="date" class="form-control" id="editFechaInicio" name="oCongreso.FechaInicio" required />
 
                     </div>
                     <div class="mb-3">
                         <label>Fecha de Fin</label>
-                        @* <input type="date" class="form-control" name="oCongreso.FechaFin" required /> *@
                         <input type="date" class="form-control" id="editFechaFin" name="oCongreso.FechaFin" required />
 
                     </div>
                     <div class="mb-3">
                         <label>Detalle de Fecha</label>
-                        @* <input type="text" class="form-control" name="oCongreso.DetalleFecha" required /> *@
                         <input type="text" class="form-control" id="editDetalleFecha" name="oCongreso.DetalleFecha" required />
                     </div>
 

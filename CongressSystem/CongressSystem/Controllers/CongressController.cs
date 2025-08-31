@@ -189,6 +189,8 @@ namespace CongressSystem.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult Congreso(CongresoVM modelo, IFormFile? LogoCongresoFile)
         {
+            ModelState.Remove("oCongreso.IdCicloNavigation");
+
             if (!ModelState.IsValid || modelo.oCongreso == null)
             {
                 AlertUtil.SetAlert(this, "Error", "Datos inválidos para crear el congreso.", "error");
@@ -227,11 +229,10 @@ namespace CongressSystem.Controllers
             }
         }
 
-
-        // edit post
+        //edit post
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult EditarCongreso(CongresoVM modelo, IFormFile? LogoCongresoFile)
+        public IActionResult EditarCongreso(CongresoVM modelo, IFormFile? LogoCongresoFile, IFormFile? FotoDescripcionFile)
         {
             if (modelo?.oCongreso == null)
             {
@@ -255,11 +256,22 @@ namespace CongressSystem.Controllers
                 congreso.IdCiclo = modelo.oCongreso.IdCiclo;
                 congreso.EstadoCongreso = modelo.oCongreso.EstadoCongreso;
 
+                congreso.FechaInicio = modelo.oCongreso.FechaInicio;
+                congreso.FechaFin = modelo.oCongreso.FechaFin;
+                congreso.DetalleFecha = modelo.oCongreso.DetalleFecha;
+
                 if (LogoCongresoFile != null && LogoCongresoFile.Length > 0)
                 {
                     using var ms = new MemoryStream();
                     LogoCongresoFile.CopyTo(ms);
                     congreso.LogoCongreso = ms.ToArray();
+                }
+
+                if (FotoDescripcionFile != null && FotoDescripcionFile.Length > 0)
+                {
+                    using var ms = new MemoryStream();
+                    FotoDescripcionFile.CopyTo(ms);
+                    congreso.FotoDescripcion = ms.ToArray();
                 }
 
                 _DBContext.SaveChanges();
@@ -270,11 +282,13 @@ namespace CongressSystem.Controllers
             catch (Exception ex)
             {
                 AlertUtil.SetAlert(this, "Error", $"Error al actualizar el congreso: {ex.Message}", "error");
+
                 modelo.ListaCongresos = _DBContext.Congresos
                     .Include(c => c.IdCicloNavigation)
                     .OrderBy(c => c.TituloCongreso)
                     .ToPagedList(1, 5);
                 modelo.ListaCiclos = _DBContext.Ciclos.ToList();
+
                 return View("Congreso", modelo);
             }
         }
@@ -415,7 +429,6 @@ namespace CongressSystem.Controllers
             {
                 AlertUtil.SetAlert(this, "Error", $"Error al actualizar el congresista: {ex.Message}", "error");
 
-                // recargando datos de la vista
                 modelo.listCongresistas = _DBContext.Congresista
                     .Include(c => c.CodigoAbreviaturaNavigation)
                     .OrderBy(c => c.NombresCongresista)
