@@ -4,11 +4,9 @@ using CongressSystem.ViewModels;
 using CongressSystem.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.CodeAnalysis.Elfie.Serialization;
 using Microsoft.EntityFrameworkCore;
 using X.PagedList.Extensions;
-using static CongressSystem.ViewModels.AsignacionCursoVM;
-
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace CongressSystem.Controllers
 {
@@ -24,10 +22,366 @@ namespace CongressSystem.Controllers
             _emailService = emailService;
         }
 
-        [HttpGet]
-        public IActionResult Administradores()
+        public IActionResult EditarPersona(ListasPersonasVM.editarPersona model, string vista, string personMenssege)
         {
-            return View();
+            try
+            {
+                if (ModelState.IsValid)
+                {
+                    var persona = _DBContext.Personas.FirstOrDefault(p => p.CodigoPersona == model.CodigoPersona);
+
+                    if (persona != null)
+                    {
+                        persona.NombresPersona = model.NombresPersona;
+                        persona.ApellidosPersona = model.ApellidosPersona;
+                        persona.CorreoPersona = model.CorreoPersona;
+
+                        _DBContext.Personas.Update(persona);
+                        _DBContext.SaveChanges();
+
+
+                        AlertUtil.SetAlert(this, "¡Éxito!", $"Se ha actualizado la información del {personMenssege}.", "success", true);
+                    }
+
+                    return RedirectToAction(vista);
+                }
+
+
+                var lista = _DBContext.Personas.Where(p => p.IdRol == 3).AsQueryable();
+
+                if (User.IsInRole("2"))
+                {
+                    lista = lista.Where(p => p.EstadoPersona);
+                }
+
+                var pagedList = lista.ToPagedList(1, 10);
+
+                var vm = new ListasPersonasVM.listaVM
+                {
+                    oPersonas = pagedList,
+                    edicion = model
+                };
+
+                return View(vista, vm);
+            }
+            catch (Exception ex)
+            {
+                AlertUtil.SetAlert(this, "¡Error!", $"Ocurrió un error: {ex.Message}", "error");
+                return RedirectToAction(vista);
+            }
+        }
+
+        public IActionResult CambioEstado(int? idPersona, string vista, string personMenssege)
+        {
+            try
+            {
+                if (!idPersona.HasValue)
+                    return RedirectToAction(vista);
+
+                var persona = _DBContext.Personas.FirstOrDefault(p => p.CodigoPersona == idPersona.Value);
+                if (persona == null)
+                {
+                    AlertUtil.SetAlert(this, "¡Error!", $"No se encontró el {personMenssege}.", "error", true);
+                    return RedirectToAction(vista);
+                }
+
+                // Alterna el estado
+                persona.EstadoPersona = !persona.EstadoPersona;
+                _DBContext.Update(persona);
+                _DBContext.SaveChanges();
+
+                // Mensaje según el nuevo estado
+                string mensaje = persona.EstadoPersona
+                    ? $"El {personMenssege} ha sido activado."
+                    : $"El {personMenssege} ha sido desactivado.";
+                AlertUtil.SetAlert(this, "¡Éxito!", mensaje, "success", true);
+            }
+            catch (Exception ex)
+            {
+                AlertUtil.SetAlert(this, "¡Error!", $"Ocurrió un error: {ex.Message}", "error");
+            }
+
+            return RedirectToAction(vista);
+        }
+
+        public IActionResult RestablecerPassword(int? idPersona, string vista, string personMenssege)
+        {
+            if (!idPersona.HasValue)
+                return RedirectToAction(vista);
+
+            var persona = _DBContext.Personas.FirstOrDefault(p => p.CodigoPersona == idPersona.Value);
+            if (persona == null)
+            {
+                AlertUtil.SetAlert(this, "¡Error!", $"No se encontró el {personMenssege}.", "error", true);
+                return RedirectToAction(vista);
+            }
+
+            try
+            {
+                // nueva contraseña
+                string password = PasswordUtil.generateRandomPassword();
+                string passwordHash = PasswordUtil.ConvertSHA3_512(password);
+
+                // Guarda el hash en la DB
+                persona.PasswordPersona = passwordHash;
+                _DBContext.SaveChanges();
+
+                // enviar correo
+                string path = Path.Combine(Directory.GetCurrentDirectory(), "EmailTemplates", "Credentials_Template.html");
+                string content = System.IO.File.ReadAllText(path);
+
+                string htmlBody = string.Format(content,
+                    persona.NombresPersona,
+                    persona.ApellidosPersona,
+                    persona.UsuarioPersona,
+                    password);
+
+                var emailDTO = new EmailDTO
+                {
+                    To = persona.CorreoPersona,
+                    Subject = "Restablecimiento de credenciales",
+                    Body = htmlBody
+                };
+
+                bool emailSent = _emailService.Enviar(emailDTO);
+
+                if (emailSent)
+                    AlertUtil.SetAlert(this, "¡Exito!", "Se han enviado sus credenciales al correo.", "success", true);
+                else
+                    AlertUtil.SetAlert(this, "¡Error!", "No se ha logrado enviarle sus credenciales.", "error", true);
+            }
+            catch (Exception ex)
+            {
+                AlertUtil.SetAlert(this, "¡Error!", $"Ocurrió un problema: {ex.Message}", "error", true);
+            }
+
+            return RedirectToAction(vista);
+        }
+
+        public IActionResult EliminarPersona(int? idPersona, string vista, string personMenssege)
+        {
+            try
+            {
+                if (!idPersona.HasValue)
+                    return RedirectToAction(vista);
+
+                var persona = _DBContext.Personas.FirstOrDefault(p => p.CodigoPersona == idPersona.Value);
+                if (persona == null)
+                {
+                    AlertUtil.SetAlert(this, "¡Error!", $"No se encontró el {personMenssege}.", "error", true);
+                    return RedirectToAction(vista);
+                }
+
+                // eliminar de de la BD
+                _DBContext.Personas.Remove(persona);
+                _DBContext.SaveChanges();
+
+                AlertUtil.SetAlert(this, "¡Éxito!", $"Se ha eliminado de forma definitiva el {personMenssege} de la Base de Datos.", "success", true);
+            }
+            catch (Microsoft.EntityFrameworkCore.DbUpdateException)
+            {   
+                AlertUtil.SetAlert(this, "¡Error!", $"No se puede eliminar el {personMenssege} porque está relacionado con otros registros.", "error", true);
+            }
+            catch (Exception ex)
+            {
+                AlertUtil.SetAlert(this, "¡Error!", $"Ocurrió un error: {ex.Message}", "error");
+            }
+
+            return RedirectToAction(vista);
+        }
+
+        [HttpGet]
+        public IActionResult Administradores(int? page, int? opcion, string busqueda, int? idAdmin)
+        {
+         
+            ViewBag.Roles = _DBContext.Rols.Where(r => r.IdRol < 3)
+                .Select(r => new SelectListItem { Value = r.IdRol.ToString(), Text = r.NombreRol })
+                .ToList();
+
+            int pageNumber = page ?? 1;
+            int pageSize = 10;
+
+            var lista = _DBContext.Personas.Include(p => p.IdRolNavigation)
+                        .Where(p => p.IdRol == 1 || p.IdRol == 2)
+                        .AsQueryable();
+
+            if (!string.IsNullOrEmpty(busqueda))
+            {
+                if (opcion == 1)
+                    lista = lista.Where(p => p.NombresPersona.Contains(busqueda));
+                else if (opcion == 2)
+                    lista = lista.Where(p => p.ApellidosPersona.Contains(busqueda));
+            }
+
+            var pagedList = lista.ToPagedList(pageNumber, pageSize);
+
+            AdminsVM.accionAdmin oAdmin = null;
+
+            if (idAdmin.HasValue)
+            {
+                if (idAdmin != 0)
+                {
+                    var admin = _DBContext.Personas.FirstOrDefault(p => p.CodigoPersona == idAdmin.Value);
+                    if (admin != null)
+                    {
+                        oAdmin = new AdminsVM.accionAdmin
+                        {
+                            CodigoAdmin = admin.CodigoPersona,
+                            NombresAdmin = admin.NombresPersona,
+                            ApellidosAdmin = admin.ApellidosPersona,
+                            CorreoAdmin = admin.CorreoPersona,
+                            IdRol = admin.IdRol
+                        };
+                    }
+                }
+                else
+                {
+                    oAdmin = new AdminsVM.accionAdmin(); 
+                }
+            }
+
+            var model = new AdminsVM.listaVM
+            {
+                oPersonas = pagedList,
+                accion = oAdmin
+            };
+
+            ViewBag.OpcionSeleccionada = opcion;
+            ViewBag.Busqueda = busqueda;
+
+            return View(model);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult AccionAdmin(AdminsVM.accionAdmin model)
+        {
+            if (!ModelState.IsValid)
+            {
+                // recragar lista de paginacion
+                var lista = _DBContext.Personas.Include(p => p.IdRolNavigation)
+                            .Where(p => p.IdRol == 1 || p.IdRol == 2);
+                var pagedList = lista.ToPagedList(1, 10);
+
+                var vm = new AdminsVM.listaVM
+                {
+                    oPersonas = pagedList,
+                    accion = model
+                };
+
+               ViewBag.Roles = _DBContext.Rols.Where(r => r.IdRol < 3)
+                    .Select(r => new SelectListItem { Value = r.IdRol.ToString(), Text = r.NombreRol })
+                    .ToList();
+
+
+                return View("Administradores", vm);
+            }
+
+            if (model.CodigoAdmin == 0)
+            {
+
+                try
+                {
+                    string password = PasswordUtil.generateRandomPassword();
+                    string passwordHash = PasswordUtil.ConvertSHA3_512(password);
+
+                    var nombres = (model.NombresAdmin ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                    var apellidos = (model.ApellidosAdmin ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries);
+
+                    string usuario = $"{nombres.FirstOrDefault() ?? ""}.{apellidos.FirstOrDefault() ?? ""}".ToLower();
+
+
+                    var nuevoAdmin = new Persona
+                    {
+                        IdRol = model.IdRol,
+                        CodigoTicket = 3,
+                        NombresPersona = model.NombresAdmin,
+                        ApellidosPersona = model.ApellidosAdmin,
+                        UsuarioPersona = usuario,
+                        PasswordPersona = passwordHash,
+                        CorreoPersona = model.CorreoAdmin,
+                        EstadoPersona = true,
+                    };
+                    _DBContext.Personas.Add(nuevoAdmin);
+                    _DBContext.SaveChanges();
+
+                    // enviar correo
+                    string path = Path.Combine(Directory.GetCurrentDirectory(), "EmailTemplates", "Credentials_Template.html");
+                    string content = System.IO.File.ReadAllText(path);
+
+                    string htmlBody = string.Format(content,
+                        nuevoAdmin.NombresPersona,
+                        nuevoAdmin.ApellidosPersona,
+                        nuevoAdmin.UsuarioPersona,
+                        password);
+
+                    var emailDTO = new EmailDTO
+                    {
+                        To = nuevoAdmin.CorreoPersona,
+                        Subject = "Envio de credenciales",
+                        Body = htmlBody
+                    };
+
+                    bool emailSent = _emailService.Enviar(emailDTO);
+
+                    if (emailSent)
+                        AlertUtil.SetAlert(this, "¡Exito!", "Se han enviado sus credenciales al correo.", "success", true);
+                    else
+                        AlertUtil.SetAlert(this, "¡Error!", "No se ha logrado enviarle sus credenciales.", "error", true);
+                }
+                catch (Exception ex)
+                {
+                    AlertUtil.SetAlert(this, "¡Error!", $"Ocurrió un error: {ex.Message}", "error");
+                }
+
+            }
+            else
+            {
+                try
+                {
+                    // editar administrador existente
+                    var admin = _DBContext.Personas.FirstOrDefault(p => p.CodigoPersona == model.CodigoAdmin);
+                    if (admin != null)
+                    {
+                        admin.NombresPersona = model.NombresAdmin;
+                        admin.ApellidosPersona = model.ApellidosAdmin;
+                        admin.CorreoPersona = model.CorreoAdmin;
+                        admin.IdRol = model.IdRol;
+
+                        _DBContext.Update(admin);
+                        _DBContext.SaveChanges();
+
+                        AlertUtil.SetAlert(this, "¡Exito!", "Se han editado el administrador.", "success", true);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    AlertUtil.SetAlert(this, "¡Error!", $"Ocurrió un error: {ex.Message}", "error");
+                }
+            }
+
+            return RedirectToAction("Administradores");
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult CambioEstadoAdmin(int? idAdmin)
+        {
+            return CambioEstado(idAdmin, "Administradores", "administrador");
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult RestablecerPasswordAdmin(int? idAdmin)
+        {
+            return RestablecerPassword(idAdmin, "Administradores", "administrador");
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult EliminarAdmin(int? idAdmin)
+        {
+            return EliminarPersona(idAdmin, "Administradores", "administrador");
         }
 
         [HttpGet]
@@ -38,7 +392,7 @@ namespace CongressSystem.Controllers
 
             var lista = _DBContext.Personas.Where(p => p.IdRol == 4).AsQueryable();
 
-            if(User.IsInRole("2"))
+            if (User.IsInRole("2"))
             {
                 lista = lista.Where(p => p.EstadoPersona);
             }
@@ -65,7 +419,7 @@ namespace CongressSystem.Controllers
                 {
                     alumnoEditar = new ListasPersonasVM.editarPersona
                     {
-                        CodigoPersona = alumno.CodigoPersona,                       
+                        CodigoPersona = alumno.CodigoPersona,
                         NombresPersona = alumno.NombresPersona,
                         ApellidosPersona = alumno.ApellidosPersona,
                         CorreoPersona = alumno.CorreoPersona
@@ -89,145 +443,29 @@ namespace CongressSystem.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult EditarAlumno(ListasPersonasVM.editarPersona model)
         {
-            try
-            {
-                if (ModelState.IsValid)
-                {
-                    var alumno = _DBContext.Personas.FirstOrDefault(p => p.CodigoPersona == model.CodigoPersona);
-
-                    if (alumno != null)
-                    {
-                        alumno.NombresPersona = model.NombresPersona;
-                        alumno.ApellidosPersona = model.ApellidosPersona;
-                        alumno.CorreoPersona = model.CorreoPersona;
-
-                        _DBContext.Update(alumno);
-                        _DBContext.SaveChanges();
-
-                       
-                        AlertUtil.SetAlert(this, "¡Éxito!", "Se ha actualizado la información del alumno.", "success", true);
-                    }
-
-                    return RedirectToAction("Alumnos");
-                }
-
-                
-                var lista = _DBContext.Personas.Where(p => p.IdRol == 4).AsQueryable();
-
-                if (User.IsInRole("2"))
-                {
-                    lista = lista.Where(p => p.EstadoPersona);
-                }
-
-                var pagedList = lista.ToPagedList(1, 10);
-
-                var vm = new ListasPersonasVM.listaVM
-                {
-                    oPersonas = pagedList,
-                    edicion = model
-                };
-
-                return View("Alumnos", vm);
-            }
-            catch (Exception ex)
-            {
-                AlertUtil.SetAlert(this, "¡Error!", $"Ocurrió un error: {ex.Message}", "error");
-                return RedirectToAction("Alumnos");
-            }
-        }
-
-
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public IActionResult RestablecerPassword(int? idPersona)
-        {
-            if (!idPersona.HasValue)
-                return RedirectToAction("Alumnos");
-
-            var alumno = _DBContext.Personas.FirstOrDefault(p => p.CodigoPersona == idPersona.Value);
-            if (alumno == null)
-            {
-                AlertUtil.SetAlert(this, "¡Error!", "No se encontró el alumno.", "error", true);
-                return RedirectToAction("Alumnos");
-            }
-
-            try
-            {
-                // Genera la nueva contraseña
-                string password = PasswordUtil.generateRandomPassword();
-                string passwordHash = PasswordUtil.ConvertSHA3_512(password);
-
-                // Guarda el hash en la BD (exactamente como en registro)
-                alumno.PasswordPersona = passwordHash;
-                _DBContext.SaveChanges();
-
-                // Envía la contraseña original por correo
-                string path = Path.Combine(Directory.GetCurrentDirectory(), "EmailTemplates", "Credentials_Template.html");
-                string content = System.IO.File.ReadAllText(path);
-
-                string htmlBody = string.Format(content,
-                    alumno.NombresPersona,
-                    alumno.ApellidosPersona,
-                    alumno.UsuarioPersona,
-                    password);
-
-                var emailDTO = new EmailDTO
-                {
-                    To = alumno.CorreoPersona,
-                    Subject = "Restablecimiento de credenciales",
-                    Body = htmlBody
-                };
-
-                bool emailSent = _emailService.Enviar(emailDTO);
-
-                if (emailSent)
-                    AlertUtil.SetAlert(this, "¡Exito!", "Se han enviado sus credenciales al correo.", "success", true);
-                else
-                    AlertUtil.SetAlert(this, "¡Error!", "No se ha logrado enviarle sus credenciales.", "error", true);
-            }
-            catch (Exception ex)
-            {
-                AlertUtil.SetAlert(this, "¡Error!", $"Ocurrió un problema: {ex.Message}", "error", true);
-            }
-
-            return RedirectToAction("Alumnos");
+            return EditarPersona(model, "Alumnos", "alumno");
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult CambiarEstadoPersona(int? idPersona)
+        public IActionResult RestablecerPasswordAlumno(int? idPersona)
         {
-            try
-            {
-                if (!idPersona.HasValue)
-                    return RedirectToAction("Alumnos");
-
-                var alumno = _DBContext.Personas.FirstOrDefault(p => p.CodigoPersona == idPersona.Value);
-                if (alumno == null)
-                {
-                    AlertUtil.SetAlert(this, "¡Error!", "No se encontró el alumno.", "error", true);
-                    return RedirectToAction("Alumnos");
-                }
-
-                // Alterna el estado
-                alumno.EstadoPersona = !alumno.EstadoPersona;
-                _DBContext.Update(alumno);
-                _DBContext.SaveChanges();
-
-                // Mensaje según el nuevo estado
-                string mensaje = alumno.EstadoPersona
-                    ? "El alumno ha sido activado."
-                    : "El alumno ha sido desactivado.";
-                AlertUtil.SetAlert(this, "¡Éxito!", mensaje, "success", true);
-            }
-            catch (Exception ex)
-            {
-                AlertUtil.SetAlert(this, "¡Error!", $"Ocurrió un error: {ex.Message}", "error");
-            }
-
-            return RedirectToAction("Alumnos");
+            return RestablecerPassword(idPersona, "Alumnos", "alumno");
         }
 
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult CambiarEstadoAlumno(int? idAlumno)
+        {
+            return CambioEstado(idAlumno, "Alumnos", "alumno");
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult EliminarAlumno(int? idAlumno)
+        {
+            return EliminarPersona(idAlumno, "Alumnos", "alumno");
+        }
 
         [HttpGet]
         public IActionResult Catedratico(int? page, int? opcion, string busqueda, int? idEditar)
@@ -242,10 +480,9 @@ namespace CongressSystem.Controllers
                 lista = lista.Where(p => p.EstadoPersona);
             }
 
-
             if (!string.IsNullOrEmpty(busqueda))
             {
-                 if (opcion == 1)
+                if (opcion == 1)
                     lista = lista.Where(p => p.NombresPersona.Contains(busqueda));
                 else if (opcion == 2)
                     lista = lista.Where(p => p.UsuarioPersona.Contains(busqueda));
@@ -286,135 +523,28 @@ namespace CongressSystem.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult EditarCatedratico(ListasPersonasVM.editarPersona model)
         {
-            try
-            {
-                if (ModelState.IsValid)
-                {
-                    var catedratico = _DBContext.Personas.FirstOrDefault(p => p.CodigoPersona == model.CodigoPersona);
-
-                    if (catedratico != null)
-                    {
-                        catedratico.NombresPersona = model.NombresPersona;
-                        catedratico.ApellidosPersona = model.ApellidosPersona;
-                        catedratico.CorreoPersona = model.CorreoPersona;
-
-                        _DBContext.Update(catedratico);
-                        _DBContext.SaveChanges();
-
-
-                        AlertUtil.SetAlert(this, "¡Éxito!", "Se ha actualizado la información del catedrático.", "success", true);
-                    }
-
-                    return RedirectToAction("Catedratico");
-                }
-
-
-                var lista = _DBContext.Personas.Where(p => p.IdRol == 3).AsQueryable();
-
-                if (User.IsInRole("2"))
-                {
-                    lista = lista.Where(p => p.EstadoPersona);
-                }
-
-                var pagedList = lista.ToPagedList(1, 10);
-
-                var vm = new ListasPersonasVM.listaVM
-                {
-                    oPersonas = pagedList,
-                    edicion = model
-                };
-
-                return View("Catedratico", vm);
-            }
-            catch (Exception ex)
-            {
-                AlertUtil.SetAlert(this, "¡Error!", $"Ocurrió un error: {ex.Message}", "error");
-                return RedirectToAction("Catedratico");
-            }
+            return EditarPersona(model, "Catedratico", "catedrático");
         }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult CambiarEstadoCate(int? idCatedratico)
+        {
+            return CambioEstado(idCatedratico, "Catedratico", "catedrático");
+        }     
 
         [HttpPost]
         [ValidateAntiForgeryToken]
         public IActionResult RestablecerPasswordCate(int? idPersona)
         {
-            if (!idPersona.HasValue)
-                return RedirectToAction("Catedratico");
-
-            var catedratico = _DBContext.Personas.FirstOrDefault(p => p.CodigoPersona == idPersona.Value);
-            if (catedratico == null)
-            {
-                AlertUtil.SetAlert(this, "¡Error!", "No se encontró el catedrático.", "error", true);
-                return RedirectToAction("Catedratico");
-            }
-
-            string password = PasswordUtil.generateRandomPassword();
-            catedratico.PasswordPersona = PasswordUtil.ConvertSHA3_512(password);
-            _DBContext.Update(catedratico);
-            _DBContext.SaveChanges();
-
-            try
-            {
-                string path = Path.Combine(Directory.GetCurrentDirectory(), "EmailTemplates", "Credentials_Template.html");
-                string content = System.IO.File.ReadAllText(path);
-
-                string htmlBody = string.Format(content, catedratico.NombresPersona, catedratico.ApellidosPersona, catedratico.UsuarioPersona, password);
-
-                var emailDTO = new EmailDTO
-                {
-                    To = catedratico.CorreoPersona,
-                    Subject = "Restablecimiento de credenciales",
-                    Body = htmlBody
-                };
-
-                bool emailSent = _emailService.Enviar(emailDTO);
-
-                if (emailSent)
-                    AlertUtil.SetAlert(this, "¡Exito!", "Se han enviado las credenciales al correo.", "success", true);
-                else
-                    AlertUtil.SetAlert(this, "¡Error!", "No se ha logrado enviarle sus credenciales.", "error", true);
-            }
-            catch
-            {
-                AlertUtil.SetAlert(this, "¡Error!", "Ocurrió un problema al generar el correo.", "error", true);
-            }
-
-            return RedirectToAction("Catedratico");
+            return RestablecerPassword(idPersona, "Catedratico", "catedrático");
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult CambiarEstadoCate(int? idPersona)
+        public IActionResult EliminarCate(int? idCatedratico)
         {
-            try
-            {
-                if (!idPersona.HasValue)
-                    return RedirectToAction("Catedratico");
-
-                var catedratico = _DBContext.Personas.FirstOrDefault(p => p.CodigoPersona == idPersona.Value);
-                if (catedratico == null)
-                {
-                    AlertUtil.SetAlert(this, "¡Error!", "No se encontró el catedrático.", "error", true);
-                    return RedirectToAction("Catedratico");
-                }
-
-                // Alterna el estado
-                catedratico.EstadoPersona = !catedratico.EstadoPersona;
-                _DBContext.Update(catedratico);
-                _DBContext.SaveChanges();
-
-                // Mensaje según el nuevo estado
-                string mensaje = catedratico.EstadoPersona
-                    ? "El catedrático ha sido activado."
-                    : "El catedrático ha sido desactivado.";
-                AlertUtil.SetAlert(this, "¡Éxito!", mensaje, "success", true);
-            }
-            catch (Exception ex)
-            {
-                AlertUtil.SetAlert(this, "¡Error!", $"Ocurrió un error: {ex.Message}", "error");
-            }
-
-            return RedirectToAction("Catedratico");
+            return EliminarPersona(idCatedratico, "Catedratico", "catedrático");
         }
-
     }
 }

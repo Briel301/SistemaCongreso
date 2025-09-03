@@ -107,7 +107,7 @@
 
                     @if (cate.EstadoPersona)
                     {
-                        <form asp-controller="Person" asp-action="CambiarEstadoCate" asp-route-idPersona="@cate.CodigoPersona" id="ConfirmDelet-@cate.CodigoPersona" method="post" style="display:inline;">
+                        <form asp-controller="Person" asp-action="CambiarEstadoCate" asp-route-idCatedratico="@cate.CodigoPersona" id="ConfirmDelet-@cate.CodigoPersona" method="post" style="display:inline;">
                             @Html.AntiForgeryToken()
                             <button type="submit">Eliminar</button>
                         </form>
@@ -115,9 +115,17 @@
 
                     @if (User.IsInRole("1") && !cate.EstadoPersona)
                     {
-                        <form asp-controller="Person" asp-action="CambiarEstadoCate" asp-route-idPersona="@cate.CodigoPersona" id="ConfirmAct-@cate.CodigoPersona" method="post" style="display:inline;">
+                        <form asp-controller="Person" asp-action="CambiarEstadoCate" asp-route-idCatedratico="@cate.CodigoPersona" id="ConfirmAct-@cate.CodigoPersona" method="post" style="display:inline;">
                             @Html.AntiForgeryToken()
                             <button type="submit">Activar</button>
+                        </form>
+                    }
+
+                    @if (User.IsInRole("1"))
+                    {
+                        <form asp-controller="Person" asp-action="EliminarCate" asp-route-idCatedratico="@cate.CodigoPersona" id="ConfirmDelet-@cate.CodigoPersona" method="post" style="display:inline;">
+                            @Html.AntiForgeryToken()
+                            <button type="submit">Eliminación Permanente</button>
                         </form>
                     }
                 </td>

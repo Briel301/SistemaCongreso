@@ -182,6 +182,10 @@ namespace CongressSystem.Controllers
                     AlertUtil.SetAlert(this, "¡Aviso!", "El ticket no existe o ya fue eliminado.", "warning");
                 }
             }
+            catch (Microsoft.EntityFrameworkCore.DbUpdateException)
+            {
+                AlertUtil.SetAlert(this, "¡Error!", $"No se puede eliminar el ticket porque está relacionado con otros registros.", "error", true);
+            }
             catch (Exception ex)
             {
                 AlertUtil.SetAlert(this, "¡Error!", $"Ocurrió un error: {ex.Message}", "error");
@@ -239,8 +243,6 @@ namespace CongressSystem.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> RealizarAsistencia(int idPersona)
         {
-
-
             try
             {
                 var congreso = await _DBContext.Congresos
@@ -251,13 +253,15 @@ namespace CongressSystem.Controllers
                 if (congreso == null)
                     return RedirectToAction("Asistencia", "Congress");
 
-                var fechaActual = DateTime.Today;
+                var today = DateTime.Today;
+                var tomorrow = today.AddDays(1);
 
                 var asistencias = await _DBContext.Asistencia
                     .Where(a => a.CodigoPersona == idPersona
                         && a.EstadoAsistencia == false
                         && a.CodigoExpoCarreraNavigation.CodigoExposicionNavigation.IdCongreso == congreso.IdCongreso
-                        && a.CodigoExpoCarreraNavigation.CodigoExposicionNavigation.FechaExposicion == fechaActual
+                        && (a.CodigoExpoCarreraNavigation.CodigoExposicionNavigation.FechaExposicion >= today 
+                        && a.CodigoExpoCarreraNavigation.CodigoExposicionNavigation.FechaExposicion < tomorrow)
                         && a.CodigoExpoCarreraNavigation.CodigoExposicionNavigation.IdCongresoNavigation.EstadoCongreso == true)
                     .ToListAsync();
 
