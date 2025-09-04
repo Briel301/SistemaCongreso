@@ -3,84 +3,95 @@
 @model CongressSystem.ViewModels.ExposicionVM
 
 @{
-    ViewData["Title"] = "Exposición";
+    ViewData["Title"] = "Exposicion";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<div class="container my-4">
-    <div class="row">
-        <div class="col-12 text-center">
-            <div class="p-5 rounded shadow" style="background-color: #3d405b; color: white;">
-                <h1 class="h3 fw-bold mb-1">Registro de Exposiciones</h1>
-                <button class="btn btn-success mt-3" data-bs-toggle="modal" data-bs-target="#crearModal">
-                    + Nueva Exposición
-                </button>
-            </div>
-        </div>
+@if (TempData["AlertTitle"] != null)
+{
+    @await Html.PartialAsync("_SweetAlert")
+}
+
+<div class="col-12 text-center">
+    <div class="p-2 p-md-5 rounded shadow" style="background-color: #3d405b; color: white;">
+        <h1 class="h3 fw-bold mb-1">Registro de Exposiciones</h1>
+        <button class="btn btn-warning mt-3" data-bs-toggle="modal" data-bs-target="#exposicionModal" onclick="showCreateModal()">
+            + Nueva Exposición
+        </button>
     </div>
+</div>
 
     <div class="row mt-4">
         <div class="col-12">
             <h2 class="h4">Listado de Exposiciones</h2>
-
-            <table class="table table-striped table-hover shadow-sm rounded">
-                <thead class="table-dark">
-                    <tr>
-                        <th>ID</th>
-                        <th>Nombre</th>
-                        <th>Congreso</th>
-                        <th>Congresista</th>
-                        <th>Fecha</th>
-                        <th>Sala</th>
-                        <th>Estado</th>
-                        <th>Acciones</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @if (Model?.ListaExposiciones != null && Model.ListaExposiciones.Any())
-                    {
-                        foreach (var item in Model.ListaExposiciones)
-                        {
-                            <tr>
-                                <td>@item.CodigoExposicion</td>
-                                <td>@item.NombreExposicion</td>
-                                <td>@item.IdCongresoNavigation?.TituloCongreso</td>
-                                <td>@item.CodigoCongresistaNavigation?.NombresCongresista</td>
-                                <td>@item.FechaExposicion.ToString("dd/MM/yyyy")</td>
-                                <td>@item.SalaExposicion</td>
-                                <td>@(item.EstadoExposicion ? "Activa" : "Inactiva")</td>
-                                <td>
-                                    <button class="btn btn-primary btn-sm"
-                                            data-bs-toggle="modal"
-                                            data-bs-target="#editarModal"
-                                            data-id="@item.CodigoExposicion"
-                                            data-nombre="@item.NombreExposicion"
-                                            data-congreso="@item.IdCongreso"
-                                            data-congresista="@item.CodigoCongresista"
-                                            data-fecha="@item.FechaExposicion.ToString("yyyy-MM-dd")"
-                                            data-sala="@item.SalaExposicion"
-                                            data-estado="@item.EstadoExposicion.ToString().ToLower()">
-                                        Editar
-                                    </button>
-
-                                    <form method="post" asp-action="EliminarExposicion" asp-route-id="@item.CodigoExposicion" style="display:inline;">
-                                        <button class="btn btn-danger btn-sm" type="submit">Eliminar</button>
-                                    </form>
-                                </td>
-                            </tr>
-                        }
-                    }
-                    else
-                    {
-                        <tr>
-                            <td colspan="8" class="text-center text-muted">
-                                No hay exposiciones registradas.
-                            </td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
         </div>
+
+        @if (Model?.ListaExposiciones != null && Model.ListaExposiciones.Any())
+        {
+            foreach (var item in Model.ListaExposiciones)
+            {
+                <div class="col-12 col-md-6 col-lg-4 mb-4">
+                    <div class="card h-100 shadow-sm rounded-3">
+                        <div class="card-body">
+                            <h5 class="card-title">@item.NombreExposicion</h5>
+                            <h6 class="card-subtitle mb-2 text-muted">ID: @item.CodigoExposicion</h6>
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item"><strong>Congreso:</strong> @item.IdCongresoNavigation?.TituloCongreso</li>
+                                <li class="list-group-item"><strong>Congresista:</strong> @item.CodigoCongresistaNavigation?.NombresCongresista</li>
+                                <li class="list-group-item"><strong>Fecha:</strong> @item.FechaExposicion.ToString("dd/MM/yyyy")</li>
+                                <li class="list-group-item"><strong>Sala:</strong> @item.SalaExposicion</li>
+                                <li class="list-group-item">
+                                    <div class="row g-0 align-items-center">
+                                        <div class="col-auto">
+                                            <strong>Estado:</strong>
+                                        </div>
+                                        <div class="col">
+                                            <div class="text-end">
+                                                @if (item.EstadoExposicion)
+                                                {
+                                                    <span class="badge rounded-pill bg-success">Activa</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge rounded-pill bg-secondary">Inactiva</span>
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="card-footer d-flex justify-content-end">
+                            <button class="btn btn-primary btn-sm me-2"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#exposicionModal"
+                                    data-id="@item.CodigoExposicion"
+                                    data-nombre="@item.NombreExposicion"
+                                    data-congreso="@item.IdCongreso"
+                                    data-congresista="@item.CodigoCongresista"
+                                    data-fecha="@item.FechaExposicion.ToString("yyyy-MM-dd")"
+                                    data-sala="@item.SalaExposicion"
+                                    data-estado="@item.EstadoExposicion.ToString().ToLower()"
+                                    onclick="showEditModal(this)">
+                                <i class="bi bi-pencil-square"></i>
+                            </button>
+                            <form id="form-eliminar-@item.CodigoExposicion" method="post" asp-action="EliminarExposicion" asp-route-id="@item.CodigoExposicion" style="display:inline;">
+                                @Html.AntiForgeryToken()
+                                <button class="btn btn-danger btn-sm" type="button" onclick="confirmarEliminacion('@item.CodigoExposicion')">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12 text-center text-muted">
+                <p>No hay exposiciones registradas.</p>
+            </div>
+        }
     </div>
 </div>
 
@@ -97,25 +108,24 @@
             )
 </div>
 
-<!-- modal create -->
-<div class="modal fade" id="crearModal" tabindex="-1" aria-hidden="true">
+<div class="modal fade" id="exposicionModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-            <form asp-action="Conferencia" method="post">
+            <form id="exposicionForm" method="post" asp-action="">
+                @Html.AntiForgeryToken()
                 <div class="modal-header">
-                    <h5 class="modal-title">Nueva Exposición</h5>
+                    <h5 class="modal-title" id="modalTitle"></h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">
-
+                    <input type="hidden" id="exposicionId" name="oExposicion.CodigoExposicion" />
                     <div class="mb-3">
                         <label>Nombre</label>
-                        <input type="text" class="form-control" name="oExposicion.NombreExposicion" required />
+                        <input type="text" class="form-control" id="nombreExposicion" name="oExposicion.NombreExposicion" required />
                     </div>
-
                     <div class="mb-3">
                         <label>Congreso</label>
-                        <select class="form-select" name="oExposicion.IdCongreso" required>
+                        <select class="form-select" id="idCongreso" name="oExposicion.IdCongreso" required>
                             <option value="">-- Seleccionar Congreso --</option>
                             @foreach (var c in Model.ListaCongresos)
                             {
@@ -123,10 +133,9 @@
                             }
                         </select>
                     </div>
-
                     <div class="mb-3">
                         <label>Congresista</label>
-                        <select class="form-select" name="oExposicion.CodigoCongresista" required>
+                        <select class="form-select" id="codigoCongresista" name="oExposicion.CodigoCongresista" required>
                             <option value="">-- Seleccionar Congresista --</option>
                             @foreach (var cg in Model.ListaCongresistas)
                             {
@@ -134,94 +143,23 @@
                             }
                         </select>
                     </div>
-
                     <div class="mb-3">
                         <label>Fecha</label>
-                        <input type="date" class="form-control" name="oExposicion.FechaExposicion" value="@Model.oExposicion.FechaExposicion.ToString("yyyy-MM-dd")" required />
+                        <input type="date" class="form-control" id="fechaExposicion" name="oExposicion.FechaExposicion" required />
                     </div>
-
                     <div class="mb-3">
                         <label>Sala</label>
-                        <input type="text" class="form-control" name="oExposicion.SalaExposicion" required />
+                        <input type="text" class="form-control" id="salaExposicion" name="oExposicion.SalaExposicion" required />
                     </div>
-
                     <div class="form-check mb-3">
+                        <input type="checkbox" class="form-check-input" id="estadoExposicionCheckbox" name="oExposicion.EstadoExposicion" value="true" />
+                        <label class="form-check-label" for="estadoExposicionCheckbox">Activa</label>
+                        @* el hidden debe ir despues para no sobreescribir *@
                         <input type="hidden" name="oExposicion.EstadoExposicion" value="false" />
-                        <input type="checkbox" class="form-check-input" id="chkEstado" name="oExposicion.EstadoExposicion" value="true" @(Model.oExposicion.EstadoExposicion ? "checked" : "") />
-                        <label class="form-check-label" for="chkEstado">Activa</label>
                     </div>
-
                 </div>
                 <div class="modal-footer">
-                    <button type="submit" class="btn btn-success">Guardar</button>
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
-
-<!-- modal edit -->
-<div class="modal fade" id="editarModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <form id="editarForm" method="post" asp-action="EditarExposicion">
-                @Html.AntiForgeryToken()
-
-                <div class="modal-header">
-                    <h5 class="modal-title">Editar Exposición</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-
-                <div class="modal-body">
-                    <input type="hidden" id="editId" name="oExposicion.CodigoExposicion" />
-
-                    <div class="mb-3">
-                        <label>Nombre</label>
-                        <input type="text" class="form-control" id="editNombre" name="oExposicion.NombreExposicion" required />
-                    </div>
-
-                    <div class="mb-3">
-                        <label>Congreso</label>
-                        <select class="form-select" id="editCongreso" name="oExposicion.IdCongreso" required>
-                            <option value="">-- Seleccione --</option>
-                            @foreach (var c in Model.ListaCongresos)
-                            {
-                                <option value="@c.IdCongreso">@c.TituloCongreso</option>
-                            }
-                        </select>
-                    </div>
-
-                    <div class="mb-3">
-                        <label>Congresista</label>
-                        <select class="form-select" id="editCongresista" name="oExposicion.CodigoCongresista" required>
-                            <option value="">-- Seleccione --</option>
-                            @foreach (var cg in Model.ListaCongresistas)
-                            {
-                                <option value="@cg.CodigoCongresista">@cg.NombresCongresista</option>
-                            }
-                        </select>
-                    </div>
-
-                    <div class="mb-3">
-                        <label>Fecha</label>
-                        <input type="date" class="form-control" id="editFecha" name="oExposicion.FechaExposicion" required />
-                    </div>
-
-                    <div class="mb-3">
-                        <label>Sala</label>
-                        <input type="text" class="form-control" id="editSala" name="oExposicion.SalaExposicion" required />
-                    </div>
-
-                    <div class="form-check mb-3">
-                        <input class="form-check-input" type="checkbox" id="editEstadoCheckbox" name="oExposicion.EstadoExposicion" value="true" />
-                        <label class="form-check-label" for="editEstadoCheckbox">Activa</label>
-                        <input type="hidden" id="editEstadoHidden" name="oExposicion.EstadoExposicion" value="false" />
-                    </div>
-                </div>
-
-                <div class="modal-footer">
-                    <button type="submit" class="btn btn-primary">Actualizar</button>
+                    <button type="submit" class="btn btn-success" id="submitBtn"></button>
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
                 </div>
             </form>
@@ -230,21 +168,69 @@
 </div>
 
 @section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
-        var editarModal = document.getElementById('editarModal');
-        editarModal.addEventListener('show.bs.modal', function (event) {
-            var button = event.relatedTarget;
+        const form = document.getElementById('exposicionForm');
+        const modalTitle = document.getElementById('modalTitle');
+        const submitBtn = document.getElementById('submitBtn');
 
-            document.getElementById('editId').value = button.getAttribute('data-id');
-            document.getElementById('editNombre').value = button.getAttribute('data-nombre');
-            document.getElementById('editCongreso').value = button.getAttribute('data-congreso');
-            document.getElementById('editCongresista').value = button.getAttribute('data-congresista');
-            document.getElementById('editFecha').value = button.getAttribute('data-fecha');
-            document.getElementById('editSala').value = button.getAttribute('data-sala');
+        const exposicionId = document.getElementById('exposicionId');
+        const nombreExposicion = document.getElementById('nombreExposicion');
+        const idCongreso = document.getElementById('idCongreso');
+        const codigoCongresista = document.getElementById('codigoCongresista');
+        const fechaExposicion = document.getElementById('fechaExposicion');
+        const salaExposicion = document.getElementById('salaExposicion');
+        const estadoExposicionCheckbox = document.getElementById('estadoExposicionCheckbox');
 
-            var estadoStr = button.getAttribute('data-estado');
-            var chk = document.getElementById('editEstadoCheckbox');
-            chk.checked = (estadoStr === 'true');
-        });
+        function showCreateModal() {
+            modalTitle.textContent = 'Nueva Exposición';
+            submitBtn.textContent = 'Guardar';
+            submitBtn.classList.remove('btn-primary');
+            submitBtn.classList.add('btn-success');
+            form.action = '@Url.Action("Conferencia")';
+            exposicionId.value = '';
+            form.reset();
+        }
+
+        function showEditModal(button) {
+            modalTitle.textContent = 'Editar Exposición';
+            submitBtn.textContent = 'Actualizar';
+            submitBtn.classList.remove('btn-success');
+            submitBtn.classList.add('btn-primary');
+            form.action = '@Url.Action("EditarExposicion")';
+
+            const id = button.getAttribute('data-id');
+            const nombre = button.getAttribute('data-nombre');
+            const congreso = button.getAttribute('data-congreso');
+            const congresista = button.getAttribute('data-congresista');
+            const fecha = button.getAttribute('data-fecha');
+            const sala = button.getAttribute('data-sala');
+            const estado = button.getAttribute('data-estado') === 'true';
+
+            exposicionId.value = id;
+            nombreExposicion.value = nombre;
+            idCongreso.value = congreso;
+            codigoCongresista.value = congresista;
+            fechaExposicion.value = fecha;
+            salaExposicion.value = sala;
+            estadoExposicionCheckbox.checked = estado;
+        }
+
+        function confirmarEliminacion(id) {
+            Swal.fire({
+                title: '¿Estás seguro?',
+                text: "No podrás revertir esto.",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Sí, eliminar',
+                cancelButtonText: 'Cancelar'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    document.getElementById('form-eliminar-' + id).submit();
+                }
+            });
+        }
     </script>
 }
