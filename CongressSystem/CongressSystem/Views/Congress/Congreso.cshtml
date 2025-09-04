@@ -7,11 +7,15 @@
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-@* MJBR *@
+@if (TempData["AlertTitle"] != null)
+{
+    @await Html.PartialAsync("_SweetAlert")
+}
+
 <div class="container my-4">
     <div class="row">
         <div class="col-12 text-center">
-            <div class="p-5 rounded shadow" style="background-color: #3d405b; color: white;">
+            <div class="p-2 p-md-5 rounded shadow" style="background-color: #3d405b; color: white;">
                 <h1 class="h3 fw-bold mb-1">Registro de Congresos</h1>
                 <button class="btn btn-success mt-3" data-bs-toggle="modal" data-bs-target="#crearModal">
                     + Nuevo Congreso
@@ -23,92 +27,116 @@
     <div class="row mt-4">
         <div class="col-12">
             <h2 class="h4">Listado de Congresos</h2>
-            <table class="table table-striped table-hover shadow-sm rounded">
-                <thead class="table-dark">
-                    <tr>
-                        <th>ID</th>
-                        <th>Título</th>
-                        <th>Subtítulo</th>
-                        <th>Descripción</th>
-                        <th>Lugar</th>
-                        <th>Ciclo</th>
-                        <th>Logo</th>
+            <div class="table-responsive">
+                <table class="table table-striped table-hover shadow-sm rounded">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Título</th>
+                            <th>Subtítulo</th>
+                            <th>Descripción</th>
+                            <th>Lugar</th>
+                            <th>Ciclo</th>
+                            <th>Logo</th>
+                            <th>Foto Descripción</th>
+                            <th>Fecha Inicio</th>
+                            <th>Fecha Fin</th>
+                            <th>Detalle Fecha</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model?.ListaCongresos != null && Model.ListaCongresos.Any())
+                        {
+                            foreach (var item in Model.ListaCongresos)
+                            {
+                                <tr>
+                                    <td>@item.IdCongreso</td>
+                                    <td>@item.TituloCongreso</td>
 
-                        <th>Fecha Inicio</th>
-                        <th>Fecha Fin</th>
-                        <th>Detalle Fecha</th>
+                                            <td>@item.SubtituloCongreso</td>
+                                                    <td>@item.DescripcionCongreso</td>
 
-                        <th>Estado</th>
-                        <th>Acciones</th>
+                                    <td>@item.LugarCongreso</td>
+                                    <td>@item.IdCicloNavigation?.NombreCiclo</td>
+                                    <td>
+                                        @if (item.LogoCongreso != null && item.LogoCongreso.Length > 0)
+                                        {
+                                            <img src="data:image/png;base64,@Convert.ToBase64String(item.LogoCongreso)" alt="Logo" style="width:50px; height:50px; object-fit:cover;" />
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">No hay logo</span>
+                                        }
+                                    </td>
 
-                        
+                                            <td>
+                                        @if (item.FotoDescripcion != null && item.FotoDescripcion.Length > 0)
+                                        {
+                                                        <img src="data:image/png;base64,@Convert.ToBase64String(item.FotoDescripcion)" alt="Foto Descripción" style="width:50px; height:50px; object-fit:cover;" />
+                                        }
+                                        else
+                                        {
+                                                        <span class="text-muted">No hay foto</span>
+                                        }
+                                            </td>
 
-                    </tr>
-                </thead>
-                <tbody>
-                    @if (Model?.ListaCongresos != null && Model.ListaCongresos.Any())
-                    {
-                        foreach (var item in Model.ListaCongresos)
+                                            <td>@item.FechaInicio.ToString("yyyy-MM-dd")</td>
+                                                    <td>@item.FechaFin.ToString("yyyy-MM-dd")</td>
+                                                    <td>@item.DetalleFecha</td>
+
+
+                                    <td>
+                                        @if (item.EstadoCongreso)
+                                        {
+                                            <span class="badge rounded-pill bg-success">Activo</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge rounded-pill bg-secondary">Inactivo</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <div class="d-flex">
+                                            <button class="btn btn-primary btn-sm me-2"
+                                                    data-bs-toggle="modal"
+                                                    data-bs-target="#editarModal"
+                                                    data-id="@item.IdCongreso"
+                                                    data-titulo="@item.TituloCongreso"
+                                                    data-subtitulo="@item.SubtituloCongreso"
+                                                    data-descripcion="@item.DescripcionCongreso"
+                                                    data-lugar="@item.LugarCongreso"
+                                                    data-ciclo="@item.IdCiclo"
+                                                    data-fechainicio="@item.FechaInicio.ToString("yyyy-MM-dd")"
+                                                    data-fechafin="@item.FechaFin.ToString("yyyy-MM-dd")"
+                                                    data-detallefecha="@item.DetalleFecha"
+                                                    data-estado="@item.EstadoCongreso.ToString().ToLower()">
+                                                <i class="bi bi-pencil-square"></i>
+                                            </button>
+
+                                            <form id="form-eliminar-@item.IdCongreso" method="post" asp-action="EliminarCongreso" asp-route-id="@item.IdCongreso" style="display:inline;">
+                                                @Html.AntiForgeryToken()
+                                                <button class="btn btn-danger btn-sm" type="button" onclick="confirmarEliminacion('@item.IdCongreso')">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
                         {
                             <tr>
-                                <td>@item.IdCongreso</td>
-                                <td>@item.TituloCongreso</td>
-                                <td>@item.SubtituloCongreso</td>
-                                <td>@item.DescripcionCongreso</td>
-                                <td>@item.LugarCongreso</td>
-                                <td>@item.IdCicloNavigation?.NombreCiclo</td>
-                                <td>
-                                    @if (item.LogoCongreso != null)
-                                    {
-                                        <img src="data:image/png;base64,@Convert.ToBase64String(item.LogoCongreso)" alt="Logo" style="width:50px; height:50px; object-fit:cover;" />
-                                    }
-                                    else
-                                    {
-                                        <span class="text-muted">No hay logo</span>
-                                    }
-                                </td>
-
-                                @* nn *@
-                                <td>@item.FechaInicio.ToString("yyyy-MM-dd")</td>
-                                <td>@item.FechaFin.ToString("yyyy-MM-dd")</td>
-                                <td>@item.DetalleFecha</td>
-                                @* nn *@
-
-                                <td>@(item.EstadoCongreso ? "Activo" : "Inactivo")</td>
-                                <td>
-                                    <button class="btn btn-primary btn-sm"
-                                            data-bs-toggle="modal"
-                                            data-bs-target="#editarModal"
-                                            data-id="@item.IdCongreso"
-                                            data-titulo="@item.TituloCongreso"
-                                            data-subtitulo="@item.SubtituloCongreso"
-                                            data-descripcion="@item.DescripcionCongreso"
-                                            data-lugar="@item.LugarCongreso"
-                                            data-ciclo="@item.IdCiclo"
-                                            data-fechainicio="@item.FechaInicio.ToString("yyyy-MM-dd")"
-                                            data-fechafin="@item.FechaFin.ToString("yyyy-MM-dd")"
-                                            data-detallefecha="@item.DetalleFecha"
-                                            data-estado="@item.EstadoCongreso.ToString().ToLower()">
-                                        Editar
-                                    </button>
-
-                                    <form method="post" asp-action="EliminarCongreso" asp-route-id="@item.IdCongreso" style="display:inline;">
-                                        <button class="btn btn-danger btn-sm" type="submit">Eliminar</button>
-                                    </form>
+                                <td colspan="8" class="text-center text-muted">
+                                    No hay congresos registrados.
                                 </td>
                             </tr>
                         }
-                    }
-                    else
-                    {
-                        <tr>
-                            <td colspan="9" class="text-center text-muted">
-                                No hay congresos registrados.
-                            </td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
 </div>
@@ -126,11 +154,11 @@
             )
 </div>
 
-<!-- modal create-->
 <div class="modal fade" id="crearModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
             <form asp-action="Congreso" method="post" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
                 <div class="modal-header">
                     <h5 class="modal-title">Nuevo Congreso</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
@@ -165,36 +193,30 @@
                     <div class="mb-3">
                         <label>Logo</label>
                         <input type="file" class="form-control" name="LogoCongresoFile" />
+                        <small class="form-text text-muted">Acepta archivos nulos.</small>
                     </div>
-
-
-                    @* cf *@
+                    <div class="mb-3">
+                        <label>Foto Descripción</label>
+                        <input type="file" class="form-control" name="FotoDescripcionCongresoFile" />
+                        <small class="form-text text-muted">Acepta archivos nulos.</small>
+                    </div>
                     <div class="mb-3">
                         <label>Fecha de Inicio</label>
                         <input type="date" class="form-control" name="oCongreso.FechaInicio" required />
-
                     </div>
                     <div class="mb-3">
                         <label>Fecha de Fin</label>
                         <input type="date" class="form-control" name="oCongreso.FechaFin" required />
-
                     </div>
                     <div class="mb-3">
                         <label>Detalle de Fecha</label>
                         <input type="text" class="form-control" name="oCongreso.DetalleFecha" required />
                     </div>
-
-
-
-                    
-                    <input type="checkbox"
-                           class="form-check-input"
-                           id="chkEstado"
-                           name="oCongreso.EstadoCongreso"
-                           value="true"
-                           checked />
-                    <input type="hidden" name="oCongreso.EstadoCongreso" value="false" />
-                    <label class="form-check-label" for="chkEstado">Activo</label>
+                    <div class="form-check mb-3">
+                        <input type="hidden" name="oCongreso.EstadoCongreso" value="false" />
+                        <input type="checkbox" class="form-check-input" id="chkEstadoCrear" name="oCongreso.EstadoCongreso" value="true" checked />
+                        <label class="form-check-label" for="chkEstadoCrear">Activo</label>
+                    </div>
                 </div>
                 <div class="modal-footer">
                     <button type="submit" class="btn btn-success">Guardar</button>
@@ -205,7 +227,6 @@
     </div>
 </div>
 
-<!-- modal edit -->
 <div class="modal fade" id="editarModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -244,41 +265,32 @@
                         </select>
                     </div>
                     <div class="mb-3">
-                        <label>Logo (probando vacio)</label>
+                        <label>Logo</label>
                         <input type="file" class="form-control" id="editLogo" name="LogoCongresoFile" />
+                        <small class="form-text text-muted">Selecciona una imagen si quieres subir una nueva.</small>
                     </div>
-
-
-
-                    @* cf *@
+                    <div class="mb-3">
+                        <label>Foto Descripción</label>
+                        <input type="file" class="form-control" id="editFotoDescripcion" name="FotoDescripcionCongresoFile" />
+                        <small class="form-text text-muted">Selecciona una imagen si quieres subir una nueva.</small>
+                    </div>
                     <div class="mb-3">
                         <label>Fecha de Inicio</label>
-                        @* <input type="date" class="form-control" name="oCongreso.FechaInicio" required /> *@
                         <input type="date" class="form-control" id="editFechaInicio" name="oCongreso.FechaInicio" required />
-
                     </div>
                     <div class="mb-3">
                         <label>Fecha de Fin</label>
-                        @* <input type="date" class="form-control" name="oCongreso.FechaFin" required /> *@
                         <input type="date" class="form-control" id="editFechaFin" name="oCongreso.FechaFin" required />
-
                     </div>
                     <div class="mb-3">
                         <label>Detalle de Fecha</label>
-                        @* <input type="text" class="form-control" name="oCongreso.DetalleFecha" required /> *@
                         <input type="text" class="form-control" id="editDetalleFecha" name="oCongreso.DetalleFecha" required />
                     </div>
-
-
-
                     <div class="form-check mb-3">
-                        <input class="form-check-input"
-                               type="checkbox"
-                               id="editEstadoCheckbox"
-                               name="oCongreso.EstadoCongreso"
-                               value="true" />
-                        <input type="hidden" id="editEstadoHidden" name="oCongreso.EstadoCongreso" value="false" />
+                        <input class="form-check-input" type="checkbox" id="editEstadoCheckbox" name="oCongreso.EstadoCongreso" value="true" />
                         <label class="form-check-label" for="editEstadoCheckbox">Activo</label>
+                        <input type="hidden" id="editEstadoHidden" name="oCongreso.EstadoCongreso" value="false" />
+
                     </div>
                 </div>
                 <div class="modal-footer">
@@ -291,26 +303,44 @@
 </div>
 
 @section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
-        var editarModal = document.getElementById('editarModal');
-        editarModal.addEventListener('show.bs.modal', function (event) {
-            var button = event.relatedTarget;
-            document.getElementById('editId').value = button.getAttribute('data-id');
-            document.getElementById('editTitulo').value = button.getAttribute('data-titulo');
-            document.getElementById('editSubtitulo').value = button.getAttribute('data-subtitulo');
-            document.getElementById('editDescripcion').value = button.getAttribute('data-descripcion');
-            document.getElementById('editLugar').value = button.getAttribute('data-lugar');
-            document.getElementById('editCiclo').value = button.getAttribute('data-ciclo');
-            
+        function confirmarEliminacion(id) {
+            Swal.fire({
+                title: '¿Estás seguro?',
+                text: "No podrás revertir esto.",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Sí, eliminar',
+                cancelButtonText: 'Cancelar'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    document.getElementById('form-eliminar-' + id).submit();
+                }
+            });
+        }
 
-            document.getElementById('editFechaInicio').value = button.getAttribute('data-fechainicio');
-            document.getElementById('editFechaFin').value = button.getAttribute('data-fechafin');
-            document.getElementById('editDetalleFecha').value = button.getAttribute('data-detallefecha');
+        document.addEventListener('DOMContentLoaded', function () {
+            var editarModal = document.getElementById('editarModal');
+            editarModal.addEventListener('show.bs.modal', function (event) {
+                var button = event.relatedTarget;
+                document.getElementById('editId').value = button.getAttribute('data-id');
+                document.getElementById('editTitulo').value = button.getAttribute('data-titulo');
+                document.getElementById('editSubtitulo').value = button.getAttribute('data-subtitulo');
+                document.getElementById('editDescripcion').value = button.getAttribute('data-descripcion');
+                document.getElementById('editLugar').value = button.getAttribute('data-lugar');
+                document.getElementById('editCiclo').value = button.getAttribute('data-ciclo');
 
+                document.getElementById('editFechaInicio').value = button.getAttribute('data-fechainicio');
+                document.getElementById('editFechaFin').value = button.getAttribute('data-fechafin');
+                document.getElementById('editDetalleFecha').value = button.getAttribute('data-detallefecha');
 
-            var estadoStr = button.getAttribute('data-estado');
-            var chk = document.getElementById('editEstadoCheckbox');
-            chk.checked = (estadoStr === 'true');
+                var estadoStr = button.getAttribute('data-estado');
+                var chk = document.getElementById('editEstadoCheckbox');
+                chk.checked = (estadoStr === 'true');
+            });
         });
     </script>
 }

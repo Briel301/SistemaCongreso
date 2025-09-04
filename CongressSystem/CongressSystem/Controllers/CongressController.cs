@@ -191,6 +191,20 @@ namespace CongressSystem.Controllers
         {
             ModelState.Remove("oCongreso.IdCicloNavigation");
 
+            //revision de validacion
+            if (!ModelState.IsValid)
+            {
+                foreach (var key in ModelState.Keys)
+                {
+                    var state = ModelState[key];
+                    foreach (var error in state.Errors)
+                    {
+                        Console.WriteLine($"ModelState error en '{key}': {error.ErrorMessage}");
+                    }
+                }
+            }
+
+
             if (!ModelState.IsValid || modelo.oCongreso == null)
             {
                 AlertUtil.SetAlert(this, "Error", "Datos inválidos para crear el congreso.", "error");
