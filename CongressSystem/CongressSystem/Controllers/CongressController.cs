@@ -30,13 +30,6 @@ namespace CongressSystem.Controllers
             return View();
         }
 
-        //pendiente de vista -> evaluar si es necesario
-        [HttpGet]
-        public IActionResult Abreviatura()
-        {
-            return View();
-        }
-
         [HttpGet]
         public IActionResult Congreso()
         {

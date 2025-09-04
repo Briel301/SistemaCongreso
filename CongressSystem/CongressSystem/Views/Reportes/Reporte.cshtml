@@ -1,0 +1,115 @@
+﻿@model CongressSystem.ViewModels.ReporteVM
+@{
+    ViewData["Title"] = "Reporte";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Reportes de Asistencia</h1>
+
+<form method="get">
+    <div class="container rounded-3 bg-body-tertiary mt-3 p-4">
+
+        <div class="row g-3 justify-content-center mb-3">
+            <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                <select id="facultadSelect" name="facultadId" class="form-select" asp-items="ViewBag.Facultades"></select>
+            </div>
+
+            <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                <select id="carreraSelect" name="carreraId" class="form-select" asp-items="ViewBag.Carreras"></select>
+            </div>
+
+            <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                <select id="jornadaSelect" name="jornadaId" class="form-select" asp-items="ViewBag.Jornadas"></select>
+            </div>
+        </div>
+
+        <div class="row g-3 justify-content-center mb-3">
+            <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                <select id="semestreSelect" name="pensumId" class="form-select" asp-items="ViewBag.Semestres"></select>
+            </div>
+
+            <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                <select id="cursoSelect" name="cursoId" class="form-select" asp-items="ViewBag.Cursos"></select>
+            </div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-12 col-sm-4 col-md-3 text-center">
+                <button type="submit" class="btn btn-primary w-100">Buscar</button>
+            </div>
+        </div>
+    </div>
+</form>
+
+<br />
+<br />
+
+<div class="containeratio table-responsive">
+    @if ((Model.FechasExpoCarrera != null && Model.FechasExpoCarrera.Any()))
+    {
+
+        @if (Model.Alumnos != null && Model.Alumnos.Any())
+        {
+            <table class="table text-center">
+                <thead>
+                    <tr>
+                        <td>Carné</td>
+                        <td>Nombres y Apellidos</td>
+                        @foreach (var fecha in Model.FechasExpoCarrera)
+                        {
+                            <td>@fecha.ToString("dd/MM/yyyy")</td>
+                        }
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var alumn in Model.Alumnos)
+                    {
+                        <tr>
+                            <td>@alumn.CarnePersona</td>
+                            <td>@alumn.NombresPersona @alumn.ApellidosPersona</td>
+
+                            @foreach(var asis in Model.AsistenciaAlumnos)
+                            {
+                                if(asis.CodigoPersona == alumn.CodigoPersona)
+                                {
+                                    @if (asis.EstadoAsistencia)
+                                    {
+                                        <td><i class="bi bi-check text-bg-success"></i></td>
+                                    }
+                                    else
+                                    {
+                                        <td><i class="bi bi-x-circle text-danger"></i></td>
+                                    }
+                                    
+                                }
+                            }
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        }
+        else
+        {
+            <div class="alert alert-info text-center">
+                No hay alumnos matriculados a este curso.
+            </div>
+        }
+
+    }
+    else
+    {
+        <div class="alert alert-info text-center">
+            No hay registros para mostrar. Por favor seleccione los filtros y presione Buscar.
+        </div>
+    }
+</div>
+
+<script>
+    const getCarrerasUrl = '@Url.Action("GetCarreras", "Reportes")';
+    const getJornadasUrl = '@Url.Action("GetJornadas", "Reportes")';
+    const getSemestresUrl = '@Url.Action("GetSemestres", "Reportes")';
+    const getCursosUrl = '@Url.Action("ObtenerCursos", "Reportes")';
+</script>
+<script src="~/js/Reportes.js" asp-append-version="true"></script>

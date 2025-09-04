@@ -1,4 +1,4 @@
-﻿@using X.PagedList
+﻿﻿@using X.PagedList
 @using X.PagedList.Mvc.Core
 @using CongressSystem.ViewModels
 @model ListasPersonasVM.listaVM
@@ -10,7 +10,7 @@
 }
 
 @section Scripts {
-    <partial name="_ValidationScriptsPartial" />
+<partial name="_ValidationScriptsPartial" />
 }
 
 @if (TempData["AlertTitle"] != null)
@@ -18,184 +18,252 @@
     @await Html.PartialAsync("_SweetAlert")
 }
 
-<style>
-    table {
-        width: 80%;
-        border-collapse: collapse;
-        margin: 20px 0;
-        font-family: sans-serif;
-    }
+<div class="container py-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="p-5 rounded shadow text-center" style="background-color: #3d405b; color: white;">
+                <h1 class="h3 fw-bold mb-1">Lista de Catedraticos</h1>
+            </div>
+        </div>
+    </div>
+</div>
 
-    th {
-        background-color: #f2f2f2;
-        color: #333;
-        padding: 10px;
-        text-align: left;
-        border: 1px solid #ddd;
-    }
 
-    td {
-        padding: 8px;
-        border: 1px solid #ddd;
-    }
+<div class="justify-content-center container rounded-3 bg-body-tertiary mb-4 p-3">
+    <form method="get" asp-action="Catedratico">
+        <div class="row justify-content-center align-items-end">
+            <div class="col-sm-12 col-md-4 col-lg-3 text-center">
+                <label class="form-label">Filtrar por:</label>
+                <select class="form-select text-center mb-2" name="opcion">
+                    <option value="1" selected="@(ViewBag.OpcionSeleccionada != null && ViewBag.OpcionSeleccionada == 1 ? "selected" : null)">Carné</option>
+                    <option value="2" selected="@(ViewBag.OpcionSeleccionada != null && ViewBag.OpcionSeleccionada == 2 ? "selected" : null)">Nombres</option>
+                    <option value="3" selected="@(ViewBag.OpcionSeleccionada != null && ViewBag.OpcionSeleccionada == 3 ? "selected" : null)">Ticket</option>
+                </select>
+            </div>
+            <div class="col-sm-12 col-md-4 col-lg-3 text-center">
+                <label class="form-label">Ingrese los datos:</label>
+                <input class="form-control text-center mb-2" type="text" name="busqueda" placeholder="Buscar..." value="@(ViewBag.Busqueda ?? "")" />
+            </div>
+            <div class="col-sm-12 col-md-4 col-lg-3 text-center">
+                <button title="Realizar busqueda" class="btn btn-info w-100 mb-2" type="submit">Buscar Catedratico</button>
+            </div>
+        </div>
+    </form>
+</div>
 
-    thead {
-        background-color: #007bff;
-        color: white;
-    }
+<div class="row justify-content-around">
+    <label class="form-label text-center">Cantidad de catedraticos: <strong class="form-label" style="color:red"> @Model.oPersonas.TotalItemCount</strong></label>
+</div>
 
-    tbody tr:nth-child(even) {
-        background-color: #f9f9f9;
-    }
+<div class="text-center container rounded-3 bg-body-tertiary mt-3 mb-3 p-3">
 
-    tbody tr:hover {
-        background-color: #e9ecef;
-    }
-</style>
+    <div class="row justify-content-center mt-3 mb-3">
+        <div class="col">
+            Haz click en este icono para editar datos del catedratico
+            <button disabled class="btn btn-sm btn-warning" type="submit">
+                <i class="bi bi-pencil-square"></i>
+            </button>
+        </div>
+    </div>
 
-<h1>Listado de Catedráticos</h1>
+    <div class="row justify-content-center mt-3 mb-3">
+        <div class="col">
+            Haz click en este icono para restablecer contraseña
+            <button disabled class="btn btn-sm btn-primary" type="submit">
+                <i class="bi bi-arrow-repeat"></i>
+            </button>
+        </div>
+    </div>
 
-<form method="get" asp-action="Catedratico">
-    <label>Filtrar por:</label>
-    <select name="opcion">
-        <option value="1" selected="@(ViewBag.OpcionSeleccionada != null && ViewBag.OpcionSeleccionada == 1 ? "selected" : null)">Nombres</option>
-        <option value="2" selected="@(ViewBag.OpcionSeleccionada != null && ViewBag.OpcionSeleccionada == 2 ? "selected" : null)">Ticket</option>
-    </select>
+    <div class="row justify-content-center mt-3 mb-3">
+        <div class="col">
+            Haz click en este icono para desactivar al catedratico
+            <button disabled class="btn btn-sm btn-secondary" type="submit">
+                <i class="bi bi-person-x"></i>
+            </button>
 
-    <input type="text" name="busqueda" placeholder="Buscar..." value="@(ViewBag.Busqueda ?? "")" />
-    <button type="submit">Buscar</button>
-</form>
+        </div>
+    </div>
 
-<br />
-<br />
 
-<label>Cantidad de catedráticos: @Model.oPersonas.TotalItemCount</label>
+    <div class="row justify-content-center mt-3 mb-3">
+        <div class="col">
+            Haz click en este icono para reactivar al catedratico
+            <button disabled class="btn btn-sm btn-success" type="submit">
+                <i class="bi bi-check-circle"></i>
+            </button>
+        </div>
+    </div>
 
-<table>
-    <thead>
-        <tr>
-            <th>Nombres y Apellidos</th>
-            <th>Correo</th>
-            <th>Ticket registrado</th>
-            @if (User.IsInRole("1"))
-            {
-                <th>Estado</th>
-            }
-            <th>Acciones</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var cate in Model.oPersonas)
-        {
-            <tr>
-                <td>@cate.NombresPersona @cate.ApellidosPersona</td>
-                <td>@cate.CorreoPersona</td>
-                <td>@cate.UsuarioPersona</td>
+    <div class="row justify-content-center mt-3 mb-3">
+        <div class="col">
+            Haz click en este icono para eliminar permanentemente al catedratico
+            <button disabled class="btn btn-sm btn-danger" type="submit">
+                <i class="bi bi-trash"></i>
+            </button>
+        </div>
+    </div>
 
-                @if (User.IsInRole("1"))
-                {
-                    <td>@(cate.EstadoPersona ? "Activo" : "Inactivo")</td>
-                }
-
-                <td>
-                    <a asp-action="Catedratico" asp-route-idEditar="@cate.CodigoPersona">Editar</a>
-
-                    <form asp-controller="Person" asp-action="RestablecerPasswordCate" asp-route-idPersona="@cate.CodigoPersona" id="ConfirmRes-@cate.CodigoPersona" method="post" style="display:inline;">
-                        @Html.AntiForgeryToken()
-                        <button type="submit">Restablecer Contraseña</button>
-                    </form>
-
-                    @if (cate.EstadoPersona)
-                    {
-                        <form asp-controller="Person" asp-action="CambiarEstadoCate" asp-route-idCatedratico="@cate.CodigoPersona" id="ConfirmDelet-@cate.CodigoPersona" method="post" style="display:inline;">
-                            @Html.AntiForgeryToken()
-                            <button type="submit">Eliminar</button>
-                        </form>
-                    }
-
-                    @if (User.IsInRole("1") && !cate.EstadoPersona)
-                    {
-                        <form asp-controller="Person" asp-action="CambiarEstadoCate" asp-route-idCatedratico="@cate.CodigoPersona" id="ConfirmAct-@cate.CodigoPersona" method="post" style="display:inline;">
-                            @Html.AntiForgeryToken()
-                            <button type="submit">Activar</button>
-                        </form>
-                    }
-
-                    @if (User.IsInRole("1"))
-                    {
-                        <form asp-controller="Person" asp-action="EliminarCate" asp-route-idCatedratico="@cate.CodigoPersona" id="ConfirmDelet-@cate.CodigoPersona" method="post" style="display:inline;">
-                            @Html.AntiForgeryToken()
-                            <button type="submit">Eliminación Permanente</button>
-                        </form>
-                    }
-                </td>
-            </tr>
-        }
-    </tbody>
-</table>
-
-<div class="d-flex justify-content-center">
-    @Html.PagedListPager(
-            Model.oPersonas,
-            page => Url.Action("Catedratico", new
-            {
-                page,
-                opcion = ViewBag.OpcionSeleccionada,
-                busqueda = ViewBag.Busqueda
-            }),
-            new PagedListRenderOptions
+    @if (Model.oPersonas != null && Model.oPersonas.Any())
     {
-        LiElementClasses = new[] { "page-item" },
-        PageClasses = new[] { "page-link" },
-        DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
-        DisplayLinkToNextPage = PagedListDisplayMode.Always,
-        DisplayLinkToFirstPage = PagedListDisplayMode.Never,
-        DisplayLinkToLastPage = PagedListDisplayMode.Never,
-        MaximumPageNumbersToDisplay = 5
-    })
+        <div class="table-responsive">
+            <table class="table table-hover table-striped table-bordered text-center">
+                <thead>
+                    <tr>
+                        <th>Nombres y Apellidos</th>
+                        <th>Correo</th>
+                        <th>Ticket registrado</th>
+                        @if (User.IsInRole("1"))
+                        {
+                            <th>Estado</th>
+                        }
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var cate in Model.oPersonas)
+                    {
+                        <tr>
+                            <td>@cate.NombresPersona @cate.ApellidosPersona</td>
+                            <td>@cate.CorreoPersona</td>
+                            <td>@cate.UsuarioPersona</td>
+
+                            @if (User.IsInRole("1"))
+                            {
+                                <td>
+                                    @if (cate.EstadoPersona)
+                                    {
+                                        <span class="badge rounded-pill text-bg-success">Activo</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge rounded-pill text-bg-danger">Inactivo</span>
+                                    }
+                                </td>
+                            }
+
+                            <td>
+                                <div class="btn-group btn-group-sm" aria-label="Acciones de catedratico">
+                                    <a title="Editar Catedrático" class="btn btn-sm btn-warning me-1" asp-action="Catedratico" asp-route-idEditar="@cate.CodigoPersona">
+                                        <i class="bi bi-pencil-square"></i>
+                                    </a>
+
+                                    <form asp-controller="Person" asp-action="RestablecerPasswordCate" asp-route-idPersona="@cate.CodigoPersona" id="ConfirmRes-@cate.CodigoPersona" method="post" style="display:inline;">
+                                        @Html.AntiForgeryToken()
+                                        <button title="Restablecer Contraseña" class="btn btn-sm btn-primary me-1" type="submit">
+                                            <i class="bi bi-arrow-repeat"></i>
+                                        </button>
+                                    </form>
+
+                                    @if (cate.EstadoPersona)
+                                    {
+                                        <form asp-controller="Person" asp-action="CambiarEstadoCate" asp-route-idCatedratico="@cate.CodigoPersona" id="ConfirmDelet-@cate.CodigoPersona" method="post" style="display:inline;">
+                                            @Html.AntiForgeryToken()
+                                            <button title="Desactivar Catedrático" class="btn btn-sm btn-secondary me-1" type="submit">
+                                                <i class="bi bi-person-x"></i>
+                                            </button>
+                                        </form>
+                                    }
+
+                                    @if (User.IsInRole("1") && !cate.EstadoPersona)
+                                    {
+                                        <form asp-controller="Person" asp-action="CambiarEstadoCate" asp-route-idCatedratico="@cate.CodigoPersona" id="ConfirmAct-@cate.CodigoPersona" method="post" style="display:inline;">
+                                            @Html.AntiForgeryToken()
+                                            <button title="Activar Catedrático" class="btn btn-sm btn-success me-1" type="submit">
+                                                <i class="bi bi-check-circle"></i>
+                                            </button>
+                                        </form>
+                                    }
+
+                                    @if (User.IsInRole("1"))
+                                    {
+                                        <form asp-controller="Person" asp-action="EliminarCate" asp-route-idCatedratico="@cate.CodigoPersona" id="ConfirmDelet-@cate.CodigoPersona" method="post" style="display:inline;">
+                                            @Html.AntiForgeryToken()
+											<button title ="Eliminación Definitiva" class="btn btn-sm btn-danger me-1" type="submit">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </form>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="col-12">
+            <div class="alert alert-info text-center">No se encontraron registros.</div>
+        </div>
+    }
+
+    
+
+    <div class="d-flex justify-content-center">
+        @Html.PagedListPager(
+                 Model.oPersonas,
+                 page => Url.Action("Catedratico", new
+                 {
+                     page,
+                     opcion = ViewBag.OpcionSeleccionada,
+                     busqueda = ViewBag.Busqueda
+                 }),
+                 new PagedListRenderOptions
+        {
+            LiElementClasses = new[] { "page-item" },
+            PageClasses = new[] { "page-link" },
+            DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
+            DisplayLinkToNextPage = PagedListDisplayMode.Always,
+            DisplayLinkToFirstPage = PagedListDisplayMode.Never,
+            DisplayLinkToLastPage = PagedListDisplayMode.Never,
+            MaximumPageNumbersToDisplay = 5
+        })
+    </div>
 </div>
 
 @if (Model.edicion != null)
 {
     <!-- No tocar este estilo, solo así logré que funcionara -->
-    <div class="modal fade show" style="display:block; background-color: rgba(0,0,0,0.5);">
+    <div class="modal fade show justify-content-center" style="display:block; background-color: rgba(0,0,0,0.5);">
         <div class="modal-dialog">
             <div class="modal-content">
                 <form method="post" action="@Url.Action("EditarCatedratico", "Person")">
                     @Html.AntiForgeryToken()
                     <input type="hidden" name="CodigoPersona" value="@Model.edicion.CodigoPersona" />
 
-                    <div class="modal-header">
-                        <h5 class="modal-title">Editar Alumno</h5>
+                    <div class="modal-header justify-content-center">
+                        <h5 class="modal-title justify-content-center">Editar Alumno</h5>
                         <a href="@Url.Action("Catedratico")" class="btn-close"></a>
                     </div>
 
                     <div class="modal-body">
 
-                        <p>Solo se pueden modificar los datos esenciales para las credenciales. La persona podrá actualizar el resto de su información una vez que tenga acceso a su cuenta.</p>
+                        <h4 class="form-label text-center mt-2 mb-2">Edicion de <strong class="form-text" style="color:red"> datos escenciales.</strong> El resto de datos pueden ser editados en el perfil</h4>
 
-                        <label>Nombres</label>
-                        <input type="text" name="NombresPersona" value="@Model.edicion.NombresPersona" />
+                        <label class="form-label">Nombres</label>
+                        <input class="form-control text-center col-4" type="text" name="NombresPersona" value="@Model.edicion.NombresPersona" />
                         <br />
                         <span class="text-danger">@Html.ValidationMessage("NombresPersona")</span>
-                        <br /><br />
+                        <br />
 
-                        <label>Apellidos</label>
-                        <input type="text" name="ApellidosPersona" value="@Model.edicion.ApellidosPersona" />
+                        <label class="form-label">Apellidos</label>
+                        <input class="form-control text-center col-4" type="text" name="ApellidosPersona" value="@Model.edicion.ApellidosPersona" />
                         <br />
                         <span class="text-danger">@Html.ValidationMessage("ApellidosPersona")</span>
-                        <br /><br />
+                        <br />
 
-                        <label>Correo</label>
-                        <input type="text" name="CorreoPersona" value="@Model.edicion.CorreoPersona" />
+                        <label class="form-label">Correo</label>
+                        <input class="form-control text-center col-4" type="text" name="CorreoPersona" value="@Model.edicion.CorreoPersona" />
                         <br />
                         <span class="text-danger">@Html.ValidationMessage("CorreoPersona")</span>
-                        <br /><br />
+
                     </div>
 
                     <div class="modal-footer">
-                        <a href="@Url.Action("Catedratico")">Cancelar</a>
-                        <button type="submit">Guardar Cambios</button>
+                        <a class="btn btn-danger" href="@Url.Action("Catedratico")">Cancelar</a>
+                        <button class="btn btn-success" type="submit">Guardar Cambios</button>
                     </div>
                 </form>
             </div>

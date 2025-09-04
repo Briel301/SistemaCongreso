@@ -25,7 +25,7 @@
 </div>
 
 <div class="text-center align-content-center container rounded-3 bg-body-tertiary mt-2 mb-2">
-    <button class="btn btn-warning mt-3 mb-2" type="button" data-bs-toggle="modal" data-bs-target="#crearTicketModal">
+    <button title="Crear Tickets" class="btn btn-warning mt-3 mb-2" type="button" data-bs-toggle="modal" data-bs-target="#crearTicketModal">
         Crear nuevos tickets
     </button>
     <br /><br />
@@ -40,7 +40,7 @@
                 <input class="form-control mt-2 mb-2 text-center " type="text" name="busqueda" placeholder="Numero de ticket a buscar" value="@ViewBag.Busqueda" />
             </div>
             <div class="col-sm-12 col-md-12 col-lg-4 text-center">
-                <button class="btn btn-outline-info mt-2 mb-2 text-center" type="submit">Buscar Ticket</button>
+                <button title="Realizar busqueda" class="btn btn-outline-info mt-2 mb-2 text-center" type="submit">Buscar Ticket</button>
             </div>
         </div>
     </form>
@@ -51,7 +51,7 @@
     <!-- excel -->
     <form id="formExportar" asp-action="ExportarTickets" method="post">
         <input class="btn btn-info mt-2 mb-2" type="hidden" id="idCongresoExport" name="idCongreso" />
-        <button class="btn btn-success mt-2 mb-2" type="submit">Exportar Excel</button>
+        <button title="Exportar" class="btn btn-success mt-2 mb-2" type="submit">Exportar Excel</button>
     </form>
 
 	<label class="form-label"><strong> Cantidad de tickets:</strong> @Model.TotalItemCount</label>
@@ -94,7 +94,7 @@
                             <td>@(ticket.FechaRegistro.HasValue ? ticket.FechaRegistro.Value.ToString("dd/MM/yyyy") : "Pendiente")</td>
                             <td>
                                 <form asp-controller="Congress" asp-action="EliminarTicket" asp-route-idTicket="@ticket.CodigoTicket" id="ConfirmDelet-@ticket.CodigoTicket" method="post">
-                                    <button class="btn btn-sm btn-danger" type="submit">
+                                    <button title="Eliminar" class="btn btn-sm btn-danger" type="submit">
                                         <i class="bi bi-trash"></i>
                                     </button>
                                 </form>
