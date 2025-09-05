@@ -1,5 +1,6 @@
-﻿﻿﻿body {
+﻿﻿body {
     overflow-x: hidden;
+    overflow-y: auto !important;
 }
 
 .bannerCongreso {
@@ -95,16 +96,17 @@
 
 .botonLogin {
     text-decoration: none;
-    padding: 10px 70px;
-    font-size: 40px;
+    padding: 6px 70px;
+    font-size: 28px;
     background-color: #3D405B;
     color: white;
-    border-radius: 55px;
+    border-radius: 12px;
     cursor: pointer;
-    transition: background-color 0.3s ease, transform 0.3s ease;
+    transition: background-color 0.2s ease, transform 0.3s ease;
 }
 
     .botonLogin:hover {
+        color: white;
         background-color: #417B5A;
     }
 
@@ -131,30 +133,29 @@
     font-size: 25px
 }
 
+.record-container {
+    width: 850px;
+}
+
 @media (max-width: 768px) {
     .record-container {
-        max-width: 90%;
+        width: 340px;
         padding: 20px;
         margin: 20px;
     }
 }
 
-.form-control {
-    border-radius: 8px;
-    border-color: black;
-    border-width: 2px;
-}
-
 .selectCustom {
-    border-radius: 8px;
+    border-radius: 5px;
     border-color: black;
-    border-width: 2px;
+    border-width: 1px;
 }
 
 /* Fondo azul y texto blanco del offcanvas */
 .offcanvas.offcanvas-end {
     background-color: #3D405B;
     color: white;
+    width: 60%;
 }
 
 /* Asegura que los links del menú sigan siendo blancos */
@@ -199,4 +200,34 @@
 /* Sección para el footer */
 .piePagina {
     background-color: #3D405B;
+}
+
+.contenedorLogin {
+    width: 600px;
+}
+
+@media(max-width: 575px) {
+    .contenedorLogin {
+        width: 450px;
+    }
+}
+
+@media(max-width: 480px) {
+    .contenedorLogin {
+        width: 380px;
+    }
+}
+
+@media(max-width: 392px) {
+    .contenedorLogin {
+        width: 325px;
+    }
+}
+
+.access-layout-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 2rem 1rem; /* Añade espacio para que no se pegue a los bordes */
 }

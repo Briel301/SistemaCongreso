@@ -23,19 +23,22 @@
     <div class="row shadow p-2 justify-content-center bg-body-tertiary fs-5">
         <div class="col-md-9 py-2">
             <form asp-controller="Home" asp-action="Perfil" id="UpdatePerfil" method="post" data-rol="@User.FindFirst(ClaimTypes.Role)?.Value">
-                <div class="row mb-3 fw-bold text-center">
-                    <p class="text-danger fs-6">Importante! una vez haga el cambio de carrera, tendrá que asignarse nuevamente a sus cursos; de forma automática se le asignará a las conferencias correspondientes a su carrera.</p>
-                </div>
+
+				@Html.AntiForgeryToken()
+                
                 <input type="hidden" asp-for="CodigoPersona" />
 
-                @Html.AntiForgeryToken()
+             
 
                 @if (User.IsInRole("4"))
                 {
+                    <div class="row mb-3 fw-bold text-center">
+                    <p class="text-danger fs-6">Importante! una vez haga el cambio de carrera, tendrá que asignarse nuevamente a sus cursos; de forma automática se le asignará a las conferencias correspondientes a su carrera.</p>
+                </div>
                     <div class="row mb-3">
                         <div class="col-md-12">
                             <label for="InputCarne" class="form-label fw-bold colorLabel">Carne:</label>
-                            <input type="text" asp-for="CarnePersona" class="form-control form-control-lg" id="InputCarne" required />
+                            <input type="number" asp-for="CarnePersona" class="form-control form-control-lg" id="InputCarne" required />
                         </div>
                     </div>
                 }

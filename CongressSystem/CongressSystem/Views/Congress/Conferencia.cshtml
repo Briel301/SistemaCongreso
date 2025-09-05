@@ -1,15 +1,249 @@
-﻿
+﻿@using X.PagedList.Mvc.Core
+@using X.PagedList
+@model CongressSystem.ViewModels.ExposicionVM
+
 @{
-    ViewData["Title"] = "Conferencia";
+    ViewData["Title"] = "Exposicion";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<div class="container my-4">
+@if (TempData["AlertTitle"] != null)
+{
+    @await Html.PartialAsync("_SweetAlert")
+}
+
+<div class="container py-4">
     <div class="row">
         <div class="col-12">
             <div class="p-5 rounded shadow text-center" style="background-color: #3d405b; color: white;">
-                <h1 class="h3 fw-bold mb-1">Registro de Conferencias</h1>
+                <h1 class="h3 fw-bold mb-1">Conferencias</h1>
             </div>
         </div>
     </div>
 </div>
+
+<!-- Botón centrado, verde y subrayado -->
+<div class="text-center my-3">
+    <button class="btn btn-outline-success"
+            data-bs-toggle="modal"
+            data-bs-target="#exposicionModal"
+            onclick="showCreateModal()">
+        Nueva Exposición
+    </button>
+</div>
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-12">
+            <h2 class="h4 text-center">Listado de Exposiciones</h2>
+        </div>
+
+        @if (Model?.ListaExposiciones != null && Model.ListaExposiciones.Any())
+        {
+            foreach (var item in Model.ListaExposiciones)
+            {
+                <div class="col-12 col-md-6 col-lg-4 mb-4 d-flex justify-content-center">
+                    <div class="card h-100 shadow-sm rounded-3" style="width: 100%;">
+                        <div class="card-body d-flex flex-column">
+                            <div class="mb-2">
+                                <h5 class="card-title fw-bold">@item.NombreExposicion</h5>
+                                <small class="text-muted">ID: @item.CodigoExposicion</small>
+                            </div>
+
+                            <div class="mb-2">
+                                <p class="mb-1"><strong>Congreso:</strong> @item.IdCongresoNavigation?.TituloCongreso</p>
+                                <p class="mb-1"><strong>Congresista:</strong> @item.CodigoCongresistaNavigation?.NombresCongresista</p>
+                                <p class="mb-1"><strong>Fecha:</strong> @item.FechaExposicion.ToString("dd/MM/yyyy")</p>
+                                <p class="mb-1"><strong>Sala:</strong> @item.SalaExposicion</p>
+                            </div>
+
+                            <div class="mt-auto d-flex justify-content-between align-items-center">
+                                <div>
+                                    @if (item.EstadoExposicion)
+                                    {
+                                        <span class="badge rounded-pill bg-success">Activa</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge rounded-pill bg-secondary">Inactiva</span>
+                                    }
+                                </div>
+                                <div class="d-flex">
+                                    <button class="btn btn-primary btn-sm me-2"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#exposicionModal"
+                                            data-id="@item.CodigoExposicion"
+                                            data-nombre="@item.NombreExposicion"
+                                            data-congreso="@item.IdCongreso"
+                                            data-congresista="@item.CodigoCongresista"
+                                            data-fecha="@item.FechaExposicion.ToString("yyyy-MM-dd")"
+                                            data-sala="@item.SalaExposicion"
+                                            data-estado="@item.EstadoExposicion.ToString().ToLower()"
+                                            onclick="showEditModal(this)">
+                                        <i class="bi bi-pencil-square"></i>
+                                    </button>
+                                    <form id="form-eliminar-@item.CodigoExposicion" method="post" asp-action="EliminarExposicion" asp-route-id="@item.CodigoExposicion" style="display:inline;">
+                                        @Html.AntiForgeryToken()
+                                        <button class="btn btn-danger btn-sm" type="button" onclick="confirmarEliminacion('@item.CodigoExposicion')">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12 text-center text-muted">
+                <p>No hay exposiciones registradas.</p>
+            </div>
+        }
+    </div>
+</div>
+
+<div class="d-flex justify-content-center">
+    <!-- paginacion -->
+    @Html.PagedListPager(
+            Model.ListaExposiciones,
+            page => Url.Action("Conferencia", new { page }),
+            new PagedListRenderOptions
+    {
+        LiElementClasses = new[] { "page-item" },
+        PageClasses = new[] { "page-link" },
+        DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
+        DisplayLinkToNextPage = PagedListDisplayMode.Always,
+        DisplayLinkToFirstPage = PagedListDisplayMode.Never,
+        DisplayLinkToLastPage = PagedListDisplayMode.Never,
+        MaximumPageNumbersToDisplay = 5
+    })
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="exposicionModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form id="exposicionForm" method="post" asp-action="">
+                @Html.AntiForgeryToken()
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitle"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="exposicionId" name="oExposicion.CodigoExposicion" />
+                    <div class="mb-3">
+                        <label>Nombre</label>
+                        <input type="text" class="form-control" id="nombreExposicion" name="oExposicion.NombreExposicion" required />
+                    </div>
+                    <div class="mb-3">
+                        <label>Congreso</label>
+                        <select class="form-select" id="idCongreso" name="oExposicion.IdCongreso" required>
+                            <option value="">-- Seleccionar Congreso --</option>
+                            @foreach (var c in Model.ListaCongresos)
+                            {
+                                <option value="@c.IdCongreso">@c.TituloCongreso</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label>Congresista</label>
+                        <select class="form-select" id="codigoCongresista" name="oExposicion.CodigoCongresista" required>
+                            <option value="">-- Seleccionar Congresista --</option>
+                            @foreach (var cg in Model.ListaCongresistas)
+                            {
+                                <option value="@cg.CodigoCongresista">@cg.NombresCongresista</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label>Fecha</label>
+                        <input type="date" class="form-control" id="fechaExposicion" name="oExposicion.FechaExposicion" required />
+                    </div>
+                    <div class="mb-3">
+                        <label>Sala</label>
+                        <input type="text" class="form-control" id="salaExposicion" name="oExposicion.SalaExposicion" required />
+                    </div>
+                    <div class="form-check mb-3">
+                        <input type="checkbox" class="form-check-input" id="estadoExposicionCheckbox" name="oExposicion.EstadoExposicion" value="true" />
+                        <label class="form-check-label" for="estadoExposicionCheckbox">Activa</label>
+                        <input type="hidden" name="oExposicion.EstadoExposicion" value="false" />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-success" id="submitBtn"></button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        const form = document.getElementById('exposicionForm');
+        const modalTitle = document.getElementById('modalTitle');
+        const submitBtn = document.getElementById('submitBtn');
+
+        const exposicionId = document.getElementById('exposicionId');
+        const nombreExposicion = document.getElementById('nombreExposicion');
+        const idCongreso = document.getElementById('idCongreso');
+        const codigoCongresista = document.getElementById('codigoCongresista');
+        const fechaExposicion = document.getElementById('fechaExposicion');
+        const salaExposicion = document.getElementById('salaExposicion');
+        const estadoExposicionCheckbox = document.getElementById('estadoExposicionCheckbox');
+
+        function showCreateModal() {
+            modalTitle.textContent = 'Nueva Exposición';
+            submitBtn.textContent = 'Guardar';
+            submitBtn.classList.remove('btn-primary');
+            submitBtn.classList.add('btn-success');
+            form.action = '@Url.Action("Conferencia")';
+            exposicionId.value = '';
+            form.reset();
+        }
+
+        function showEditModal(button) {
+            modalTitle.textContent = 'Editar Exposición';
+            submitBtn.textContent = 'Actualizar';
+            submitBtn.classList.remove('btn-success');
+            submitBtn.classList.add('btn-primary');
+            form.action = '@Url.Action("EditarExposicion")';
+
+            const id = button.getAttribute('data-id');
+            const nombre = button.getAttribute('data-nombre');
+            const congreso = button.getAttribute('data-congreso');
+            const congresista = button.getAttribute('data-congresista');
+            const fecha = button.getAttribute('data-fecha');
+            const sala = button.getAttribute('data-sala');
+            const estado = button.getAttribute('data-estado') === 'true';
+
+            exposicionId.value = id;
+            nombreExposicion.value = nombre;
+            idCongreso.value = congreso;
+            codigoCongresista.value = congresista;
+            fechaExposicion.value = fecha;
+            salaExposicion.value = sala;
+            estadoExposicionCheckbox.checked = estado;
+        }
+
+        function confirmarEliminacion(id) {
+            Swal.fire({
+                title: '¿Estás seguro?',
+                text: "No podrás revertir esto.",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Sí, eliminar',
+                cancelButtonText: 'Cancelar'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    document.getElementById('form-eliminar-' + id).submit();
+                }
+            });
+        }
+    </script>
+}

@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CongressSystem.Controllers
 {
-    [Authorize]
+    [Authorize(Roles = "1,2,3")]
     public class ReportesController : Controller
     {
 

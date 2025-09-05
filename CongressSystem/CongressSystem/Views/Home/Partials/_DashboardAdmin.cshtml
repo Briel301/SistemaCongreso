@@ -5,7 +5,15 @@
         <div class="container-fluid bg-success text-white p-4 rounded-3 shadow">
             <div class="row">
                 <div class="col-md-12 d-flex align-items-center gap-1 gap-md-3">
-                    <img src="~/imagenes/EmprendeTecLogo.png" alt="icon-emprendetec" class="logo" /> @*Aquí irá el logo del congreso activo*@
+
+                    @if (Model.LogoCongreso == null)
+                    {
+                        <img src="~/imagenes/EmprendeTecLogo.png" alt="icon-emprendetec" class="logo" />
+                    }
+                    else
+                    {
+                        <img class="logo" src="data:image/png;base64,@Convert.ToBase64String(Model.LogoCongreso)" alt="Logo Congreso" />
+                    }
                     <span class="fs-2 fw-bold numeroCiclo">@Model.ciclo</span> @*Aquí irá el ciclo del congreso activo*@
                 </div>
             </div>

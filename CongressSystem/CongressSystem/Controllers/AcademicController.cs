@@ -22,6 +22,7 @@ namespace CongressSystem.Controllers
         }
 
         [HttpGet]
+        [Authorize(Roles = "1,2")]
         public IActionResult Ciclo(int? page, int? opcion, string busqueda, int? idCiclo)
         {
             int pageNumber = page ?? 1;
@@ -68,6 +69,7 @@ namespace CongressSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "1,2")]
         public IActionResult AccionCiclo(CicloVM.AccionCiclo model)
         {
             if (!ModelState.IsValid)
@@ -135,6 +137,7 @@ namespace CongressSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "1,2")]
         public IActionResult CambioEstadoCiclo(int idCiclo)
         {
             try
@@ -160,6 +163,7 @@ namespace CongressSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "1")]
         public IActionResult EliminarCiclo(int idCiclo)
         {
             try
@@ -187,6 +191,7 @@ namespace CongressSystem.Controllers
 
 
         [HttpGet]
+        [Authorize(Roles = "1,2")]
         public IActionResult Facultad(int? page, int? opcion, string busqueda, int? idFacultad)
         {
             int pageNumber = page ?? 1;
@@ -233,6 +238,7 @@ namespace CongressSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "1,2")]
         public IActionResult AccionFacultad(FacultadVM.AccionFacultad model)
         {
             if (!ModelState.IsValid)
@@ -300,6 +306,7 @@ namespace CongressSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "1,2")]
         public IActionResult CambioEstadoFacultad(int idFacultad)
         {
             try
@@ -325,6 +332,7 @@ namespace CongressSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "1")]
         public IActionResult EliminarFacultad(int idFacultad)
         {
             try
@@ -352,12 +360,21 @@ namespace CongressSystem.Controllers
 
 
         [HttpGet]
-        public IActionResult Carrera()
+        [Authorize(Roles = "1,2")]
+        public IActionResult Carrera(int? page)
         {
-            return View();
+            int pageNumber = page ?? 1;
+            int pageSize = 10;
+
+            var lista = _DBContext.Carreras.Include(c => c.IdFacultadNavigation).AsQueryable();
+            var pagedList = lista.ToPagedList(pageNumber, pageSize);
+
+
+            return View(pagedList);
         }
 
         [HttpGet]
+        [Authorize(Roles = "1,2")]
         public IActionResult Curso(int? page, int? opcion, string busqueda, int? idCurso)
         {
             int pageNumber = page ?? 1;
@@ -404,6 +421,7 @@ namespace CongressSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "1,2")]
         public IActionResult AccionCurso(CursoVM.AccionCurso model)
         {
             if (!ModelState.IsValid)
@@ -471,6 +489,7 @@ namespace CongressSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "1,2")]
         public IActionResult CambioEstadoCurso(int idCurso)
         {
             try
@@ -496,6 +515,7 @@ namespace CongressSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "1")]
         public IActionResult EliminarCurso(int idCurso)
         {
             try
@@ -523,6 +543,7 @@ namespace CongressSystem.Controllers
 
 
         [HttpGet]
+        [Authorize(Roles = "1,2")]
         public IActionResult Semestre(int? page, int? opcion, string busqueda, int? idSemestre)
         {
 
@@ -570,6 +591,7 @@ namespace CongressSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "1,2")]
         public IActionResult AccionSemestre(SemestreVM.AccionSemestre model)
         {
 
@@ -640,6 +662,7 @@ namespace CongressSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "1,2")]
         public IActionResult CambioEstadoSemestre(int idSemestre)
         {
             try
@@ -666,6 +689,7 @@ namespace CongressSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "1")]
         public IActionResult EliminarSemestre(int idSemestre)
         {
             try
@@ -692,6 +716,7 @@ namespace CongressSystem.Controllers
         }
 
         [HttpGet]
+        [Authorize(Roles = "1,2")]
         public IActionResult Jornada(int? page, int? opcion, string busqueda, int? idJornada)
         {
             int pageNumber = page ?? 1;
@@ -739,6 +764,7 @@ namespace CongressSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "1,2")]
         public IActionResult AccionJornada(JornadaVM.AccionJornada model)
         {
 
@@ -809,6 +835,7 @@ namespace CongressSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "1,2")]
         public IActionResult CambioEstadoJornada(int idJornada)
         {
             try
@@ -835,6 +862,7 @@ namespace CongressSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "1")]
         public IActionResult EliminarJornada(int idJornada)
         {
             try

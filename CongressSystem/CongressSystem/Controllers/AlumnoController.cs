@@ -26,6 +26,7 @@ namespace CongressSystem.Controllers
         }
 
         [HttpGet]
+        [Authorize(Roles = "4")]
         public IActionResult AsignacionCurso(int? page)
         {
             var Alumno = ObtenerAlumno();
@@ -139,6 +140,7 @@ namespace CongressSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "4")]
         public async Task<IActionResult> EliminarAsignacion(int idAsignacion)
         {
             try

@@ -28,5 +28,6 @@ namespace CongressSystem.ViewModels
 
         public int CantidadPersonas { get; set; }
 
+
     }
 }

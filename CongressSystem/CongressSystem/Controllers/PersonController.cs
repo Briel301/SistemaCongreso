@@ -198,6 +198,7 @@ namespace CongressSystem.Controllers
         }
 
         [HttpGet]
+        [Authorize(Roles = "1")]
         public IActionResult Administradores(int? page, int? opcion, string busqueda, int? idAdmin)
         {
          
@@ -261,6 +262,7 @@ namespace CongressSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "1")]
         public IActionResult AccionAdmin(AdminsVM.accionAdmin model)
         {
             if (!ModelState.IsValid)
@@ -372,6 +374,7 @@ namespace CongressSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "1")]
         public IActionResult CambioEstadoAdmin(int? idAdmin)
         {
             return CambioEstado(idAdmin, "Administradores", "administrador");
@@ -379,6 +382,7 @@ namespace CongressSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "1")]
         public IActionResult RestablecerPasswordAdmin(int? idAdmin)
         {
             return RestablecerPassword(idAdmin, "Administradores", "administrador");
@@ -386,12 +390,14 @@ namespace CongressSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "1")]
         public IActionResult EliminarAdmin(int? idAdmin)
         {
             return EliminarPersona(idAdmin, "Administradores", "administrador");
         }
 
         [HttpGet]
+        [Authorize(Roles = "1,2")]
         public IActionResult Alumnos(int? page, int? opcion, string busqueda, int? idEditar)
         {
             int pageNumber = page ?? 1;
@@ -448,6 +454,7 @@ namespace CongressSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "1,2")]
         public IActionResult EditarAlumno(ListasPersonasVM.editarPersona model)
         {
             return EditarPersona(model, "Alumnos", "alumno");
@@ -455,6 +462,7 @@ namespace CongressSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "1,2")]
         public IActionResult RestablecerPasswordAlumno(int? idPersona)
         {
             return RestablecerPassword(idPersona, "Alumnos", "alumno");
@@ -462,6 +470,7 @@ namespace CongressSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "1,2")]
         public IActionResult CambiarEstadoAlumno(int? idAlumno)
         {
             return CambioEstado(idAlumno, "Alumnos", "alumno");
@@ -469,12 +478,14 @@ namespace CongressSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "1")]
         public IActionResult EliminarAlumno(int? idAlumno)
         {
             return EliminarPersona(idAlumno, "Alumnos", "alumno");
         }
 
         [HttpGet]
+        [Authorize(Roles = "1,2")]
         public IActionResult Catedratico(int? page, int? opcion, string busqueda, int? idEditar)
         {
             int pageNumber = page ?? 1;
@@ -528,6 +539,7 @@ namespace CongressSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "1,2")]
         public IActionResult EditarCatedratico(ListasPersonasVM.editarPersona model)
         {
             return EditarPersona(model, "Catedratico", "catedrático");
@@ -535,12 +547,14 @@ namespace CongressSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "1,2")]
         public IActionResult CambiarEstadoCate(int? idCatedratico)
         {
             return CambioEstado(idCatedratico, "Catedratico", "catedrático");
         }     
 
         [HttpPost]
+        [Authorize(Roles = "1,2")]
         [ValidateAntiForgeryToken]
         public IActionResult RestablecerPasswordCate(int? idPersona)
         {
@@ -549,6 +563,7 @@ namespace CongressSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "1")]
         public IActionResult EliminarCate(int? idCatedratico)
         {
             return EliminarPersona(idCatedratico, "Catedratico", "catedrático");

@@ -1,0 +1,148 @@
+﻿@model CongressSystem.ViewModels.AuthenticationVM
+@{
+    ViewData["Title"] = "Autenticación Catedrático";
+    Layout = "~/Views/Shared/_LayoutAccess.cshtml";
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+
+@if (TempData["AlertTitle"] != null)
+{
+    @await Html.PartialAsync("_SweetAlert")
+}
+
+<style>
+    body {
+        background-color: #f7f9fc;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .form-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+    }
+
+    .form-container {
+        background-color: #fff;
+        border-radius: 20px;
+        padding: 40px;
+        max-width: 500px;
+        width: 100%;
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+        text-align: center;
+    }
+
+        .form-container img {
+            width: 200px;
+            margin-bottom: 20px;
+        }
+
+        .form-container h2 {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 30px;
+            color: #000;
+        }
+
+    .input-container {
+        position: relative;
+        display: flex;
+        align-items: center;
+        border: 2px solid #2f324f;
+        border-radius: 12px;
+        padding: 14px 18px;
+        background-color: white;
+        margin-bottom: 20px;
+    }
+
+        .input-container input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 1.4rem;
+            background-color: transparent;
+        }
+
+    .icon-info {
+        cursor: pointer;
+        font-size: 1.4rem;
+        margin-left: 10px;
+        color: #2f324f;
+    }
+
+    .login-btn {
+        width: 100%;
+        padding: 18px;
+        border: none;
+        border-radius: 100px;
+        background-color: #2f324f;
+        color: white;
+        font-size: 1.4rem;
+        font-weight: bold;
+        transition: background-color 0.3s ease;
+    }
+
+        .login-btn:hover {
+            background-color: #444766;
+        }
+
+    .text-danger {
+        font-size: 1rem;
+        margin-top: 5px;
+        display: block;
+        text-align: left;
+    }
+</style>
+
+<div style="position:fixed; top:20px; left:20px; z-index:1000;">
+    <a asp-action="login" asp-controller="Access" class="btn">
+        <i class="bi bi-arrow-left text-white fs-5"></i>
+        <span class="text-white fs-5 fw-bold">Regresar</span>
+    </a>
+</div>
+
+<div class="form-wrapper">
+    <div class="form-container">
+        <img src="~/imagenes/EmprendeTecNegro.png" alt="Emprendetec Logo" class="logo" />
+        <h2>Autenticación</h2>
+
+        <form asp-controller="CatedraticoAccess" asp-action="AuthenticationCatedratico" method="post">
+            @Html.AntiForgeryToken()
+
+            <div class="input-container">
+                <input asp-for="Ticket" type="text" class="form-control" id="ticket" maxlength="17"
+                       style="text-transform: uppercase;" placeholder="XXXXXXXX-XXXXXXXX" />
+                <span class="icon-info" data-bs-toggle="modal" data-bs-target="#infoModal">&#9432;</span>
+            </div>
+
+            <span asp-validation-for="Ticket" class="text-danger"></span>
+
+            <button type="submit" class="login-btn">Autenticar</button>
+        </form>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="infoModal" tabindex="-1" aria-labelledby="infoModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="infoModalLabel">¿Dónde encuentro el número de mi ticket?</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                <img src="~/imagenes/Ejemplo Ticket.png" alt="Ejemplo ticket" width="100%">
+                Tu número de ticket está en el correo de confirmación o en el ticket físico entregado al registrarte.
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/js/ValidationTicket.js"></script>
