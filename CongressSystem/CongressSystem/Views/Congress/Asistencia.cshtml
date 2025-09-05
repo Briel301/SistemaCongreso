@@ -22,34 +22,41 @@
     </div>
 
     <!-- Formulario de búsqueda -->
-    <div class="row mt-4 d-flex justify-content-center">
+    <div class="row mt-4">
         <form method="get" asp-action="Asistencia">
-            <div class="row">
-                <label>Filtrar por:</label>
+            <div class="text-center mb-2">
+                <h5>Filtrar por:</h5>
             </div>
-            <div class="row mt-1">
-                <div class="col-sm-12 col-md-6 col-lg-4 text-center">
-                    <select class="form-select mt-2 mb-2" name="opcion">
+
+            <div class="d-flex justify-content-center align-items-center flex-wrap gap-2">
+
+                <div>
+                    <select class="form-select" name="opcion" style="min-width:150px;">
                         <option value="1" selected="@(ViewBag.OpcionSeleccionada != null && ViewBag.OpcionSeleccionada == 1 ? "selected" : null)">Carné</option>
                         <option value="2" selected="@(ViewBag.OpcionSeleccionada != null && ViewBag.OpcionSeleccionada == 2 ? "selected" : null)">Nombres</option>
                         <option value="3" selected="@(ViewBag.OpcionSeleccionada != null && ViewBag.OpcionSeleccionada == 3 ? "selected" : null)">Ticket</option>
                     </select>
                 </div>
-                <div class="ccol-sm-12 col-md-6 col-lg-4 text-center">
-                    <input class="form-control mt-2 mb-2" type="text" name="busqueda" placeholder="Buscar..." value="@(ViewBag.Busqueda ?? "")" />
+
+                <div>
+                    <input class="form-control" type="text" name="busqueda" placeholder="Buscar..." value="@(ViewBag.Busqueda ?? "")" style="min-width:250px;" />
                 </div>
-                <div class="col-sm-12 col-md-12 col-lg-4 text-center">
-                    <button class="btn btn-outline-info mt-2 mb-2 text-center" type="submit">Realizar búsqueda</button>
+
+                <div>
+                    <button class="btn btn-outline-info" type="submit">Buscar</button>
                 </div>
+
             </div>
         </form>
     </div>
+
+
 
     <!-- Resultados en cards -->
     <div class="row mt-4">
         @if (Model != null && Model.Count > 0)
         {
-            <h2 class="text-center mb-4">Coincidencias encontradas</h2>
+            <h2 class="text-center mt-4 mb-4">Coincidencias encontradas</h2>
 
             @foreach (var a in Model)
             {

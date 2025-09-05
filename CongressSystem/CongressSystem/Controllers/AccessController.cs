@@ -9,9 +9,8 @@ using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication;
-using Microsoft.AspNetCore.Identity;
-using System;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.AspNetCore.Hosting;
 
 
 namespace CongressSystem.Controllers
@@ -21,11 +20,13 @@ namespace CongressSystem.Controllers
 
         private readonly CongressSystemContext _DBContext;
         private readonly EmailService _emailService;
+        private readonly IWebHostEnvironment _env;
 
-        public AccessController(CongressSystemContext context, EmailService emailService)
+        public AccessController(CongressSystemContext context, EmailService emailService, IWebHostEnvironment env)
         {
             _DBContext = context;
             _emailService = emailService;
+            _env = env;
         }
 
         [HttpGet]
@@ -210,11 +211,14 @@ namespace CongressSystem.Controllers
 
                 HttpContext.Session.Remove("TicketIngresado");
 
-                // Enviar correo
-                string path = Path.Combine(Directory.GetCurrentDirectory(), "EmailTemplates", "Credentials_Template.html");
+                string path = Path.Combine(_env.ContentRootPath, "EmailTemplates", "Credentials_Template.html");
                 string content = System.IO.File.ReadAllText(path);
+                string htmlBody = string.Format(content,
+                    persona.NombresPersona,
+                    persona.ApellidosPersona,
+                    persona.UsuarioPersona,
+                    password);
 
-                string htmlBody = string.Format(content, persona.NombresPersona, persona.ApellidosPersona, persona.UsuarioPersona, password);
 
                 var emailDTO = new EmailDTO
                 {

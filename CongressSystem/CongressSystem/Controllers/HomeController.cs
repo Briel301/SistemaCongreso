@@ -70,6 +70,8 @@ public class HomeController : Controller
             int ticketsPendientes = await _DBContext.Tickets
                 .Where(t => t.IdCongreso == idCongreso.Value && t.EstadoTicket == false).CountAsync();
 
+            ticketsRegistrados -= 1;
+
             var modelo = new DashBoardVM
             {
                 ciclo = congreso.IdCicloNavigation.NombreCiclo,

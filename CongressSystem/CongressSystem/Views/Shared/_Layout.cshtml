@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - Emprendetec</title>
     <script type="importmap"></script>
+    <link rel="icon" type="image/png" href="~/UdeO-Escudo.png" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/sidebar.css" asp-append-version="true" />
@@ -17,18 +18,20 @@
         <div class="left">
             <div class="menu-container">
                 <div class="menu">
-                    <img src="~/imagenes/iconos_sb/icono_menu.svg" class="icono_menu" alt="" />
+                    <img src="~/imagenes/iconos_sb/icono_menu.svg" class="icono_menu btn-usuario" alt="" />
                 </div>
             </div>
             <div class="brand">
-                <img src="~/imagenes/EmprendeTecLogo.png" alt="icon-emprendetec" class="logo" />
+                <a title="Página de inicio" asp-controller="HomePage" asp-action="Index" class="btn-usuario">
+					<img src="~/imagenes/EmprendeTecLogo.png" alt="icon-emprendetec" class="logo" />
+				</a>
             </div>
         </div>
         <div class="right">
-            <a asp-controller="Home" asp-action="Perfil" class="btn-usuario">
+            <a title="Mi perfil" asp-controller="Home" asp-action="Perfil" class="btn-usuario">
                 <img src="~/imagenes/iconos_sb/icono-usuario.svg" class="icon_logout" alt="" />
             </a>
-            <a asp-controller="Home" asp-action="GoOut" class="btn-logout text-white">
+            <a title="Cerrar Sesión" asp-controller="Home" asp-action="GoOut" class="btn-logout text-white">
                 <img src="~/imagenes/iconos_sb/icono_logout.svg" class="icon_logout" alt="" />
             </a>
         </div>

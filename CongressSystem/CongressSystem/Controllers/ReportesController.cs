@@ -79,6 +79,11 @@ namespace CongressSystem.Controllers
             // Fechas de exposiciones
             var fechas = new List<DateTime>();
             var alumnos = new List<Persona>();
+            string carrera = "";
+            string jornada = "";
+            string semestre = "";
+            string curso = "";
+
             List<listaAsistencia> asistencias = new List<listaAsistencia>();
 
 
@@ -113,6 +118,18 @@ namespace CongressSystem.Controllers
                     .Distinct()
                     .ToList();
 
+                var buscarCarrera = _DBContext.Carreras.Find(carreraId);
+                carrera = buscarCarrera.NombreCarrera;
+
+                var buscarJornada = _DBContext.Jornada.Find(jornadaId);
+                jornada = buscarJornada.NombreJornada;
+
+                var buscarSemestre = _DBContext.Pensums.Include(s => s.IdSemestreNavigation).FirstOrDefault(s => s.IdPensum == pensumId);
+                semestre = buscarSemestre.IdSemestreNavigation.NombreSemestre;
+
+                var buscarCurso = _DBContext.DetallePensums.Include(c => c.IdCursoNavigation).FirstOrDefault(c => c.IdDetallePensum == cursoId);
+                curso = buscarCurso.IdCursoNavigation.NombreCurso;
+
             }
 
             var modelo = new ReporteVM
@@ -124,7 +141,12 @@ namespace CongressSystem.Controllers
                 PensumId = pensumId,
                 CursoId = cursoId,
                 Alumnos = alumnos,
-                AsistenciaAlumnos = asistencias
+                AsistenciaAlumnos = asistencias,
+                Carrera = carrera,
+                Jornada = jornada,
+                Semestre = semestre,
+                Curso = curso
+                
             };
 
             return View(modelo);

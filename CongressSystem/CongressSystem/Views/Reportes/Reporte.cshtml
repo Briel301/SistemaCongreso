@@ -4,104 +4,124 @@
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<h1>Reportes de Asistencia</h1>
+<!-- ENCABEZADO -->
+<div class="container py-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="p-5 rounded shadow text-center" style="background-color: #3d405b; color: white;">
+                <h1 class="h3 fw-bold mb-1">Reporte de Asistencia</h1>
+            </div>
+        </div>
+    </div>
+</div>
 
+<!-- FILTROS -->
 <form method="get">
-    <div class="container rounded-3 bg-body-tertiary mt-3 p-4">
-
+    <div class="container rounded-3 bg-light shadow-sm p-4 mb-4">
         <div class="row g-3 justify-content-center mb-3">
             <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                <label class="form-label fw-bold">Facultad</label>
                 <select id="facultadSelect" name="facultadId" class="form-select" asp-items="ViewBag.Facultades"></select>
             </div>
 
             <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                <label class="form-label fw-bold">Carrera</label>
                 <select id="carreraSelect" name="carreraId" class="form-select" asp-items="ViewBag.Carreras"></select>
             </div>
 
             <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                <label class="form-label fw-bold">Jornada</label>
                 <select id="jornadaSelect" name="jornadaId" class="form-select" asp-items="ViewBag.Jornadas"></select>
             </div>
         </div>
 
         <div class="row g-3 justify-content-center mb-3">
             <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                <label class="form-label fw-bold">Semestre</label>
                 <select id="semestreSelect" name="pensumId" class="form-select" asp-items="ViewBag.Semestres"></select>
             </div>
 
             <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                <label class="form-label fw-bold">Curso</label>
                 <select id="cursoSelect" name="cursoId" class="form-select" asp-items="ViewBag.Cursos"></select>
             </div>
         </div>
 
         <div class="row justify-content-center">
-            <div class="col-12 col-sm-4 col-md-3 text-center">
-                <button type="submit" class="btn btn-primary w-100">Buscar</button>
+            <div class="col-12 col-sm-4 col-md-3 text-center mt-3">
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="bi bi-search me-2"></i> Buscar
+                </button>
             </div>
         </div>
     </div>
 </form>
 
-<br />
-<br />
+<!-- INFORMACIÓN SELECCIONADA -->
+@if (Model.Carrera != null && Model.Carrera != "")
+{
+    <div class="text-center mb-4">
+        <h4 class="fw-bold">@Model.Carrera - @Model.Jornada</h4>
+        <p class="mb-0">@Model.Curso - @Model.Semestre Semestre</p>
+    </div>
+}
 
-<div class="containeratio table-responsive">
-    @if ((Model.FechasExpoCarrera != null && Model.FechasExpoCarrera.Any()))
+<!-- TABLA DE REPORTE -->
+<div class="table-responsive container">
+    @if (Model.FechasExpoCarrera != null && Model.FechasExpoCarrera.Any())
     {
-
         @if (Model.Alumnos != null && Model.Alumnos.Any())
         {
-            <table class="table text-center">
+            <table class="table table-hover table-striped table-bordered text-center align-middle">
                 <thead>
                     <tr>
-                        <td>Carné</td>
-                        <td>Nombres y Apellidos</td>
+                        <th>Carné</th>
+                        <th>Nombres y Apellidos</th>
                         @foreach (var fecha in Model.FechasExpoCarrera)
                         {
-                            <td>@fecha.ToString("dd/MM/yyyy")</td>
+                            <th>@fecha.ToString("dd/MM/yyyy")</th>
                         }
                     </tr>
                 </thead>
-
                 <tbody>
                     @foreach (var alumn in Model.Alumnos)
                     {
                         <tr>
                             <td>@alumn.CarnePersona</td>
-                            <td>@alumn.NombresPersona @alumn.ApellidosPersona</td>
+                            <td class="text-start">@alumn.NombresPersona @alumn.ApellidosPersona</td>
 
-                            @foreach(var asis in Model.AsistenciaAlumnos)
+                            @foreach (var asis in Model.AsistenciaAlumnos)
                             {
-                                if(asis.CodigoPersona == alumn.CodigoPersona)
+                                if (asis.CodigoPersona == alumn.CodigoPersona)
                                 {
                                     @if (asis.EstadoAsistencia)
                                     {
-                                        <td><i class="bi bi-check text-bg-success"></i></td>
+                                        <td><i class="bi bi-check text-success"></i></td>
                                     }
                                     else
                                     {
                                         <td><i class="bi bi-x-circle text-danger"></i></td>
                                     }
-                                    
                                 }
                             }
                         </tr>
                     }
                 </tbody>
-
             </table>
         }
         else
         {
-            <div class="alert alert-info text-center">
-                No hay alumnos matriculados a este curso.
+            <div class="alert alert-info text-center d-flex align-items-center justify-content-center p-3 shadow-sm">
+                <i class="bi bi-exclamation-circle-fill me-2"></i>
+                No hay alumnos matriculados en este curso.
             </div>
         }
-
     }
     else
     {
-        <div class="alert alert-info text-center">
-            No hay registros para mostrar. Por favor seleccione los filtros y presione Buscar.
+        <div class="alert alert-info text-center d-flex align-items-center justify-content-center p-3 shadow-sm">
+            <i class="bi bi-info-circle-fill me-2"></i>
+            Seleccione los filtros y presione "Buscar" para obtener el reporte.
         </div>
     }
 </div>

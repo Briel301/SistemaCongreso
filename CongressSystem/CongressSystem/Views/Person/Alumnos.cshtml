@@ -93,14 +93,19 @@
         </div>
     </div>
 
-    <div class="row justify-content-center mt-3 mb-3">
-        <div class="col">
-            Haz click en este icono para eliminar permanentemente al alumno
-            <button disabled class="btn btn-sm btn-danger" type="submit">
-                <i class="bi bi-trash"></i>
-            </button>
+
+    @if (User.IsInRole("1"))
+    {
+        <div class="row justify-content-center mt-3 mb-3">
+            <div class="col">
+                Haz click en este icono para eliminar permanentemente al alumno
+                <button disabled class="btn btn-sm btn-danger" type="submit">
+                    <i class="bi bi-trash"></i>
+                </button>
+            </div>
         </div>
-    </div>
+    }
+    
 
     @if (Model.oPersonas != null && Model.oPersonas.Any())
     {
@@ -157,7 +162,7 @@
 
                                     @if (alumnos.EstadoPersona)
                                     {
-                                        <form asp-controller="Person" asp-action="CambiarEstadoAlumno" asp-route-idAlumno="@alumnos.CodigoPersona" id="ConfirmDelet-@alumnos.CodigoPersona" method="post" style="display:inline;">
+                                        <form asp-controller="Person" asp-action="CambiarEstadoAlumno" asp-route-idAlumno="@alumnos.CodigoPersona" id="ConfirmDes-@alumnos.CodigoPersona" method="post" style="display:inline;">
                                             @Html.AntiForgeryToken()
                                             <button title="Desactivar Alumno" class="btn btn-sm btn-secondary me-1" type="submit">
                                                 <i class="bi bi-person-x"></i>
@@ -267,6 +272,7 @@
     </div>
 }
 
+<script src="~/js/DesactivarRegistro.js"></script>
 <script src="~/js/ConfirmDelete.js"></script>
 <script src="~/js/RestablecerPassword.js"></script>
 <script src="~/js/ActivarRegistro.js"></script>

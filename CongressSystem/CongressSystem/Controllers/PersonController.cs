@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using X.PagedList.Extensions;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.AspNetCore.Hosting;
 
 namespace CongressSystem.Controllers
 {
@@ -14,12 +15,14 @@ namespace CongressSystem.Controllers
     public class PersonController : Controller
     {
         private readonly CongressSystemContext _DBContext;
-        private readonly EmailService _emailService;
+        private readonly EmailService _emailService; 
+        private readonly IWebHostEnvironment _env;
 
-        public PersonController(CongressSystemContext context, EmailService emailService)
+        public PersonController(CongressSystemContext context, EmailService emailService, IWebHostEnvironment env)
         {
             _DBContext = context;
-            _emailService = emailService;
+            _emailService = emailService; 
+            _env = env;
         }
 
         public IActionResult EditarPersona(ListasPersonasVM.editarPersona model, string vista, string personMenssege)
@@ -126,15 +129,19 @@ namespace CongressSystem.Controllers
                 persona.PasswordPersona = passwordHash;
                 _DBContext.SaveChanges();
 
-                // enviar correo
-                string path = Path.Combine(Directory.GetCurrentDirectory(), "EmailTemplates", "Credentials_Template.html");
+                //enviar correo
+                string path = Path.Combine(_env.ContentRootPath, "EmailTemplates", "PasswordReset_Template.html");
+
+                // Leer el contenido
                 string content = System.IO.File.ReadAllText(path);
 
+                // Reemplazar los valores
                 string htmlBody = string.Format(content,
                     persona.NombresPersona,
                     persona.ApellidosPersona,
                     persona.UsuarioPersona,
                     password);
+
 
                 var emailDTO = new EmailDTO
                 {

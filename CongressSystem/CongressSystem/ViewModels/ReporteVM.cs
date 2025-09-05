@@ -11,6 +11,11 @@ namespace CongressSystem.ViewModels
         public int? PensumId { get; set; }
         public int? CursoId { get; set; }
 
+        public string? Carrera { get; set; }
+        public string? Jornada { get; set; }
+        public string? Semestre { get; set; }
+        public string? Curso { get; set; }
+
         public List<DateTime> FechasExpoCarrera { get; set; }
         public List<listaAsistencia> AsistenciaAlumnos { get; set; }
         public List<Persona> Alumnos { get; set; }

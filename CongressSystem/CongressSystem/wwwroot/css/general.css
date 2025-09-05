@@ -1,4 +1,4 @@
-﻿﻿body {
+﻿﻿﻿body {
     overflow-x: hidden;
 }
 
@@ -153,7 +153,7 @@
 
 /* Fondo azul y texto blanco del offcanvas */
 .offcanvas.offcanvas-end {
-    background-color: #3D405B; /* Azul oscuro, puedes cambiarlo */
+    background-color: #3D405B;
     color: white;
 }
 
@@ -194,4 +194,9 @@
         font-size: 18px;
         border-radius: 8px;
     }
+}
+
+/* Sección para el footer */
+.piePagina {
+    background-color: #3D405B;
 }
