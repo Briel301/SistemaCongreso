@@ -121,27 +121,32 @@ namespace CongressSystem.Controllers
 
             try
             {
-                // nueva contraseña
+                // Generar nueva contraseña
                 string password = PasswordUtil.generateRandomPassword();
                 string passwordHash = PasswordUtil.ConvertSHA3_512(password);
 
-                // Guarda el hash en la DB
+                // Guardar hash en la DB
                 persona.PasswordPersona = passwordHash;
                 _DBContext.SaveChanges();
 
-                //enviar correo
-                string path = Path.Combine(_env.ContentRootPath, "EmailTemplates", "PasswordReset_Template.html");
+                // Ruta segura usando WebRootPath
+                string path = Path.Combine(_env.WebRootPath, "EmailTemplates", "PasswordReset_Template.html");
 
-                // Leer el contenido
+                if (!System.IO.File.Exists(path))
+                {
+                    AlertUtil.SetAlert(this, "¡Error!", $"No se encontró la plantilla de correo en: {path}", "error", true);
+                    return RedirectToAction(vista);
+                }
+
+                // Leer contenido de la plantilla
                 string content = System.IO.File.ReadAllText(path);
 
-                // Reemplazar los valores
+                // Reemplazar valores en el HTML
                 string htmlBody = string.Format(content,
                     persona.NombresPersona,
                     persona.ApellidosPersona,
                     persona.UsuarioPersona,
                     password);
-
 
                 var emailDTO = new EmailDTO
                 {
@@ -153,7 +158,7 @@ namespace CongressSystem.Controllers
                 bool emailSent = _emailService.Enviar(emailDTO);
 
                 if (emailSent)
-                    AlertUtil.SetAlert(this, "¡Exito!", "Se han enviado sus credenciales al correo.", "success", true);
+                    AlertUtil.SetAlert(this, "¡Éxito!", "Se han enviado sus credenciales al correo.", "success", true);
                 else
                     AlertUtil.SetAlert(this, "¡Error!", "No se ha logrado enviarle sus credenciales.", "error", true);
             }
@@ -164,6 +169,7 @@ namespace CongressSystem.Controllers
 
             return RedirectToAction(vista);
         }
+
 
         public IActionResult EliminarPersona(int? idPersona, string vista, string personMenssege)
         {
