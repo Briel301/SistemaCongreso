@@ -174,8 +174,8 @@ namespace CongressSystem.Controllers
                 }
 
                 var ticketEntity = await _DBContext.Tickets
-                     .Where(t => t.Ticket1 == ticket && !t.EstadoTicket && t.IdCongresoNavigation.EstadoCongreso)
-                     .FirstOrDefaultAsync();
+                    .Where(t => t.Ticket1 == ticket && !t.EstadoTicket && t.IdCongresoNavigation.EstadoCongreso)
+                    .FirstOrDefaultAsync();
 
                 if (ticketEntity == null)
                 {
@@ -201,7 +201,6 @@ namespace CongressSystem.Controllers
                     EstadoPersona = true
                 };
 
-                // Actualización datos del ticket: fechaRegistro = fecha de registro
                 ticketEntity.EstadoTicket = true;
                 ticketEntity.FechaRegistro = DateTime.Now;
 
@@ -210,7 +209,7 @@ namespace CongressSystem.Controllers
 
                 HttpContext.Session.Remove("TicketIngresado");
 
-                // Ruta segura usando WebRootPath
+                // Ruta segura en wwwroot
                 string path = Path.Combine(_env.WebRootPath, "EmailTemplates", "Credentials_Template.html");
 
                 if (!System.IO.File.Exists(path))
@@ -236,13 +235,9 @@ namespace CongressSystem.Controllers
                 bool emailSent = _emailService.Enviar(emailDTO);
 
                 if (emailSent)
-                {
-                    AlertUtil.SetAlert(this, "¡Éxito!", "Se han enviado sus credenciales al correo proporcionado. Por favor, revise su bandeja de entrada o la carpeta de spam.", "success", true);
-                }
+                    AlertUtil.SetAlert(this, "¡Éxito!", "Se han enviado sus credenciales al correo proporcionado.", "success", true);
                 else
-                {
-                    AlertUtil.SetAlert(this, "¡Error!", "No se logró enviar las credenciales. Por favor, contacte al administrador.", "error", true);
-                }
+                    AlertUtil.SetAlert(this, "¡Error!", "No se logró enviar las credenciales. Contacte al administrador.", "error", true);
 
                 return RedirectToAction("Login", "Access");
             }
@@ -252,6 +247,8 @@ namespace CongressSystem.Controllers
                 return View(model);
             }
         }
+
+
 
 
     }

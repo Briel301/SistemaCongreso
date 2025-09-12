@@ -10,6 +10,7 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/OrdenTabla.js"></script>
 }
 
 @if (TempData["AlertTitle"] != null)
@@ -78,7 +79,7 @@
         </div>
     }
     <div class="table-responsive">
-        <table class="table table-hover table-striped table-bordered text-center">
+        <table class="table table-hover table-striped table-bordered text-center" id="OrdenTabla">
             <thead>
                 <tr>
                     <th>ID</th>
@@ -153,7 +154,7 @@
     </div>
 
     <!--Paginación-->
-    <div class="d-flex justify-content-center">
+    <div class="d-flex justify-content-center mt-3">
         @Html.PagedListPager(
                  Model.oJornada,
                  page => Url.Action("Jornada", new

@@ -121,15 +121,13 @@ namespace CongressSystem.Controllers
 
             try
             {
-                // Generar nueva contraseña
                 string password = PasswordUtil.generateRandomPassword();
                 string passwordHash = PasswordUtil.ConvertSHA3_512(password);
 
-                // Guardar hash en la DB
                 persona.PasswordPersona = passwordHash;
                 _DBContext.SaveChanges();
 
-                // Ruta segura usando WebRootPath
+                // Ruta segura en wwwroot
                 string path = Path.Combine(_env.WebRootPath, "EmailTemplates", "PasswordReset_Template.html");
 
                 if (!System.IO.File.Exists(path))
@@ -138,10 +136,7 @@ namespace CongressSystem.Controllers
                     return RedirectToAction(vista);
                 }
 
-                // Leer contenido de la plantilla
                 string content = System.IO.File.ReadAllText(path);
-
-                // Reemplazar valores en el HTML
                 string htmlBody = string.Format(content,
                     persona.NombresPersona,
                     persona.ApellidosPersona,
@@ -160,7 +155,7 @@ namespace CongressSystem.Controllers
                 if (emailSent)
                     AlertUtil.SetAlert(this, "¡Éxito!", "Se han enviado sus credenciales al correo.", "success", true);
                 else
-                    AlertUtil.SetAlert(this, "¡Error!", "No se ha logrado enviarle sus credenciales.", "error", true);
+                    AlertUtil.SetAlert(this, "¡Error!", "No se logró enviar las credenciales.", "error", true);
             }
             catch (Exception ex)
             {
@@ -169,6 +164,8 @@ namespace CongressSystem.Controllers
 
             return RedirectToAction(vista);
         }
+
+
 
 
         public IActionResult EliminarPersona(int? idPersona, string vista, string personMenssege)

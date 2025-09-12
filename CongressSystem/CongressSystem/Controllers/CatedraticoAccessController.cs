@@ -111,7 +111,15 @@ namespace CongressSystem.Controllers
 
                 HttpContext.Session.Remove("TicketIngresado");
 
-                string path = Path.Combine(_env.ContentRootPath, "EmailTemplates", "Credentials_Template.html");
+                // Ruta segura en wwwroot
+                string path = Path.Combine(_env.WebRootPath, "EmailTemplates", "Credentials_Template.html");
+
+                if (!System.IO.File.Exists(path))
+                {
+                    AlertUtil.SetAlert(this, "¡Error!", $"No se encontró la plantilla de correo en: {path}", "error");
+                    return View(model);
+                }
+
                 string content = System.IO.File.ReadAllText(path);
                 string htmlBody = string.Format(content,
                     persona.NombresPersona,
