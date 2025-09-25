@@ -115,6 +115,30 @@ public class HomeController : Controller
         
     }
 
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Cometario(int CodigoAsistencia, string Comentario, int Calificacion)
+    {
+        if (string.IsNullOrWhiteSpace(Comentario) || Calificacion < 1 || Calificacion > 5)
+        {
+            AlertUtil.SetAlert(this, "!Aviso!", "Debe escribir un comentario y seleccionar una calificación.", "info", true);
+            return RedirectToAction("Index", "Home");
+        }
+
+        var asistencia = _DBContext.Asistencia.Find(CodigoAsistencia);
+        if (asistencia != null)
+
+        {
+            asistencia.Comentario = Comentario;
+            asistencia.Calificacion = Calificacion;
+            asistencia.FechaComentario = DateTime.Now;
+            _DBContext.SaveChanges();
+        }
+
+        AlertUtil.SetAlert(this, "!Éxito!", "Su comentario ha sido enviado.", "success", timer:1500);
+        return RedirectToAction("Index", "Home");
+    }
+
     [HttpGet]
     [Authorize(Roles = "1,2,3,4")]
     public IActionResult Perfil()

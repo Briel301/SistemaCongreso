@@ -1,4 +1,5 @@
 ﻿using CongressSystem.Models;
+using System.ComponentModel.DataAnnotations;
 using X.PagedList;
 
 namespace CongressSystem.ViewModels
@@ -6,13 +7,38 @@ namespace CongressSystem.ViewModels
     public class ExposicionVM
     {
 
-        public Exposicion oExposicion { get; set; } = new Exposicion();
+        public class AccionExposicion
+        {
+            public int CodigoExposicion { get; set; }
 
-        public IPagedList<Exposicion> ListaExposiciones { get; set; }
+            [Required(ErrorMessage = "Debe seleccionar un congreso")]
+            public int IdCongreso { get; set; }
 
-        public List<Congreso> ListaCongresos { get; set; } = new List<Congreso>();
-        public List<Congresistum> ListaCongresistas { get; set; } = new List<Congresistum>();
-        public List<ExposicionCarrera> ListaCarreras { get; set; } = new List<ExposicionCarrera>();
+            [Required(ErrorMessage = "Debe seleccionar un congresista")]
+            public int CodigoCongresista { get; set; }
+
+            [Required(ErrorMessage = "El nombre de la exposición es obligatorio")]
+            public string NombreExposicion { get; set; } = null!;
+
+            [Required(ErrorMessage = "La fecha de la exposición es obligatoria")]
+            public DateOnly FechaExposicion { get; set; }
+
+            [Required(ErrorMessage = "La hora de la exposición es obligatoria")]
+            public TimeOnly HoraExposicion { get; set; }
+
+            [Required(ErrorMessage = "El salón de la exposición es obligatorio")]
+            public string SalaExposicion { get; set; } = null!;
+
+            public bool EstadoExposicion { get; set; }
+        }
+
+        public class ListaVM
+        {
+            public IPagedList<Exposicion> oExposicion { get; set; }
+
+            public AccionExposicion Accion { get; set; }
+
+        }
 
     }
 }

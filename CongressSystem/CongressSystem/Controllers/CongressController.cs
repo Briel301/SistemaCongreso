@@ -207,6 +207,7 @@ namespace CongressSystem.Controllers
         }
 
         [HttpGet]
+        [Authorize(Roles = "1,2")]
         public IActionResult Congreso(int? page, string busqueda, int? idCongreso)
         {
             ViewBag.Ciclos = _DBContext.Ciclos
@@ -271,6 +272,7 @@ namespace CongressSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "1,2")]
         public IActionResult AccionCongreso(CongresoVM.AccionCongreso model)
         {
             if (!ModelState.IsValid)
@@ -366,6 +368,7 @@ namespace CongressSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "1,2")]
         public IActionResult CambioEstadoCongreso(int idCongreso)
         {
             try
@@ -391,6 +394,7 @@ namespace CongressSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "1")]
         public IActionResult EliminarCongreso(int idCongreso)
         {
             try
@@ -419,155 +423,448 @@ namespace CongressSystem.Controllers
 
         [HttpGet]
         [Authorize(Roles = "1,2")]
-        public IActionResult Conferencia(int? page)
+        public IActionResult Conferencia(int? page, int? opcion, string busqueda, int? idConferencia)
         {
             int pageNumber = page ?? 1;
-            int pageSize = 6;
+            int pageSize = 12;
 
-            var exposiciones = _DBContext.Exposicions
-                .Include(e => e.IdCongresoNavigation)
-                .Include(e => e.CodigoCongresistaNavigation)
-                .OrderBy(e => e.NombreExposicion)
-                .ToPagedList(pageNumber, pageSize);
+            var lista = _DBContext.Exposicions.Include(e => e.CodigoCongresistaNavigation).AsQueryable();
 
-            var vm = new ExposicionVM
+           
+            if (opcion.HasValue)
+                lista = lista.Where(e => e.IdCongreso == opcion.Value);
+
+            if (User.IsInRole("2"))
+                lista = lista.Where(e => e.EstadoExposicion);
+
+           
+            if (!string.IsNullOrEmpty(busqueda))
+                lista = lista.Where(e => e.NombreExposicion.Contains(busqueda));
+
+            var pagedList = lista.OrderByDescending(e => e.CodigoExposicion)
+                                 .ToPagedList(pageNumber, pageSize);
+
+            ExposicionVM.AccionExposicion eConferencia = null;
+
+            if (idConferencia.HasValue)
             {
-                ListaExposiciones = exposiciones,
-                oExposicion = new Exposicion()
+                if (idConferencia.Value != 0)
                 {
-                    EstadoExposicion = true,
-                    FechaExposicion = DateTime.Now
-                },
-                ListaCongresos = _DBContext.Congresos.ToList(),
-                ListaCongresistas = _DBContext.Congresista.ToList(),
-                ListaCarreras = _DBContext.ExposicionCarreras.ToList()
+                    var conferencia = _DBContext.Exposicions.FirstOrDefault(c => c.CodigoExposicion == idConferencia.Value);
+
+                    if (conferencia != null)
+                    {
+                        eConferencia = new ExposicionVM.AccionExposicion
+                        {
+                            CodigoExposicion = conferencia.CodigoExposicion,
+                            IdCongreso = conferencia.IdCongreso,
+                            CodigoCongresista = conferencia.CodigoCongresista,
+                            NombreExposicion = conferencia.NombreExposicion,
+                            FechaExposicion = DateOnly.FromDateTime(conferencia.FechaExposicion),
+                            HoraExposicion = TimeOnly.FromDateTime(conferencia.FechaExposicion),
+                            SalaExposicion = conferencia.SalaExposicion,
+                        };
+                    }
+                }
+                else
+                {
+                    eConferencia = new ExposicionVM.AccionExposicion();
+                }
+            }
+
+            var model = new ExposicionVM.ListaVM
+            {
+                oExposicion = pagedList,
+                Accion = eConferencia
             };
 
-            return View("Conferencia", vm);
+            var congresos = _DBContext.Congresos
+                                      .Where(f => f.EstadoCongreso)
+                                      .Include(c => c.IdCicloNavigation)
+                                      .ToList();
+
+
+            ViewBag.Congresos = new SelectList(congresos, "IdCongreso", "TituloCongreso", opcion);
+            ViewBag.Busqueda = busqueda ?? "";
+
+            ViewBag.CongresoAccion = _DBContext.Congresos.Where(c => c.EstadoCongreso)
+            .Select(r => new SelectListItem { Value = r.IdCongreso.ToString(), Text = r.TituloCongreso })
+            .ToList();
+
+            ViewBag.Congresista = _DBContext.Congresista.Where(c => c.EstadoCongresista)
+                .Include(c => c.CodigoAbreviaturaNavigation)
+            .Select(r => new SelectListItem { Value = r.CodigoCongresista.ToString(), Text = r.CodigoAbreviaturaNavigation.Abreviatura1 + r.NombresCongresista})
+            .ToList();
+
+            return View(model);
         }
 
-        // create post
         [HttpPost]
         [ValidateAntiForgeryToken]
         [Authorize(Roles = "1,2")]
-        public IActionResult Conferencia(ExposicionVM modelo)
+        public IActionResult AccionConferencia(ExposicionVM.AccionExposicion model, int? opcion)
         {
-            try
+            
+            if (!ModelState.IsValid)
             {
-                var nuevaExposicion = new Exposicion
+                // recragar lista de paginacion
+                var lista = _DBContext.Exposicions.Include(e => e.CodigoCongresistaNavigation).AsQueryable();
+
+                if (opcion.HasValue)
+                    lista = lista.Where(e => e.IdCongreso == opcion.Value);
+
+                if (User.IsInRole("2"))
+                    lista = lista.Where(e => e.EstadoExposicion);
+
+                var pagedList = lista.ToPagedList(1, 12);
+
+                var vm = new ExposicionVM.ListaVM
                 {
-                    IdCongreso = modelo.oExposicion.IdCongreso,
-                    CodigoCongresista = modelo.oExposicion.CodigoCongresista,
-                    NombreExposicion = modelo.oExposicion.NombreExposicion,
-                    FechaExposicion = modelo.oExposicion.FechaExposicion,
-                    SalaExposicion = modelo.oExposicion.SalaExposicion,
-                    EstadoExposicion = true
+                    oExposicion = pagedList,
+                    Accion = model
                 };
 
-                _DBContext.Exposicions.Add(nuevaExposicion);
-                _DBContext.SaveChanges();
+                var congresos = _DBContext.Congresos
+                                      .Where(f => f.EstadoCongreso)
+                                      .Include(c => c.IdCicloNavigation)
+                                      .ToList();
 
-                AlertUtil.SetAlert(this, "Éxito", "Se ha agregado una nueva exposición", "success", timer: 20000);
-                return RedirectToAction(nameof(Conferencia));
+                ViewBag.Congresos = new SelectList(congresos, "IdCongreso", "TituloCongreso", opcion);
+
+                ViewBag.CongresoAccion = _DBContext.Congresos.Where(c => c.EstadoCongreso)
+                .Select(r => new SelectListItem { Value = r.IdCongreso.ToString(), Text = r.TituloCongreso })
+                .ToList();
+
+                ViewBag.Congresista = _DBContext.Congresista.Where(c => c.EstadoCongresista)
+                    .Include(c => c.CodigoAbreviaturaNavigation)
+                .Select(r => new SelectListItem { Value = r.CodigoCongresista.ToString(), Text = r.CodigoAbreviaturaNavigation.Abreviatura1 + r.NombresCongresista })
+                .ToList();
+
+                return View("Conferencia", vm);
             }
-            catch (Exception ex)
+
+            if (model.CodigoExposicion == 0)
             {
-                AlertUtil.SetAlert(this, "Error", "Error al agregar la exposición: " + ex.Message, "error", timer: 20000);
+                //nuevo
+                try
+                {
+                    var nuevoCongreso = new Exposicion
+                    {
+                        IdCongreso = model.IdCongreso,
+                        CodigoCongresista = model.CodigoCongresista,
+                        NombreExposicion = model.NombreExposicion,
+                        FechaExposicion = model.FechaExposicion.ToDateTime(model.HoraExposicion),
+                        SalaExposicion = model.SalaExposicion,
+                        EstadoExposicion = true
+                    };
 
-                modelo.ListaCongresos = _DBContext.Congresos.ToList();
-                modelo.ListaCongresistas = _DBContext.Congresista.ToList();
-                modelo.ListaCarreras = _DBContext.ExposicionCarreras.ToList();
+                    _DBContext.Exposicions.Add(nuevoCongreso);
+                    _DBContext.SaveChanges();
 
-                return View("Conferencia", modelo);
+                    AlertUtil.SetAlert(this, "¡Éxito!", "Se ha creado una nueva conferencia", "success");
+                }
+                catch (Exception ex)
+                {
+                    AlertUtil.SetAlert(this, "¡Error!", $"Ocurrió un error: {ex.Message}", "error");
+                }
             }
+            else
+            {
+                //editar
+                try
+                {
+                    var existente = _DBContext.Exposicions.FirstOrDefault(x => x.CodigoExposicion == model.CodigoExposicion);
+                    if (existente != null)
+                    {
+                        existente.IdCongreso = model.IdCongreso;
+                        existente.CodigoCongresista = model.CodigoCongresista;
+                        existente.NombreExposicion = model.NombreExposicion;
+                        existente.FechaExposicion = model.FechaExposicion.ToDateTime(model.HoraExposicion);
+                        existente.SalaExposicion = model.SalaExposicion;
+
+                        _DBContext.Exposicions.Update(existente);
+                        _DBContext.SaveChanges();
+                        AlertUtil.SetAlert(this, "¡Éxito!", "Se ha editado una conferencia", "success");
+                    }
+                }
+                catch (Exception ex)
+                {
+                    AlertUtil.SetAlert(this, "¡Error!", $"Ocurrió un error: {ex.Message}", "error");
+                }
+            }
+
+            return RedirectToAction("Conferencia", new { opcion });
         }
 
-        // edit post
+
         [HttpPost]
         [ValidateAntiForgeryToken]
         [Authorize(Roles = "1,2")]
-        public IActionResult EditarExposicion(ExposicionVM modelo)
+        public IActionResult CambioEstadoConferencia(int idConferencia)
         {
-            if (modelo?.oExposicion == null)
-            {
-                AlertUtil.SetAlert(this, "Error", "Datos inválidos para actualizar la exposición", "error");
-                return RedirectToAction(nameof(Conferencia));
-            }
-
             try
             {
-                var exposicion = _DBContext.Exposicions.Find(modelo.oExposicion.CodigoExposicion);
-                if (exposicion == null)
+                var conferenciaEncontrada = _DBContext.Exposicions
+                    .FirstOrDefault(c => c.CodigoExposicion == idConferencia);
+
+                if (conferenciaEncontrada != null)
                 {
-                    AlertUtil.SetAlert(this, "Error", "No se encontró la exposición", "error");
-                    return RedirectToAction(nameof(Conferencia));
+                    conferenciaEncontrada.EstadoExposicion = !conferenciaEncontrada.EstadoExposicion;
+                    _DBContext.Exposicions.Update(conferenciaEncontrada);
+                    _DBContext.SaveChanges();
+
+                    string mensaje = conferenciaEncontrada.EstadoExposicion
+                        ? "La conferencia ha sido activada."
+                        : "La conferencia ha sido desactivada.";
+
+                    AlertUtil.SetAlert(this, "¡Éxito!", mensaje, "success", true);
                 }
-
-                exposicion.IdCongreso = modelo.oExposicion.IdCongreso;
-                exposicion.CodigoCongresista = modelo.oExposicion.CodigoCongresista;
-                exposicion.NombreExposicion = modelo.oExposicion.NombreExposicion;
-                exposicion.FechaExposicion = modelo.oExposicion.FechaExposicion;
-                exposicion.SalaExposicion = modelo.oExposicion.SalaExposicion;
-                exposicion.EstadoExposicion = modelo.oExposicion.EstadoExposicion;
-
-                _DBContext.SaveChanges();
-
-                AlertUtil.SetAlert(this, "Éxito", "Exposición actualizada correctamente", "success");
-                return RedirectToAction(nameof(Conferencia));
             }
             catch (Exception ex)
             {
-                AlertUtil.SetAlert(this, "Error", $"Error al actualizar la exposición: {ex.Message}", "error");
-
-                modelo.ListaExposiciones = _DBContext.Exposicions
-                    .Include(e => e.IdCongresoNavigation)
-                    .Include(e => e.CodigoCongresistaNavigation)
-                    .OrderBy(e => e.NombreExposicion)
-                    .ToPagedList(1, 5);
-
-                modelo.ListaCongresos = _DBContext.Congresos.ToList();
-                modelo.ListaCongresistas = _DBContext.Congresista.ToList();
-                modelo.ListaCarreras = _DBContext.ExposicionCarreras.ToList();
-
-                return View("Conferencia", modelo);
+                AlertUtil.SetAlert(this, "¡Error!", $"Ocurrió un error: {ex.Message}", "error");
             }
+
+            return RedirectToAction("Conferencia");
         }
 
-        // delete post
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "1,2")]
-        public IActionResult EliminarExposicion(int id)
+        [Authorize(Roles = "1")]
+        public IActionResult EliminarConferencia(int idConferencia)
         {
             try
             {
-                var exposicion = _DBContext.Exposicions.Find(id);
-                if (exposicion == null)
+                var conferenciaEncontrada = _DBContext.Exposicions
+                    .FirstOrDefault(c => c.CodigoExposicion == idConferencia);
+
+                if (conferenciaEncontrada != null)
                 {
-                    AlertUtil.SetAlert(this, "Error", "No se encontró la exposición", "error");
-                    return RedirectToAction(nameof(Conferencia));
+                    _DBContext.Exposicions.Remove(conferenciaEncontrada);
+                    _DBContext.SaveChanges();
+
+                    AlertUtil.SetAlert(this, "¡Éxito!",
+                        $"Se ha eliminado de forma definitiva la conferencia de la Base de Datos.",
+                        "success", true);
                 }
-
-                _DBContext.Exposicions.Remove(exposicion);
-                _DBContext.SaveChanges();
-
-                AlertUtil.SetAlert(this, "Éxito", "Exposición eliminada correctamente", "success");
+            }
+            catch (Microsoft.EntityFrameworkCore.DbUpdateException)
+            {
+                AlertUtil.SetAlert(this, "¡Error!",
+                    "No se puede eliminar la conferencia porque está relacionada con otros registros.",
+                    "error", true);
             }
             catch (Exception ex)
             {
-                AlertUtil.SetAlert(this, "Error", "Error al eliminar la exposición: " + ex.Message, "error");
+                AlertUtil.SetAlert(this, "¡Error!", $"Ocurrió un error: {ex.Message}", "error");
             }
 
-            return RedirectToAction(nameof(Conferencia));
+            return RedirectToAction("Conferencia");
         }
 
 
-        //falta vista posible fusion con conferencia
+        
         [HttpGet]
-        public IActionResult ConferenciaCarrera()
+        [Authorize(Roles = "1,2")]
+        public IActionResult ConferenciaCarrera(int idConferencia, int? page)
         {
-            return View();
+
+            var conferencia = _DBContext.Exposicions
+                .Include(c => c.CodigoCongresistaNavigation)
+                .FirstOrDefault(c => c.CodigoExposicion == idConferencia);
+
+            if (conferencia == null)
+            {
+                return RedirectToAction("Conferencia");
+            }
+
+            // Obtener carreras participantes
+            var carrerasQuery = _DBContext.ExposicionCarreras
+                .Include(ec => ec.IdCarreraNavigation)
+                .Where(ec => ec.CodigoExposicion == idConferencia)
+                .OrderBy(ec => ec.CodigoExpoCarrera);
+
+            int pageNumber = page ?? 1;
+            int pageSize = 10;
+            var carrerasPaged = carrerasQuery.ToPagedList(pageNumber, pageSize);
+
+            var facultades = _DBContext.Facultads.Where(f => f.EstadoFacultad).ToList();
+            ViewBag.Facultades = new SelectList(facultades, "IdFacultad", "NombreFacultad");
+
+            // Construir el ViewModel
+            var vm = new ConferenciaCarreraVM
+            {
+                oConferencia = conferencia,
+                Carreras = carrerasPaged
+            };
+
+            ViewBag.IdConferencia = idConferencia;
+
+            return View(vm);
         }
+
+        [HttpGet]
+        public JsonResult GetCarreras(int facultadId, int idConferencia)
+        {
+           
+            var carrerasAsignadas = _DBContext.ExposicionCarreras
+                                       .Where(ec => ec.CodigoExposicion == idConferencia)
+                                       .Select(ec => ec.IdCarrera)
+                                       .ToList();
+
+            var carrerasDisponibles = _DBContext.Carreras
+                                        .Where(c => c.IdFacultad == facultadId && !carrerasAsignadas.Contains(c.IdCarrera))
+                                        .Select(c => new { c.IdCarrera, c.NombreCarrera })
+                                        .ToList();
+
+            return Json(carrerasDisponibles);
+        }
+
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [Authorize(Roles = "1,2")]
+        public IActionResult Participantes(int idConferencia, int carreraId)
+        {
+            try
+            {
+                if (carreraId <= 0)
+                {
+                    AlertUtil.SetAlert(this, "¡Error!", "Debe ingresar todo los campos.", "warning", timer:1500);
+                    return RedirectToAction("ConferenciaCarrera", new { idConferencia = idConferencia });
+                }
+
+                var nuevo = new ExposicionCarrera
+                {
+                    CodigoExposicion = idConferencia,
+                    IdCarrera = carreraId,
+                    EstadoExpoCarrera = true
+                };
+
+                _DBContext.ExposicionCarreras.Add(nuevo);
+                _DBContext.SaveChanges();
+                
+            }
+            catch (Exception ex)
+            {
+                AlertUtil.SetAlert(this, "¡Error!", $"Ocurrió un error: {ex.Message}", "error");
+            }
+
+            return RedirectToAction("ConferenciaCarrera", new { idConferencia = idConferencia });
+
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [Authorize(Roles = "1,2")]
+        public IActionResult CambioEstadoConferenciaCarrera(int idExpoCarrera, int idConferencia)
+        {
+            try
+            {
+                var registro = _DBContext.ExposicionCarreras
+                    .FirstOrDefault(ec => ec.CodigoExpoCarrera == idExpoCarrera);
+
+                if (registro != null)
+                {
+                    registro.EstadoExpoCarrera = !registro.EstadoExpoCarrera;
+                    _DBContext.ExposicionCarreras.Update(registro);
+                    _DBContext.SaveChanges();
+
+                    string mensaje = registro.EstadoExpoCarrera
+                        ? "La participación ha sido activada."
+                        : "La participación ha sido desactivada.";
+
+                    AlertUtil.SetAlert(this, "¡Éxito!", mensaje, "success", true);
+                }
+            }
+            catch (Exception ex)
+            {
+                AlertUtil.SetAlert(this, "¡Error!", $"Ocurrió un error: {ex.Message}", "error");
+            }
+
+            return RedirectToAction("ConferenciaCarrera", new { idConferencia = idConferencia });
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [Authorize(Roles = "1,2")]
+        public IActionResult EliminarConferenciaCarrera(int idExpoCarrera, int idConferencia)
+        {
+            try
+            {
+                var registro = _DBContext.ExposicionCarreras
+                    .FirstOrDefault(ec => ec.CodigoExpoCarrera == idExpoCarrera);
+
+                if (registro != null)
+                {
+                    _DBContext.ExposicionCarreras.Remove(registro);
+                    _DBContext.SaveChanges();
+
+                    AlertUtil.SetAlert(this, "¡Éxito!",
+                        "La participación de esta carrera ha sido eliminada de forma definitiva.",
+                        "success", true);
+                }
+            }
+            catch (Microsoft.EntityFrameworkCore.DbUpdateException)
+            {
+                AlertUtil.SetAlert(this, "¡Error!",
+                    "No se puede eliminar esta participación porque está relacionada con otros registros.",
+                    "error", true);
+            }
+            catch (Exception ex)
+            {
+                AlertUtil.SetAlert(this, "¡Error!", $"Ocurrió un error: {ex.Message}", "error");
+            }
+
+            return RedirectToAction("ConferenciaCarrera", new { idConferencia = idConferencia });
+        }
+
+
+        [HttpGet]
+        [Authorize(Roles = "1,2")]
+        public IActionResult Comentario(int idConferencia, int? page)
+        {
+            var conferencia = _DBContext.Exposicions
+                .Include(c => c.CodigoCongresistaNavigation)
+                .FirstOrDefault(c => c.CodigoExposicion == idConferencia);
+
+            if (conferencia == null) return RedirectToAction("Conferencia");
+
+            // Consulta de comentarios
+            var comentariosQuery = _DBContext.Asistencia
+                .Where(a => a.Comentario != null
+                    && a.CodigoExpoCarreraNavigation.CodigoExposicion == idConferencia
+                    && a.CodigoExpoCarreraNavigation.EstadoExpoCarrera
+                    && a.CodigoExpoCarreraNavigation.CodigoExposicionNavigation.EstadoExposicion)
+                .OrderBy(ec => ec.CodigoAsistencia);
+
+            // Paginación
+            int pageNumber = page ?? 1;
+            int pageSize = 10;
+            var comentariosPaged = comentariosQuery.ToPagedList(pageNumber, pageSize);
+
+            var todasCalificaciones = _DBContext.Asistencia
+                .Where(a => a.CodigoExpoCarreraNavigation.CodigoExposicion == idConferencia)
+                .Select(a => a.Calificacion)  
+                .Where(c => c.HasValue)        
+                .Select(c => (int)c.Value)    
+                .ToList();
+
+
+            var vm = new ComentariosVM
+            {
+                oConferencia = conferencia,
+                comentarios = comentariosPaged,
+                TodasCalificaciones = todasCalificaciones
+            };
+
+
+
+            return View(vm);
+        }
+
+
+
 
         [HttpGet]
         [Authorize(Roles = "1,2")]
@@ -576,7 +873,7 @@ namespace CongressSystem.Controllers
             int pageNumber = page ?? 1;
             int pageSize = 10;
 
-            var lista = _DBContext.Tickets.AsQueryable();
+            var lista = _DBContext.Tickets.Where(t => t.CodigoTicket!=3).AsQueryable();
 
             //lista segun congreso
             if (idCongreso.HasValue)
@@ -611,7 +908,7 @@ namespace CongressSystem.Controllers
         public IActionResult ExportarTickets(int idCongreso)
         {
             var tickets = _DBContext.Tickets
-                .Where(t => t.IdCongreso == idCongreso)
+                .Where(t => t.IdCongreso == idCongreso && t.CodigoTicket!=3)
                 .Select(t => new
                 {
                     t.CodigoTicket,

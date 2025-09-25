@@ -8,6 +8,7 @@ using Microsoft.EntityFrameworkCore;
 using X.PagedList.Extensions;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Hosting;
+using System.Collections.Generic;
 
 namespace CongressSystem.Controllers
 {
@@ -128,7 +129,8 @@ namespace CongressSystem.Controllers
                 _DBContext.SaveChanges();
 
                 // Ruta segura en wwwroot
-                string path = Path.Combine(_env.WebRootPath, "EmailTemplates", "PasswordReset_Template.html");
+                
+                string path = Path.Combine(_env.WebRootPath, "EmailTemplates", "Credentials_Template.html");
 
                 if (!System.IO.File.Exists(path))
                 {
@@ -318,7 +320,13 @@ namespace CongressSystem.Controllers
                     _DBContext.SaveChanges();
 
                     // enviar correo
-                    string path = Path.Combine(Directory.GetCurrentDirectory(), "EmailTemplates", "Credentials_Template.html");
+                    string path = Path.Combine(_env.WebRootPath, "EmailTemplates", "Credentials_Template.html");
+
+                    if (!System.IO.File.Exists(path))
+                    {
+                        AlertUtil.SetAlert(this, "¡Error!", $"No se encontró la plantilla de correo en: {path}", "error", true);
+                        return RedirectToAction("Administradores");
+                    }
                     string content = System.IO.File.ReadAllText(path);
 
                     string htmlBody = string.Format(content,
