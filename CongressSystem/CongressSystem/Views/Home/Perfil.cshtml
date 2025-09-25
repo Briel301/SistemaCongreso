@@ -18,23 +18,23 @@
     @await Html.PartialAsync("_SweetAlert")
 }
 
-<div class="py-3 px-5">
-    <h2 class="mt-2 text-center fondoTitulo">Actualizar perfil - @roleName</h2>
+<div class="py-3">
+    <h2 class="mt-4 text-center fondoTitulo">Actualizar perfil - @roleName</h2>
     <div class="row shadow p-2 justify-content-center bg-body-tertiary fs-5">
         <div class="col-md-9 py-2">
             <form asp-controller="Home" asp-action="Perfil" id="UpdatePerfil" method="post" data-rol="@User.FindFirst(ClaimTypes.Role)?.Value">
 
-				@Html.AntiForgeryToken()
-                
+                @Html.AntiForgeryToken()
+
                 <input type="hidden" asp-for="CodigoPersona" />
 
-             
+
 
                 @if (User.IsInRole("4"))
                 {
                     <div class="row mb-3 fw-bold text-center">
-                    <p class="text-danger fs-6">Importante! una vez haga el cambio de carrera, tendrá que asignarse nuevamente a sus cursos; de forma automática se le asignará a las conferencias correspondientes a su carrera.</p>
-                </div>
+                        <p class="text-danger fs-6">Importante! una vez haga el cambio de carrera, tendrá que asignarse nuevamente a sus cursos; de forma automática se le asignará a las conferencias correspondientes a su carrera.</p>
+                    </div>
                     <div class="row mb-3">
                         <div class="col-md-12">
                             <label for="InputCarne" class="form-label fw-bold colorLabel">Carne:</label>

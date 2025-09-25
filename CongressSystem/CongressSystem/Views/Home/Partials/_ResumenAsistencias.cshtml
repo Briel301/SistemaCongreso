@@ -81,16 +81,26 @@
                                 </div>
                             </div>
 
+                            <div class="mb-3 d-flex align-items-center">
+                                <i class="bi bi-chat-square-text me-2 text-muted fs-4"></i>
+                                <div>
+                                    <small class="text-muted d-block">Comentario:</small>
+                                    <span class="text-muted fw-bold">
+                                        @(asistencia.Comentario == null ? "Pendiente" : "Realizado")
+                                    </span>
+                                </div>
+                            </div>
+
                             @if (asistencia.EstadoAsistencia && asistencia.Comentario == null)
                             {
                                 <div class="mt-auto text-center">
                                     <button class="btn btn-success btn-comentario"
-                                            data-bs-toggle="modal"
-                                            data-bs-target="#modalComentario"
-                                            data-codigo="@asistencia.CodigoAsistencia"
-                                            data-nombre="@exposicion.NombreExposicion"
-                                            data-comentario="@asistencia.Comentario"
-                                            data-calificacion="@asistencia.Calificacion">
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#modalComentario"
+                                    data-codigo="@asistencia.CodigoAsistencia"
+                                    data-nombre="@exposicion.NombreExposicion"
+                                    data-comentario="@asistencia.Comentario"
+                                    data-calificacion="@asistencia.Calificacion">
                                         Agregar Comentario
                                     </button>
                                 </div>
@@ -131,28 +141,31 @@
                         </div>
                     </div>
 
-
+                    <div class="mb-3">
+                        <label class="form-label d-block mb-2"><strong>¿Cómo califica su experiencia en esta conferencia?</strong></label>
+                        <div id="radiosCalificacion" class="rating d-flex flex-row-reverse justify-content-between w-100">
+                            @{
+                                string[] valores = new string[] { "Muy mala", "Mala", "Regular", "Buena", "Excelente" };
+                                for (int i = 5; i >= 1; i--)
+                                {
+                                    <input type="radio" name="Calificacion" id="calificacion-@i" value="@i" class="d-none" required />
+                                    <label for="calificacion-@i" class="flex-fill text-center">
+                                        <i class="bi bi-star-fill fs-2"></i>
+                                        <div class="mt-1 small text-muted">@valores[i - 1]</div>
+                                    </label>
+                                }
+                            }
+                        </div>
+                    </div>
 
                     <div class="mb-3">
-                        <label for="comentario" class="form-label">Comentario</label>
+                        <label for="comentario" class="form-label"><strong>Comentario:</strong></label>
                         <textarea id="comentario" name="Comentario" class="form-control" rows="5" maxlength="300" required></textarea>
                         <small class="text-muted">
                             Máximo 300 caracteres. <span id="contador">0</span>/300
                         </small>
                     </div>
 
-                    <div class="mb-3">
-                        <label class="form-label d-block">Calificación</label>
-                        <div id="radiosCalificacion" class="d-flex justify-content-between">
-                            @for (int i = 1; i <= 5; i++)
-                            {
-                                <div class="form-check form-check-inline">
-                                    <input  type="radio" name="Calificacion" id="calificacion-@i" value="@i" required />
-                                    <label class="form-check-label" for="calificacion-@i">@i</label>
-                                </div>
-                            }
-                        </div>
-                    </div>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
@@ -162,6 +175,12 @@
         </div>
     </div>
 </div>
+
+<style>
+    
+</style>
+
+
 
 <script>
     document.addEventListener("DOMContentLoaded", function () {
@@ -177,7 +196,6 @@
             contador.textContent = comentarioTextarea.value.length;
         });
 
-        // llenado de modal
         modal.addEventListener('show.bs.modal', function (event) {
             const button = event.relatedTarget;
             const codigo = button.getAttribute('data-codigo');

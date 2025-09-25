@@ -64,8 +64,22 @@ header {
 }
 
     .btn-usuario:hover {
-        transform: scale(1.2);
+        transform: scale(1.05);
     }
+
+.mostrarNombre {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .nombresUsuario {
+        display: none; /* Oculta el elemento */
+    }
+
+    .mostrarNombre {
+        display: block;
+    }
+}
 
 .brand {
     display: flex;

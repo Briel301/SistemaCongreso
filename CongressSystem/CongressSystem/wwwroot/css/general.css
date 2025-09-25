@@ -57,11 +57,13 @@
 }
 
 .fondoConferencista {
-    padding: 30px;
-    background-color: rgb(170, 26, 45);
-    border-radius: 50%;
     cursor: pointer;
+    transition: transform 0.3s ease;
 }
+
+    .fondoConferencista:hover {
+        transform: scale(1.05);
+    }
 
 .subtituloConferencista {
     margin-bottom: -15px;

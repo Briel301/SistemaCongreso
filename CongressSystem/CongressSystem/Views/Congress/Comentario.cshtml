@@ -27,24 +27,60 @@
 <div class="container mt-3 mb-4 bg-body-tertiary rounded-3 p-4 shadow-sm">
     <div class="card shadow-sm rounded-4 border-0">
         <div class="card-body">
-            <h4 class="card-title text-center fw-bold mb-3">@Model.oConferencia.NombreExposicion</h4>
-            <div class="row text-center text-md-start">
-                <div class="col-6 col-md-3 mb-2">
-                    <i class="bi bi-person me-1"></i> <strong>Congresista:</strong> @Model.oConferencia.CodigoCongresistaNavigation.NombresCongresista
+            <h4 class="card-title text-center fw-bold mb-5">@Model.oConferencia.NombreExposicion</h4>
+
+            <div class="row text-center text-md-start g-2 align-items-center">
+                <div class="col-6 col-md-3 d-flex align-items-center justify-content-center justify-content-md-start">
+                    <i class="bi bi-person me-1"></i>
+                    <strong>Congresista:</strong>&nbsp;@Model.oConferencia.CodigoCongresistaNavigation.NombresCongresista
                 </div>
-                <div class="col-6 col-md-3 mb-2">
-                    <i class="bi bi-calendar-event me-1"></i> <strong>Fecha:</strong> @Model.oConferencia.FechaExposicion.ToString("dd/MM/yyyy")
+                <div class="col-6 col-md-3 d-flex align-items-center justify-content-center justify-content-md-start">
+                    <i class="bi bi-calendar-event me-1"></i>
+                    <strong>Fecha:</strong>&nbsp;@Model.oConferencia.FechaExposicion.ToString("dd/MM/yyyy")
                 </div>
-                <div class="col-6 col-md-3 mb-2">
-                    <i class="bi bi-clock me-1"></i> <strong>Hora:</strong> @Model.oConferencia.FechaExposicion.ToString("HH:mm")
+                <div class="col-6 col-md-3 d-flex align-items-center justify-content-center justify-content-md-start">
+                    <i class="bi bi-clock me-1"></i>
+                    <strong>Hora:</strong>&nbsp;@Model.oConferencia.FechaExposicion.ToString("HH:mm")
                 </div>
-                <div class="col-6 col-md-3 mb-2">
-                    <i class="bi bi-building me-1"></i> <strong>Sala:</strong> @Model.oConferencia.SalaExposicion
+                <div class="col-6 col-md-3 d-flex align-items-center justify-content-center justify-content-md-start">
+                    <i class="bi bi-building me-1"></i>
+                    <strong>Sala:</strong>&nbsp;@Model.oConferencia.SalaExposicion
+                </div>
+            </div>
+
+
+            <div class="row mt-5 justify-content-center">
+                <div class="col-auto d-flex align-items-center">
+                    <strong class="me-2">Promedio:</strong>
+                    @{
+                        double promedio = Model.comentarios.Any() ? Model.comentarios.Average(c => (double)c.Calificacion) : 0;
+                        int estrellasCompletas = (int)Math.Floor(promedio);
+                        bool tieneMediaEstrella = (promedio - estrellasCompletas) >= 0.5;
+                    }
+                    <span class="d-flex align-items-center">
+                        @for (int i = 1; i <= 5; i++)
+                        {
+                            if (i <= estrellasCompletas)
+                            {
+                                <i class="bi bi-star-fill text-warning fs-5"></i>
+                            }
+                            else if (i == estrellasCompletas + 1 && tieneMediaEstrella)
+                            {
+                                <i class="bi bi-star-half text-warning fs-5"></i>
+                            }
+                            else
+                            {
+                                <i class="bi bi-star text-warning fs-5"></i>
+                            }
+                        }
+                        <small class="ms-2">(@promedio.ToString("0.0"))</small>
+                    </span>
                 </div>
             </div>
         </div>
     </div>
 </div>
+
 
 @if (Model.comentarios != null && Model.comentarios.Any())
 {
@@ -87,7 +123,7 @@
                     {
                         <tr>
                             <td>@item.Comentario</td>
-                            <td>@item.Calificacion/5</td>
+                            <td>@item.Calificacion/5 </td>
                             <td>@item.FechaComentario?.ToString("dd/MM/yyyy")</td>
                         </tr>
                     }
@@ -115,7 +151,7 @@
 }
 else
 {
-    <div class="alert alert-info text-center">
+    <div class=" container alert alert-info text-center">
         No hay comentarios registrados para esta conferencia.
     </div>
 }
@@ -124,6 +160,7 @@ else
     <script src="~/js/OrdenTabla.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
+
         const todasCalificaciones = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.comentarios.Select(c => c.Calificacion).ToList()));
 
         const ctxDist = document.getElementById('graficoDistribucion').getContext('2d');
@@ -134,7 +171,7 @@ else
         const graficoDistribucion = new Chart(ctxDist, {
             type: 'pie',
             data: {
-                labels: ["Muy mala","Mala", "Regular","Buena 4", "Excelente"],
+                labels: ["Muy mala","Mala", "Regular","Buena", "Excelente"],
                 datasets: [{
                     data: rangos.map(r => todasCalificaciones.filter(c => c === r).length),
                     backgroundColor: ['#36a2eb','#ffcd56','#4bc0c0','#9966ff','#ff9f40']
@@ -177,5 +214,6 @@ else
                 }
             }
         });
+
     </script>
 }
