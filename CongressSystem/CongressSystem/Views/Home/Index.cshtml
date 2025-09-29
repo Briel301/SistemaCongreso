@@ -1,8 +1,7 @@
-﻿﻿@{
+﻿
+﻿@{
     ViewData["Title"] = "Página de Inicio";
-}
 
-@{
     var idPerson = User.FindFirst("idPerson")?.Value;
     var name = User.FindFirst("name")?.Value;
     var lastName = User.FindFirst("lastName")?.Value;
@@ -10,19 +9,26 @@
     var roleName = User.FindFirst("rolName")?.Value;
 }
 
+
 @if (TempData["AlertTitle"] != null)
 {
     @await Html.PartialAsync("_SweetAlert")
 }
 
 
-<div class="d-flex flex-column align-items-center mt-5">
+<div class="d-flex flex-column align-items-center mt-3">
     <h1 class="text-center">@roleName: <span class="text-primary">
             @name @lastName
-    </span></h1>
-    <p class="lead text-center mt-3">
-        Vista Cómun para todos los roles, solo se aplicaran vistas parciales para mostrar diferentes contenidos según el rol.
-    </p>
-
+        </span></h1>
 
 </div>
+
+@if (User.IsInRole("1") || User.IsInRole("2"))
+{
+    @await Html.PartialAsync("Partials/_DashboardAdmin")
+}
+else
+{
+    @await Html.PartialAsync("Partials/_ResumenAsistencias")
+}
+

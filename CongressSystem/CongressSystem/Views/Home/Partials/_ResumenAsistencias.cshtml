@@ -1,0 +1,99 @@
+﻿@model List<CongressSystem.Models.Asistencium>
+
+<div class="py-3 bg-body-tertiary shadow-sm">
+
+    <h2 class="mt-2 mb-3 text-center fondoTitulo">Mis Conferencias</h2>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="row">
+            @foreach (var asistencia in Model)
+            {
+                var exposicion = asistencia.CodigoExpoCarreraNavigation.CodigoExposicionNavigation;
+                var congresista = exposicion.CodigoCongresistaNavigation;
+                var abreviatura = congresista.CodigoAbreviaturaNavigation;
+
+                // Determinar estado
+                string estado;
+                string color;
+
+                if (!asistencia.FechaAsistencia.HasValue && !asistencia.EstadoAsistencia && exposicion.FechaExposicion.Date >= DateTime.Today)
+                {
+                    // Aún es el día de la exposición
+                    estado = "Pendiente";
+                    color = "bg-warning text-dark";
+                }
+                else if (asistencia.EstadoAsistencia && asistencia.FechaAsistencia.HasValue)
+                {
+                    // Ya asistió
+                    estado = "Presente";
+                    color = "bg-success text-white";
+                }
+                else if (!asistencia.EstadoAsistencia && exposicion.FechaExposicion.Date < DateTime.Today)
+                {
+                    // Pasó el día de la exposición y no asistió
+                    estado = "Ausente";
+                    color = "bg-danger text-white";
+                }
+                else
+                {
+                    estado = "Pendiente";
+                    color = "bg-warning text-dark";
+                }
+
+                <div class="col-md-4 mb-3">
+                    <div class="card shadow border-0">
+                        <div class="card-body">
+                            <h4 class="card-title">@exposicion.NombreExposicion</h4>
+
+                            <div class="mb-3 d-flex align-items-center">
+                                <i class="bi bi-calendar-event me-2 text-muted fs-4"></i>
+                                <div>
+                                    <small class="text-muted d-block">Fecha y hora</small>
+                                    <span class="text-muted fw-bold">@exposicion.FechaExposicion</span>
+                                </div>
+                            </div>
+
+                            <div class="mb-3 d-flex align-items-center">
+                                <i class="bi bi-geo-alt me-2 text-muted fs-4"></i>
+                                <div>
+                                    <small class="text-muted d-block">Salón</small>
+                                    <span class="text-muted fw-bold">@exposicion.SalaExposicion</span>
+                                </div>
+                            </div>
+
+                            <div class="mb-3 d-flex align-items-center">
+                                <i class="bi bi-person me-2 text-muted fs-4"></i>
+                                <div>
+                                    <small class="text-muted d-block">Congresista</small>
+                                    <span class="text-muted fw-bold">@abreviatura.Abreviatura1 @congresista.NombresCongresista</span>
+                                </div>
+                            </div>
+
+                            <div class="mb-3 d-flex align-items-center">
+                                <i class="bi bi-hourglass-split me-2 text-muted fs-4"></i>
+                                <div>
+                                    <small class="text-muted d-block">Estado</small>
+                                    <span class="badge @color">@estado</span>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-clock-history me-2 text-muted fs-4"></i>
+                                <div>
+                                    <small class="text-muted d-block">Fecha asistencia</small>
+                                    <span class="text-muted fw-bold">@(asistencia.FechaAsistencia.HasValue ? asistencia.FechaAsistencia : "N/A")</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <p>No tiene conferencias asignadas</p>
+    }
+
+</div>

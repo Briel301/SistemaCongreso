@@ -4,10 +4,16 @@
 	Layout = "~/Views/Shared/_LayoutAccess.cshtml";
 }
 
+@section Scripts {
+	<partial name="_ValidationScriptsPartial" />
+}
+
+
 @if (TempData["AlertTitle"] != null)
 {
 	@await Html.PartialAsync("_SweetAlert")
 }
+
 
 <div class="container bg-white p-5 rounded-4 shadow record-container">
 	<div class="row">
@@ -22,18 +28,20 @@
 	</div>
 
 	<form asp-controller="Access" asp-action="Record" method="post">
+		@Html.AntiForgeryToken()
 		<div class="row my-2">
 			<div class="col-md-6">
 				<div class="form-group">
-					<label class="fw-bold labelCustom mb-2">Carné:</label>
-					<input class="form-control form-control-lg labelCustom" type="text" asp-for="oPersona.CarnePersona" required /> 
+					<label class="fw-bold labelCustom mb-2">Carné: <strong class="text-danger fw-bold">*</strong></label>
+					<input class="form-control form-control-lg labelCustom" type="number" asp-for="CarnePersona" /> 
+					<span asp-validation-for="CarnePersona" class="text-danger"></span>
 				</div>
 			</div>
 			<div class="col-md-6">
 				<div class="form-group">
-					<label class="fw-bold labelCustom mb-2">Correo Electrónico <strong
-							class="text-danger fw-bold">*</strong></label>
-					<input class="form-control form-control-lg labelCustom" type="email" asp-for="oPersona.CorreoPersona" /> 
+					<label class="fw-bold labelCustom mb-2">Correo Electrónico <strong class="text-danger fw-bold">*</strong></label>
+					<input class="form-control form-control-lg labelCustom" type="email" asp-for="CorreoPersona" /> 
+					<span asp-validation-for="CorreoPersona" class="text-danger"></span>
 				</div>
 			</div>
 		</div>
@@ -41,7 +49,8 @@
 			<div class="col-md-12">
 				<div class="form-group">
 					<label class="fw-bold labelCustom mb-2">Nombre (s) <strong class="text-danger fw-bold">*</strong></label>
-					<input class="form-control form-control-lg labelCustom" type="text" asp-for="oPersona.NombresPersona" /> 
+					<input class="form-control form-control-lg labelCustom" type="text" asp-for="NombresPersona" /> 
+					<span asp-validation-for="NombresPersona" class="text-danger"></span>
 				</div>
 			</div>
 		</div>
@@ -49,25 +58,39 @@
 			<div class="col-md-12">
 				<div class="form-group">
 					<label class="fw-bold labelCustom mb-2">Apellido (s) <strong class="text-danger fw-bold">*</strong></label>
-					<input class="form-control form-control-lg labelCustom" type="text" asp-for="oPersona.ApellidosPersona" /> 
+					<input class="form-control form-control-lg labelCustom" type="text" asp-for="ApellidosPersona" /> 
+					<span asp-validation-for="ApellidosPersona" class="text-danger"></span>
 				</div>
 			</div>
 		</div>
 		<div class="row my-2">
-			<div class="col-md-6">
+			<div class="col-md-4">
 				<div class="form-group">
 					<label class="fw-bold labelCustom mb-2">Facultad <strong class="text-danger fw-bold">*</strong></label>
-					<select class="form-select form-control-lg labelCustom selectCustom" id="facultadSelect" asp-for="idFacu" asp-items="ViewBag.Facultades" required>
+					<select class="form-select form-control-lg labelCustom selectCustom" id="facultadSelect" asp-items="ViewBag.Facultades" asp-for="IdFacultad">
 						<option value="" disabled selected>Seleccione una facultad</option>
 					</select>
+					<span asp-validation-for="IdFacultad" class="text-danger"></span>
 				</div>
 			</div>
-			<div class="col-md-6">
+
+			<div class="col-md-4">
 				<div class="form-group">
 					<label class="fw-bold labelCustom mb-2">Carrera <strong class="text-danger fw-bold">*</strong></label>
-					<select class="form-select form-control-lg labelCustom selectCustom" id="carreraSelect" asp-for="oPersona.IdCarrera" required>
+					<select class="form-select form-control-lg labelCustom selectCustom" id="carreraSelect" asp-for="IdCarrera" >
 						<option value="" disabled selected>Seleccione una carrera</option>
 					</select>
+					<span asp-validation-for="IdCarrera" class="text-danger"></span>
+				</div>
+			</div>
+
+			<div class="col-md-4">
+				<div class="form-group">
+					<label class="fw-bold labelCustom mb-2">Jornada <strong class="text-danger fw-bold">*</strong></label>
+					<select class="form-select form-control-lg labelCustom selectCustom" id="jornadaSelect" asp-for="IdJornada">
+						<option disabled selected>Seleccione una jornada</option>
+					</select>
+					<span asp-validation-for="IdJornada" class="text-danger"></span>
 				</div>
 			</div>
 		</div>
@@ -85,8 +108,8 @@
 	</form>
 </div>
 
-	
 <script>
 	const getCarrerasUrl = '@Url.Action("GetCarreras", "Access")';
+	const getJornadasUrl = '@Url.Action("GetJornadas", "Access")';
 </script>
 <script src="~/js/Record.js" asp-append-version="true"></script>
