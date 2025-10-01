@@ -164,5 +164,9 @@ namespace CongressSystem.Controllers
 
             return RedirectToAction("AsignacionCurso");
         }
+        public IActionResult InformacionGeneral()
+        {
+            return View();
+        }
     }
 }

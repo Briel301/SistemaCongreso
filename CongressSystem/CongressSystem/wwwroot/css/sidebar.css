@@ -64,8 +64,22 @@ header {
 }
 
     .btn-usuario:hover {
-        transform: scale(1.2);
+        transform: scale(1.05);
     }
+
+.mostrarNombre {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .nombresUsuario {
+        display: none; /* Oculta el elemento */
+    }
+
+    .mostrarNombre {
+        display: block;
+    }
+}
 
 .brand {
     display: flex;
@@ -96,10 +110,11 @@ header {
     padding: 1.1rem 0;
     overflow-y: auto;
     background-color: #3D405B;
-    transition: width 0.3s ease, transform 0.3s ease; /* Añadimos transform a la transición */
+    /* La transición en desktop solo afecta el ancho */
+    transition: width 0.3s ease;
     box-shadow: 4px 0 6px rgba(0, 0, 0, 0.2);
     overflow-x: hidden;
-    z-index: 1000; /* Aumentamos el z-index */
+    z-index: 1000;
 }
 
     .sidebar.collapsed {
@@ -207,6 +222,8 @@ header {
     .sidebar {
         transform: translateX(-100%);
         box-shadow: 2px 0 10px rgba(0,0,0,0.3);
+        /* La transición en móvil solo afecta el transform */
+        transition: transform 0.3s ease;
     }
 
         /* Cuando está abierto, se desliza a su posición */
@@ -214,29 +231,13 @@ header {
             transform: translateX(0);
         }
 
-        /* En móvil, el estado "collapsed" no tiene efecto visual, siempre se oculta */
-        .sidebar.collapsed {
-            transform: translateX(-100%);
-            width: 16.5rem; /* Forzamos el ancho original */
-        }
-
-            /* Ocultamos el texto si por alguna razón queda el estado collapsed */
-            .sidebar.collapsed a span,
-            .sidebar.collapsed li p {
-                display: inline-block; /* Lo restauramos para que se vea si se abre */
-            }
-
-            .sidebar.collapsed a {
-                justify-content: flex-start; /* Restauramos la justificación */
-            }
-
     /* El contenido principal ocupa todo el ancho */
     .content-container {
-        padding-left: 1rem; /* Un pequeño padding para que no se pegue al borde */
+        padding-left: 1rem;
     }
 
     /* El padding ya no cambia si el sidebar está colapsado */
-    .sidebar.collapsed + .content-container {
+    .sidebar.collapsed ~ .content-container {
         padding-left: 1rem;
     }
 }
