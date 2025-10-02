@@ -1,50 +1,35 @@
 ﻿document.addEventListener('DOMContentLoaded', function () {
     const menuBtn = document.querySelector('.menu-container');
     const sidebar = document.querySelector('.sidebar');
-    const overlay = document.querySelector('.overlay');
     const sidebarLinks = document.querySelectorAll('.sidebar a');
+    const overlay = document.querySelector('.overlay'); // Seleccionamos el overlay
 
-    // Función para manejar el estado del sidebar
     function toggleSidebar() {
         const isMobile = window.innerWidth <= 768;
 
         if (isMobile) {
+            // En móvil, usamos la clase 'open' para mostrar/ocultar
+            sidebar.classList.remove('collapsed'); // Quitamos collapsed por si acaso
             sidebar.classList.toggle('open');
             overlay.classList.toggle('active');
         } else {
-            // En desktop, simplemente colapsa/expande
+            // En desktop, usamos la clase 'collapsed'
+            sidebar.classList.remove('open'); // Quitamos open por si acaso
             sidebar.classList.toggle('collapsed');
         }
     }
 
-    // Nueva función para manejar el redimensionamiento de la ventana
-    function handleResize() {
-        const isMobile = window.innerWidth <= 768;
-
-        if (!isMobile) {
-            // Si la vista es de escritorio, nos aseguramos de que el overlay esté oculto
-            overlay.classList.remove('active');
-            // También nos aseguramos de que el sidebar no tenga la clase 'open'
-            sidebar.classList.remove('open');
-        } else {
-            // Si la vista es móvil, nos aseguramos de que la clase 'collapsed' se elimine,
-            // ya que no se usa en móvil para la funcionalidad principal
-            sidebar.classList.remove('collapsed');
-        }
-    }
-
-    // Eventos
+    // Evento para el botón del menú
     menuBtn.addEventListener('click', toggleSidebar);
+
+    // Evento para cerrar el menú al hacer clic en el overlay
     overlay.addEventListener('click', toggleSidebar);
-    window.addEventListener('resize', handleResize);
 
-    // Ejecutar al cargar la página para establecer el estado inicial correcto
-    handleResize();
 
-    // Código para marcar el link activo
+    // ---- TU CÓDIGO PARA MARCAR EL LINK ACTIVO (sin cambios) ---- //
+
     const currentPath = window.location.pathname.toLowerCase();
 
-    // ... [El resto de tu código para marcar el enlace activo, que no necesita cambios] ...
     sidebarLinks.forEach(link => {
         link.classList.remove('selected');
     });

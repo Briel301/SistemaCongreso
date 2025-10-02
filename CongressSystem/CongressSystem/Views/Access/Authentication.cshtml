@@ -1,7 +1,7 @@
 @model CongressSystem.ViewModels.AuthenticationVM;
 @{
-    ViewData["Title"] = "Login";
-    Layout = "~/Views/Shared/_LayoutAccess.cshtml";
+	ViewData["Title"] = "Login";
+	Layout = "~/Views/Shared/_LayoutAccess.cshtml";
 }
 
 @section Scripts {
@@ -23,12 +23,13 @@
         display: flex;
         justify-content: center;
         align-items: center;
+        min-height: 100vh;
         padding: 20px;
     }
 
     .form-container {
         background-color: #fff;
-        border-radius: 12px;
+        border-radius: 20px;
         padding: 40px;
         max-width: 500px;
         width: 100%;
@@ -53,7 +54,7 @@
         display: flex;
         align-items: center;
         border: 2px solid #2f324f;
-        border-radius: 8px;
+        border-radius: 12px;
         padding: 14px 18px;
         background-color: white;
         margin-bottom: 20px;
@@ -74,6 +75,22 @@
         color: #2f324f;
     }
 
+    .login-btn {
+        width: 100%;
+        padding: 18px;
+        border: none;
+        border-radius: 100px;
+        background-color: #2f324f;
+        color: white;
+        font-size: 1.4rem;
+        font-weight: bold;
+        transition: background-color 0.3s ease;
+    }
+
+        .login-btn:hover {
+            background-color: #444766;
+        }
+
     .text-danger {
         font-size: 1rem;
         margin-top: 5px;
@@ -82,37 +99,31 @@
     }
 </style>
 
-<div style="position:fixed; top:20px; left:20px; z-index:1000;">
-    <a asp-action="Login" asp-controller="Access" class="btn">
-        <i class="bi bi-arrow-left text-white fs-5"></i> <span class="text-white fs-5 fw-bold">Iniciar Sesión</span>
-    </a>
-</div>
-
 <div class="form-wrapper">
     <div class="form-container">
-        <img src="~/imagenes/EmprendeTecNegro.png" alt="Emprendetec Logo" class="mb-3 mt-3" style="width:175px;" />
+        <img src="~/imagenes/EmprendeTecNegro.png" alt="Emprendetec Logo" class="logo" />
         <h2>Autenticación</h2>
 
         <form asp-controller="Access" asp-action="Authentication" method="post">
 
             @Html.AntiForgeryToken()
-
+			
             <div class="input-container">
-
+                
                 <input asp-for="Ticket" type="text" class="form-control" type="text" id="ticket" maxlength="17"
                        style="text-transform: uppercase;" placeholder="XXXXXXXX-XXXXXXXX" />
                 <span class="icon-info" data-bs-toggle="modal" data-bs-target="#infoModal">&#9432;</span>
-            </div>
-
+			</div>
+            
             <span asp-validation-for="Ticket" class="text-danger"></span>
 
-            <a asp-controller="Access" asp-action="Record" class="text-danger"></a>
-
+			<a asp-controller="Access" asp-action="Record" class="text-danger"></a>
+            
             <div class="mt-3 mb-4">
-                <a asp-controller="Access" asp-action="Login">¿Ya tienes una cuenta? Ingrese aquí</a>
-            </div>
+				<a asp-controller="Access" asp-action="Login">¿Ya tienes una cuenta? Ingrese aquí</a>
+			</div>
 
-            <button type="submit" class="botonLogin btn text-center fw-bold fs-5">Autenticar</button>
+            <button type="submit" class="login-btn">Autenticar</button>
 
         </form>
 
@@ -128,8 +139,8 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
             </div>
             <div class="modal-body">
-                <img src="~/imagenes/Ticket_ejemploEmprendetec.png" alt="Ejemplo ticket" width="100%">
-                    Tu número de ticket se encuentra abajo del QR, como se muestra en la imagen.
+                <img src="~/imagenes/Ejemplo Ticket.png" alt="Ejemplo ticket" width="100%">
+                Tu número de ticket está en el correo de confirmación o en el ticket físico entregado al registrarte.
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>

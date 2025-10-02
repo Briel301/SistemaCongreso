@@ -3,9 +3,8 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] Emprendetec</title>
+    <title>@ViewData["Title"] - Emprendetec</title>
     <script type="importmap"></script>
-    <link rel="icon" type="image/png" href="~/UdeO-Escudo.png" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/sidebar.css" asp-append-version="true" />
@@ -13,32 +12,23 @@
     <link rel="stylesheet" href="~/css/VistasGeneral.css" asp-append-version="true" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
 </head>
-﻿@{
-    var name = User.FindFirst("name")?.Value;
-    var lastName = User.FindFirst("lastName")?.Value;
-    var role = User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value;
-    var roleName = User.FindFirst("rolName")?.Value;
-}
 <body>
     <header>
         <div class="left">
             <div class="menu-container">
                 <div class="menu">
-                    <img src="~/imagenes/iconos_sb/icono_menu.svg" class="icono_menu btn-usuario" alt="" />
+                    <img src="~/imagenes/iconos_sb/icono_menu.svg" class="icono_menu" alt="" />
                 </div>
             </div>
             <div class="brand">
-                <a title="Página de inicio" asp-controller="HomePage" asp-action="Index" class="btn-usuario">
-                    <img src="~/imagenes/EmprendeTecLogo.png" alt="icon-emprendetec" class="logo" />
-                </a>
+                <img src="~/imagenes/EmprendeTecLogo.png" alt="icon-emprendetec" class="logo" />
             </div>
         </div>
         <div class="right">
-            <a title="Mi perfil" asp-controller="Home" asp-action="Perfil" class="btn-usuario text-decoration-none">
+            <a asp-controller="Home" asp-action="Perfil" class="btn-usuario">
                 <img src="~/imagenes/iconos_sb/icono-usuario.svg" class="icon_logout" alt="" />
-                <span class="text-white nombresUsuario">@name @lastName</span>
             </a>
-            <a title="Cerrar Sesión" asp-controller="Home" asp-action="GoOut" class="btn-logout text-white">
+            <a asp-controller="Home" asp-action="GoOut" class="btn-logout text-white">
                 <img src="~/imagenes/iconos_sb/icono_logout.svg" class="icon_logout" alt="" />
             </a>
         </div>
@@ -48,29 +38,13 @@
             <nav>
                 <ul>
                     <li>
-                        <p class="ms-3 p-0 text-white fw-bold">@roleName <span class="mostrarNombre">@name @lastName</span> </p>
-                    </li>
-
-                    <li>
                         <a asp-controller="Home" asp-action="Index">
-                            <img src="~/imagenes/iconos_sb/icono_inicio.svg" alt="Home" />
+                            <img src="~/imagenes/iconos_sb/icono_inicio.svg" alt="" />
                             <span>
                                 Inicio
                             </span>
                         </a>
                     </li>
-
-                    @if (User.IsInRole("4"))
-                    {
-                        <li>
-                            <a asp-controller="Alumno" asp-action="InformacionGeneral">
-                                <img src="~/imagenes/iconos_sb/icono_info.svg" alt="info" />
-                                <span>
-                                    Información Importante
-                                </span>
-                            </a>
-                        </li>
-                    }
 
                     @if (User.IsInRole("1"))
                     {
@@ -114,14 +88,6 @@
                                 <img src="~/imagenes/iconos_sb/icono-asistencia.svg" alt="" />
                                 <span>
                                     Tomar Asistencia
-                                </span>
-                            </a>
-                        </li>
-                        <li>
-                            <a asp-controller="Reportes" asp-action="Reporte">
-                                <img src="~/imagenes/iconos_sb/icono-asistencia.svg" alt="" />
-                                <span>
-                                    Reportes de Asistencia
                                 </span>
                             </a>
                         </li>
@@ -254,7 +220,7 @@
                         </li>
 
                     }
-
+                                        
                 </ul>
             </nav>
         </div>

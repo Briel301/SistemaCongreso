@@ -1,4 +1,5 @@
-﻿﻿@{
+﻿
+﻿@{
     ViewData["Title"] = "Página de Inicio";
 
     var idPerson = User.FindFirst("idPerson")?.Value;
@@ -14,6 +15,13 @@
     @await Html.PartialAsync("_SweetAlert")
 }
 
+
+<div class="d-flex flex-column align-items-center mt-3">
+    <h1 class="text-center">@roleName: <span class="text-primary">
+            @name @lastName
+        </span></h1>
+
+</div>
 
 @if (User.IsInRole("1") || User.IsInRole("2"))
 {
