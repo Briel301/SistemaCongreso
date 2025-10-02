@@ -55,7 +55,7 @@ namespace CongressSystem.Controllers
                     {
                         eCongresista = new CongresistaVM.AccionCongresista
                         {
-                            CodigoCongresista = congresista.CodigoCongresista, 
+                            CodigoCongresista = congresista.CodigoCongresista,
                             CodigoAbreviatura = congresista.CodigoAbreviatura,
                             NombresCongresista = congresista.NombresCongresista,
                             BiografiaCongresista = congresista.BiografiaCongresista,
@@ -228,12 +228,34 @@ namespace CongressSystem.Controllers
 
             var pagedList = lista.ToPagedList(pageNumber, pageSize);
 
+            // Obtener IDs de congresos de la página actual
+            var congresosIds = pagedList.Select(c => c.IdCongreso).ToList();
+
+            // CALCULAR PROMEDIOS EN LA BASE DE DATOS solo para congresos de esta página
+            var promedios = _DBContext.Asistencia
+                .Where(a => a.Calificacion.HasValue && congresosIds.Contains(a.CodigoExpoCarreraNavigation.CodigoExposicionNavigation.IdCongreso))
+                .GroupBy(a => a.CodigoExpoCarreraNavigation.CodigoExposicionNavigation.IdCongreso)
+                .Select(g => new
+                {
+                    CongresoId = g.Key,
+                    Promedio = g.Average(a => a.Calificacion.Value)
+                })
+                .ToDictionary(x => x.CongresoId, x => (decimal)x.Promedio);
+
+            //congresos sin calificaciones tengan promedio 0
+            foreach (var id in congresosIds)
+            {
+                if (!promedios.ContainsKey(id))
+                    promedios[id] = 0;
+            }
+
             CongresoVM.AccionCongreso eCongreso = null;
 
             if (idCongreso.HasValue)
             {
                 if (idCongreso != 0)
                 {
+
                     var congreso = _DBContext.Congresos.FirstOrDefault(p => p.IdCongreso == idCongreso.Value);
                     if (congreso != null)
                     {
@@ -262,9 +284,11 @@ namespace CongressSystem.Controllers
             var model = new CongresoVM.listaVM
             {
                 oCongreso = pagedList,
-                Accion = eCongreso
+                Accion = eCongreso,
+
             };
 
+            ViewBag.Promedios = promedios;
             ViewBag.Busqueda = busqueda;
 
             return View(model);
@@ -430,14 +454,14 @@ namespace CongressSystem.Controllers
 
             var lista = _DBContext.Exposicions.Include(e => e.CodigoCongresistaNavigation).AsQueryable();
 
-           
+
             if (opcion.HasValue)
                 lista = lista.Where(e => e.IdCongreso == opcion.Value);
 
             if (User.IsInRole("2"))
                 lista = lista.Where(e => e.EstadoExposicion);
 
-           
+
             if (!string.IsNullOrEmpty(busqueda))
                 lista = lista.Where(e => e.NombreExposicion.Contains(busqueda));
 
@@ -493,7 +517,7 @@ namespace CongressSystem.Controllers
 
             ViewBag.Congresista = _DBContext.Congresista.Where(c => c.EstadoCongresista)
                 .Include(c => c.CodigoAbreviaturaNavigation)
-            .Select(r => new SelectListItem { Value = r.CodigoCongresista.ToString(), Text = r.CodigoAbreviaturaNavigation.Abreviatura1 + r.NombresCongresista})
+            .Select(r => new SelectListItem { Value = r.CodigoCongresista.ToString(), Text = r.CodigoAbreviaturaNavigation.Abreviatura1 + r.NombresCongresista })
             .ToList();
 
             return View(model);
@@ -504,7 +528,7 @@ namespace CongressSystem.Controllers
         [Authorize(Roles = "1,2")]
         public IActionResult AccionConferencia(ExposicionVM.AccionExposicion model, int? opcion)
         {
-            
+
             if (!ModelState.IsValid)
             {
                 // recragar lista de paginacion
@@ -663,7 +687,7 @@ namespace CongressSystem.Controllers
         }
 
 
-        
+
         [HttpGet]
         [Authorize(Roles = "1,2")]
         public IActionResult ConferenciaCarrera(int idConferencia, int? page)
@@ -706,7 +730,7 @@ namespace CongressSystem.Controllers
         [HttpGet]
         public JsonResult GetCarreras(int facultadId, int idConferencia)
         {
-           
+
             var carrerasAsignadas = _DBContext.ExposicionCarreras
                                        .Where(ec => ec.CodigoExposicion == idConferencia)
                                        .Select(ec => ec.IdCarrera)
@@ -730,7 +754,7 @@ namespace CongressSystem.Controllers
             {
                 if (carreraId <= 0)
                 {
-                    AlertUtil.SetAlert(this, "¡Error!", "Debe ingresar todo los campos.", "warning", timer:1500);
+                    AlertUtil.SetAlert(this, "¡Error!", "Debe ingresar todo los campos.", "warning", timer: 1500);
                     return RedirectToAction("ConferenciaCarrera", new { idConferencia = idConferencia });
                 }
 
@@ -743,7 +767,7 @@ namespace CongressSystem.Controllers
 
                 _DBContext.ExposicionCarreras.Add(nuevo);
                 _DBContext.SaveChanges();
-                
+
             }
             catch (Exception ex)
             {
@@ -845,9 +869,9 @@ namespace CongressSystem.Controllers
 
             var todasCalificaciones = _DBContext.Asistencia
                 .Where(a => a.CodigoExpoCarreraNavigation.CodigoExposicion == idConferencia)
-                .Select(a => a.Calificacion)  
-                .Where(c => c.HasValue)        
-                .Select(c => (int)c.Value)    
+                .Select(a => a.Calificacion)
+                .Where(c => c.HasValue)
+                .Select(c => (int)c.Value)
                 .ToList();
 
 
@@ -873,7 +897,7 @@ namespace CongressSystem.Controllers
             int pageNumber = page ?? 1;
             int pageSize = 10;
 
-            var lista = _DBContext.Tickets.Where(t => t.CodigoTicket!=0).AsQueryable();
+            var lista = _DBContext.Tickets.Where(t => t.CodigoTicket != 3).AsQueryable();
 
             //lista segun congreso
             if (idCongreso.HasValue)
@@ -908,7 +932,7 @@ namespace CongressSystem.Controllers
         public IActionResult ExportarTickets(int idCongreso)
         {
             var tickets = _DBContext.Tickets
-                .Where(t => t.IdCongreso == idCongreso && t.CodigoTicket!=0)
+                .Where(t => t.IdCongreso == idCongreso && t.CodigoTicket != 3)
                 .Select(t => new
                 {
                     t.CodigoTicket,
@@ -942,7 +966,7 @@ namespace CongressSystem.Controllers
                 int? idCongresoActivo = congreso.IdCongreso;
 
                 var tickets = new List<Ticket>();
-               
+
                 for (int i = 0; i < Cantidad; i++)
                 {
                     string ticketTemporal = TicketUtil.GenerateTicketNumber(idCongresoActivo);
@@ -1017,9 +1041,9 @@ namespace CongressSystem.Controllers
             {
                 var listaQuery = _DBContext.Asistencia
                   .Include(a => a.CodigoPersonaNavigation)
-                      .ThenInclude(p => p.IdCarreraNavigation) 
+                      .ThenInclude(p => p.IdCarreraNavigation)
                   .Include(a => a.CodigoPersonaNavigation)
-                      .ThenInclude(p => p.IdJornadaNavigation) 
+                      .ThenInclude(p => p.IdJornadaNavigation)
                   .Include(a => a.CodigoPersonaNavigation)
                       .ThenInclude(p => p.CodigoTicketNavigation)
                           .ThenInclude(t => t.IdCongresoNavigation)
@@ -1027,20 +1051,20 @@ namespace CongressSystem.Controllers
 
                 switch (opcion)
                 {
-                    case 1: 
+                    case 1:
                         listaQuery = listaQuery.Where(a => a.CodigoPersonaNavigation.CarnePersona.Contains(busqueda));
                         break;
-                    case 2: 
+                    case 2:
                         listaQuery = listaQuery.Where(a => a.CodigoPersonaNavigation.NombresPersona.Contains(busqueda));
                         break;
-                    case 3: 
+                    case 3:
                         listaQuery = listaQuery.Where(a => a.CodigoPersonaNavigation.CodigoTicketNavigation.Ticket1.Contains(busqueda));
                         break;
                 }
 
-              
+
                 listaQuery = listaQuery.Where(a => a.CodigoPersonaNavigation.CodigoTicketNavigation.IdCongresoNavigation.EstadoCongreso == true);
-  
+
                 lista = listaQuery
                     .GroupBy(a => a.CodigoPersonaNavigation.CodigoPersona)
                     .Select(g => g.First())
@@ -1075,7 +1099,7 @@ namespace CongressSystem.Controllers
                     .Where(a => a.CodigoPersona == idPersona
                         && a.EstadoAsistencia == false
                         && a.CodigoExpoCarreraNavigation.CodigoExposicionNavigation.IdCongreso == congreso.IdCongreso
-                        && (a.CodigoExpoCarreraNavigation.CodigoExposicionNavigation.FechaExposicion >= today 
+                        && (a.CodigoExpoCarreraNavigation.CodigoExposicionNavigation.FechaExposicion >= today
                         && a.CodigoExpoCarreraNavigation.CodigoExposicionNavigation.FechaExposicion < tomorrow)
                         && a.CodigoExpoCarreraNavigation.CodigoExposicionNavigation.IdCongresoNavigation.EstadoCongreso == true)
                     .ToListAsync();
@@ -1089,7 +1113,7 @@ namespace CongressSystem.Controllers
                     }
                     _DBContext.SaveChanges();
 
-                    AlertUtil.SetAlert(this, "¡Éxito!", "Se asignaron la asistencias de las conferencias asigndas del dia de hoy.", "success", timer:1500);
+                    AlertUtil.SetAlert(this, "¡Éxito!", "Se asignaron la asistencias de las conferencias asigndas del dia de hoy.", "success", timer: 1500);
                 }
                 else
                 {

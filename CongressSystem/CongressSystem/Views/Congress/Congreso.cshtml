@@ -58,10 +58,41 @@
             <div class="col-12 mb-4">
                 <div class="card shadow-sm">
                     <div class="row g-0 align-items-center">
-                        <div class="col-md-4 d-flex align-items-center justify-content-center p-2">
+
+                        <!-- COLUMNA IZQUIERDA -->
+                        <div class="col-md-4 d-flex flex-column align-items-center justify-content-center p-2">
+
+                            <!-- PROMEDIO -->
+                            @{
+                                decimal promedio = ViewBag.Promedios[congreso.IdCongreso];
+                                int estrellasLlenas = (int)Math.Floor(promedio);
+                                bool mediaEstrella = (promedio - estrellasLlenas) >= 0.5m;
+                                int estrellasVacias = 5 - estrellasLlenas - (mediaEstrella ? 1 : 0);
+                            }
+
+                            <div class="mb-2 text-center">
+                                <div>
+                                    <strong>Calificación:</strong>
+                                    @for (int i = 0; i < estrellasLlenas; i++)
+                                    {
+                                        <i class="bi bi-star-fill text-warning"></i>
+                                    }
+                                    @if (mediaEstrella)
+                                    {
+                                        <i class="bi bi-star-half text-warning"></i>
+                                    }
+                                    @for (int i = 0; i < estrellasVacias; i++)
+                                    {
+                                        <i class="bi bi-star text-warning"></i>
+                                    }
+                                    (@promedio.ToString("0.00"))
+                                </div>
+                            </div>
+
+                            <!-- IMAGEN DEL CONGRESO -->
                             @if (congreso.FotoDescripcion != null)
                             {
-                                <img src="data:image/png;base64,@Convert.ToBase64String(congreso.FotoDescripcion)"
+                                <img loading="lazy" src="data:image/png;base64,@Convert.ToBase64String(congreso.FotoDescripcion)"
                                      class="img-fluid rounded" style="max-height:200px; object-fit:cover;" alt="Foto descripción" />
                             }
                             else
@@ -72,6 +103,7 @@
                             }
                         </div>
 
+                        <!-- COLUMNA DERECHA: -->
                         <div class="col-md-8">
                             <div class="card-body d-flex flex-column h-100">
                                 <div class="d-flex justify-content-between align-items-start">
@@ -83,7 +115,7 @@
                                     <div class="bg-secondary pt-2 pb-2 px-4">
                                         @if (congreso.LogoCongreso != null)
                                         {
-                                            <img src="data:image/png;base64,@Convert.ToBase64String(congreso.LogoCongreso)"
+                                            <img loading="lazy" src="data:image/png;base64,@Convert.ToBase64String(congreso.LogoCongreso)"
                                                  class="img-fluid" style="max-height:100px; max-width:100px;" alt="Logo" />
                                         }
                                     </div>
@@ -91,7 +123,8 @@
 
                                 <p class="mb-1"><strong>Ciclo:</strong> @congreso.IdCicloNavigation.NombreCiclo</p>
                                 <p class="mb-1"><strong>Lugar:</strong> @congreso.LugarCongreso</p>
-                                <p class="mb-1"><strong>Fechas:</strong> @congreso.FechaInicio.ToString("dd/MM/yyyy") - @congreso.FechaFin.ToString("dd/MM/yyyy")</p>
+                                <p class="mb-1"><strong>Fechas:</strong> @congreso.FechaInicio.ToString("dd/MM/yyyy") al @congreso.FechaFin.ToString("dd/MM/yyyy")</p>
+
                                 <p class="mb-1">
                                     <strong>Estado:</strong>
                                     @if (congreso.EstadoCongreso)
@@ -141,28 +174,32 @@
                                 </div>
                             </div>
                         </div>
+
                     </div>
                 </div>
             </div>
         }
     </div>
+</div>
 
 
-    <div class="d-flex justify-content-center mt-4">
-        @Html.PagedListPager(
+
+
+<div class="d-flex justify-content-center mt-4">
+    @Html.PagedListPager(
             Model.oCongreso,
             page => Url.Action("Congreso", new { page, busqueda = ViewBag.Busqueda }),
             new PagedListRenderOptions
-            {
-                LiElementClasses = new[] { "page-item" },
-                PageClasses = new[] { "page-link" },
-                DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
-                DisplayLinkToNextPage = PagedListDisplayMode.Always,
-                DisplayLinkToFirstPage = PagedListDisplayMode.Never,
-                DisplayLinkToLastPage = PagedListDisplayMode.Never,
-                MaximumPageNumbersToDisplay = 5
-            })
-    </div>
+    {
+        LiElementClasses = new[] { "page-item" },
+        PageClasses = new[] { "page-link" },
+        DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
+        DisplayLinkToNextPage = PagedListDisplayMode.Always,
+        DisplayLinkToFirstPage = PagedListDisplayMode.Never,
+        DisplayLinkToLastPage = PagedListDisplayMode.Never,
+        MaximumPageNumbersToDisplay = 5
+    })
+</div>
 </div>
 
 @if (Model.Accion != null)
