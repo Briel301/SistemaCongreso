@@ -9,8 +9,8 @@
 }
 
 @section Scripts {
-    <partial name="_ValidationScriptsPartial" />
-    <script src="~/js/OrdenTabla.js"></script>
+<partial name="_ValidationScriptsPartial" />
+<script src="~/js/OrdenTabla.js"></script>
 }
 
 @if (TempData["AlertTitle"] != null)
@@ -84,7 +84,10 @@
                 <tr>
                     <th>ID</th>
                     <th>Nombre del ciclo</th>
-                    <th>Estado</th>
+                    @if (User.IsInRole("1"))
+                    {
+                        <th>Estado</th>
+                    }
                     <th>Acciones</th>
                 </tr>
             </thead>

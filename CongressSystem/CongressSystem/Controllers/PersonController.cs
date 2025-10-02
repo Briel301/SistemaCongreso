@@ -308,7 +308,7 @@ namespace CongressSystem.Controllers
                     var nuevoAdmin = new Persona
                     {
                         IdRol = model.IdRol,
-                        CodigoTicket = 3,
+                        CodigoTicket = 0,
                         NombresPersona = model.NombresAdmin,
                         ApellidosPersona = model.ApellidosAdmin,
                         UsuarioPersona = usuario,

@@ -86,6 +86,11 @@ namespace CongressSystem.Controllers
 
             
             AlertUtil.SetAlert(this,"¡Bienvenido!","Bienvenido al sistema de Congresos Udeo","success",timer:1500);
+
+            if (accountFound.IdRol == 4)
+            {
+                return RedirectToAction("InformacionGeneral", "Alumno");
+            }
             return RedirectToAction("Index", "Home");
         }
 

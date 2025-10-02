@@ -166,6 +166,9 @@ namespace CongressSystem.Controllers
 
             return RedirectToAction("AsignacionCurso");
         }
+
+        [HttpGet]
+        [Authorize(Roles = "4")]
         public IActionResult InformacionGeneral()
         {
             return View();

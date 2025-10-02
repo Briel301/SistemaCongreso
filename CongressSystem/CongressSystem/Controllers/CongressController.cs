@@ -873,7 +873,7 @@ namespace CongressSystem.Controllers
             int pageNumber = page ?? 1;
             int pageSize = 10;
 
-            var lista = _DBContext.Tickets.Where(t => t.CodigoTicket!=3).AsQueryable();
+            var lista = _DBContext.Tickets.Where(t => t.CodigoTicket!=0).AsQueryable();
 
             //lista segun congreso
             if (idCongreso.HasValue)
@@ -908,7 +908,7 @@ namespace CongressSystem.Controllers
         public IActionResult ExportarTickets(int idCongreso)
         {
             var tickets = _DBContext.Tickets
-                .Where(t => t.IdCongreso == idCongreso && t.CodigoTicket!=3)
+                .Where(t => t.IdCongreso == idCongreso && t.CodigoTicket!=0)
                 .Select(t => new
                 {
                     t.CodigoTicket,
