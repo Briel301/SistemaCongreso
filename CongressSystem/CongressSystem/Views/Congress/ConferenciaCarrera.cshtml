@@ -1,0 +1,202 @@
+﻿@using X.PagedList
+@using X.PagedList.Mvc.Core
+@model CongressSystem.ViewModels.ConferenciaCarreraVM
+
+@{
+    ViewData["Title"] = "ConferenciaCarrera";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/OrdenTabla.js"></script>
+    <script src="~/js/DesactivarRegistro.js"></script>
+    <script src="~/js/ConfirmDelete.js"></script>
+    <script src="~/js/ActivarRegistro.js"></script>
+}
+
+@if (TempData["AlertTitle"] != null)
+{
+    @await Html.PartialAsync("_SweetAlert")
+}
+
+<div class="container py-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="p-5 rounded shadow text-white" style="background-color: #3d405b;">
+                <div class="d-flex flex-column flex-md-row align-items-center justify-content-center justify-content-md-start gap-3">
+                    <a asp-action="Conferencia" class="btn btn-light">
+                        <i class="bi bi-arrow-left-circle me-1"></i> Volver
+                    </a>
+                    <h1 class="h3 fw-bold text-center flex-grow-1 mb-0">
+                        Carreras participantes
+                    </h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container mt-3 mb-4  bg-body-tertiary rounded-3 p-4 shadow-sm">
+    <div class="card shadow-sm rounded-4 border-0">
+        <div class="card-body">
+            <h4 class="card-title text-center fw-bold mb-3">@Model.oConferencia.NombreExposicion</h4>
+            <div class="row text-center text-md-start">
+                <div class="col-6 col-md-3 mb-2">
+                    <i class="bi bi-person me-1"></i> <strong>Congresista:</strong> @Model.oConferencia.CodigoCongresistaNavigation.NombresCongresista
+                </div>
+                <div class="col-6 col-md-3 mb-2">
+                    <i class="bi bi-calendar-event me-1"></i> <strong>Fecha:</strong> @Model.oConferencia.FechaExposicion.ToString("dd/MM/yyyy")
+                </div>
+                <div class="col-6 col-md-3 mb-2">
+                    <i class="bi bi-clock me-1"></i> <strong>Hora:</strong> @Model.oConferencia.FechaExposicion.ToString("HH:mm")
+                </div>
+                <div class="col-6 col-md-3 mb-2">
+                    <i class="bi bi-building me-1"></i> <strong>Sala:</strong> @Model.oConferencia.SalaExposicion
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="container rounded-3 bg-light shadow-sm p-4 mb-4">
+    <form method="post" asp-action="Participantes">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="idConferencia" value="@ViewBag.IdConferencia" />
+
+        <div class="row g-3 justify-content-center align-items-end">
+            <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                <label for="facultadSelect" class="form-label fw-bold">Facultad</label>
+                <select id="facultadSelect" asp-items="ViewBag.Facultades" required class="form-select">
+                    <option selected disabled>Seleccione una facultad</option>
+                </select>
+            </div>
+
+            <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                <label for="carreraSelect" class="form-label fw-bold">Carrera</label>
+                <select id="carreraSelect" name="carreraId" required class="form-select">
+                    <option selected disable>Seleccione una carrera</option>
+                </select>
+            </div>
+
+            <div class="col-12 col-sm-4 col-md-3 col-lg-2">
+                <button type="submit" class="btn btn-primary w-100 mt-3 mt-sm-0">
+                    Añadir
+                </button>
+            </div>
+        </div>
+    </form>
+</div>
+
+
+
+<div class="row justify-content-center mt-3 mb-3">
+    <label class="form-label text-center">
+        Cantidad de carreras participantes: <strong class="text-danger">@Model.Carreras.TotalItemCount</strong>
+    </label>
+</div>
+
+
+<div class="container mt-4 mb-4 bg-body-tertiary rounded-3 p-4 shadow-sm">
+    @if (Model.Carreras != null && Model.Carreras.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-hover table-striped table-bordered text-center" id="OrdenTabla">
+                <thead class="text-start">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre de la Carrera</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Carreras)
+                    {
+                        <tr>
+                            <td>@item.CodigoExpoCarrera</td>
+                            <td>@item.IdCarreraNavigation.NombreCarrera</td>
+                            <td>
+                                @if (item.EstadoExpoCarrera)
+                                {
+                                    <span class="badge bg-success">Activo</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">Inactivo</span>
+                                }
+                            </td>
+                            <td>
+                                <div class="d-flex justify-content-center gap-1 flex-wrap">
+                                    @if (item.EstadoExpoCarrera)
+                                    {
+                                        <form asp-controller="Congress" asp-action="CambioEstadoConferenciaCarrera"
+                                              asp-route-idExpoCarrera="@item.CodigoExpoCarrera"
+                                              id="ConfirmDes-@item.CodigoExpoCarrera" method="post" class="m-0">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="idConferencia" value="@ViewBag.IdConferencia" />
+                                            <button title="Desactivar participación" class="btn btn-sm btn-secondary" type="submit">
+                                                <i class="bi bi-watch"></i>
+                                            </button>
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <form asp-controller="Congress" asp-action="CambioEstadoConferenciaCarrera"
+                                              asp-route-idExpoCarrera="@item.CodigoExpoCarrera"
+                                              id="ConfirmAct-@item.CodigoExpoCarrera" method="post" class="m-0">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="idConferencia" value="@ViewBag.IdConferencia" />
+                                            <button title="Activar participación" class="btn btn-sm btn-success" type="submit">
+                                                <i class="bi bi-watch"></i>
+                                            </button>
+                                        </form>
+                                    }
+
+                                    <form asp-controller="Congress" asp-action="EliminarConferenciaCarrera"
+                                          asp-route-idExpoCarrera="@item.CodigoExpoCarrera"
+                                          id="ConfirmDelet-@item.CodigoExpoCarrera" method="post" class="m-0">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="idConferencia" value="@ViewBag.IdConferencia" />
+                                        <button title="Eliminar participación" class="btn btn-sm btn-danger" type="submit">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="d-flex justify-content-center mt-3">
+            @Html.PagedListPager(Model.Carreras, page => Url.Action("ConferenciaCarrera", new { page, idConferencia = ViewBag.IdConferencia }),
+                     new PagedListRenderOptions
+        {
+            LiElementClasses = new[] { "page-item" },
+            PageClasses = new[] { "page-link" },
+            DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
+            DisplayLinkToNextPage = PagedListDisplayMode.Always,
+            DisplayLinkToFirstPage = PagedListDisplayMode.Never,
+            DisplayLinkToLastPage = PagedListDisplayMode.Never,
+            MaximumPageNumbersToDisplay = 5
+        })
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info text-center">
+            No hay carreras registradas para esta conferencia.
+        </div>
+    }
+</div>
+
+<script src="~/js/ExposicionCarrera.js"></script>
+<script>
+    const getCarrerasUrl = '@Url.Action("GetCarreras", "Congress")';
+    const idConferencia = '@ViewBag.IdConferencia';
+</script>

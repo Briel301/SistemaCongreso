@@ -15,6 +15,12 @@ public partial class Asistencium
 
     public bool EstadoAsistencia { get; set; }
 
+    public string? Comentario { get; set; }
+
+    public int? Calificacion { get; set; }
+
+    public DateTime? FechaComentario { get; set; }
+
     public virtual ExposicionCarrera CodigoExpoCarreraNavigation { get; set; } = null!;
 
     public virtual Persona CodigoPersonaNavigation { get; set; } = null!;

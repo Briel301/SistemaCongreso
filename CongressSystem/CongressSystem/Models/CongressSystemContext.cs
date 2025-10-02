@@ -98,25 +98,30 @@ public partial class CongressSystemContext : DbContext
 
         modelBuilder.Entity<Asistencium>(entity =>
         {
-            entity.HasKey(e => e.CodigoAsistencia).HasName("PK__Asistenc__8AAAAF06FB39BD96");
+            entity.HasKey(e => e.CodigoAsistencia).HasName("PK__Asistenc__8AAAAF06C5969800");
 
             entity.Property(e => e.CodigoAsistencia).HasColumnName("codigo_asistencia");
+            entity.Property(e => e.Calificacion).HasColumnName("calificacion");
             entity.Property(e => e.CodigoExpoCarrera).HasColumnName("codigo_expo_carrera");
             entity.Property(e => e.CodigoPersona).HasColumnName("codigo_persona");
+            entity.Property(e => e.Comentario).HasColumnName("comentario");
             entity.Property(e => e.EstadoAsistencia).HasColumnName("estado_asistencia");
             entity.Property(e => e.FechaAsistencia)
                 .HasColumnType("datetime")
                 .HasColumnName("fecha_asistencia");
+            entity.Property(e => e.FechaComentario)
+                .HasColumnType("datetime")
+                .HasColumnName("fecha_comentario");
 
             entity.HasOne(d => d.CodigoExpoCarreraNavigation).WithMany(p => p.Asistencia)
                 .HasForeignKey(d => d.CodigoExpoCarrera)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__Asistenci__codig__5BE2A6F2");
+                .HasConstraintName("FK__Asistenci__codig__1BC821DD");
 
             entity.HasOne(d => d.CodigoPersonaNavigation).WithMany(p => p.Asistencia)
                 .HasForeignKey(d => d.CodigoPersona)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK__Asistenci__codig__5AEE82B9");
+                .HasConstraintName("FK__Asistenci__codig__1AD3FDA4");
         });
 
         modelBuilder.Entity<Carrera>(entity =>

@@ -24,6 +24,7 @@ public class HomeController : Controller
     }
 
     [HttpGet]
+    [Authorize(Roles = "1,2,3,4")]
     public async Task<IActionResult> Index()
     {
         var congresoActivo = _DBContext.Congresos
@@ -70,6 +71,8 @@ public class HomeController : Controller
             int ticketsPendientes = await _DBContext.Tickets
                 .Where(t => t.IdCongreso == idCongreso.Value && t.EstadoTicket == false).CountAsync();
 
+            ticketsRegistrados -= 1;
+
             var modelo = new DashBoardVM
             {
                 ciclo = congreso.IdCicloNavigation.NombreCiclo,
@@ -77,12 +80,14 @@ public class HomeController : Controller
                 LugarCongreso = congreso.LugarCongreso,
                 FechaInicio = congreso.FechaInicio,
                 FechaFin = congreso.FechaFin,
+                LogoCongreso=congreso.LogoCongreso,
                 CantidadConferencias = cantidadConferencias,
                 CantidadCongresistas = cantidadCongresistas,
                 TicketsRegistrados = ticketsRegistrados,
                 TicketsPendientes = ticketsPendientes,
                 TotalTickets = ticketsRegistrados + ticketsPendientes,
                 CantidadPersonas = cantidadPersonas
+
             };
 
             return View(modelo);
@@ -110,7 +115,32 @@ public class HomeController : Controller
         
     }
 
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Cometario(int CodigoAsistencia, string Comentario, int Calificacion)
+    {
+        if (string.IsNullOrWhiteSpace(Comentario) || Calificacion < 1 || Calificacion > 5)
+        {
+            AlertUtil.SetAlert(this, "!Aviso!", "Debe escribir un comentario y seleccionar una calificación.", "info", true);
+            return RedirectToAction("Index", "Home");
+        }
+
+        var asistencia = _DBContext.Asistencia.Find(CodigoAsistencia);
+        if (asistencia != null)
+
+        {
+            asistencia.Comentario = Comentario;
+            asistencia.Calificacion = Calificacion;
+            asistencia.FechaComentario = DateTime.Now;
+            _DBContext.SaveChanges();
+        }
+
+        AlertUtil.SetAlert(this, "!Éxito!", "Su comentario ha sido enviado.", "success", timer:1500);
+        return RedirectToAction("Index", "Home");
+    }
+
     [HttpGet]
+    [Authorize(Roles = "1,2,3,4")]
     public IActionResult Perfil()
     {
 
@@ -182,6 +212,15 @@ public class HomeController : Controller
     {
         try
         {
+
+            if(string.IsNullOrWhiteSpace(model.NombresPersona) || string.IsNullOrWhiteSpace(model.ApellidosPersona) || string.IsNullOrWhiteSpace(model.CorreoPersona)){
+
+                AlertUtil.SetAlert(this, "¡Error!", "Todos los campos obligatorios deben estar llenos.", "error");
+                return RedirectToAction("Perfil", "Home");
+            }
+
+
+
             var oPersona = _DBContext.Personas.Find(model.CodigoPersona);
 
             if (oPersona != null)
@@ -192,6 +231,14 @@ public class HomeController : Controller
 
                 if(User.IsInRole ("4"))
                 {
+                    if (string.IsNullOrWhiteSpace(model.CarnePersona) || model.IdCarrera == null || model.IdJornada == null)
+                    {
+                        AlertUtil.SetAlert(this, "¡Cuidado!", "Los campos de carrera y jornada son obligatorios. Inténtelo nuevamente.", "warning", true);
+
+
+                        return RedirectToAction("Perfil", "Home");
+                    }
+
                     oPersona.CarnePersona = model.CarnePersona;
                     oPersona.IdCarrera = model.IdCarrera;
                     oPersona.IdJornada = model.IdJornada;

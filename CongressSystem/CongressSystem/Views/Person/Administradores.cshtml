@@ -1,4 +1,4 @@
-﻿@using X.PagedList
+﻿﻿@using X.PagedList
 @using X.PagedList.Mvc.Core
 @using CongressSystem.ViewModels
 @model AdminsVM.listaVM
@@ -10,6 +10,7 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/OrdenTabla.js"></script>
 }
 
 @if (TempData["AlertTitle"] != null)
@@ -17,7 +18,7 @@
     @await Html.PartialAsync("_SweetAlert")
 }
 
-<div class="container py-5">
+<div class="container py-4">
     <div class="row">
         <div class="col-12">
             <div class="p-5 rounded shadow text-center" style="background-color: #3d405b; color: white;">
@@ -42,7 +43,7 @@
                 <input class="form-control text-center mb-2" type="text" name="busqueda" placeholder="Buscar..." value="@(ViewBag.Busqueda ?? "")" />
             </div>
             <div class="col-sm-12 col-md-4 col-lg-3 text-center">
-                <button class="btn btn-info w-100 mb-2" type="submit">Buscar Administrador</button>
+                <button title="Realizar busqueda" class="btn btn-info w-100 mb-2" type="submit">Buscar Administrador</button>
             </div>
         </div>
     </form>
@@ -98,17 +99,20 @@
         </div>
     </div>
 
-    <div class="row justify-content-center mt-3 mb-3">
-        <div class="col">
-            Haz click en este icono para eliminar permanentemente al administrador
-            <button disabled class="btn btn-sm btn-danger" type="submit">
-                <i class="bi bi-trash"></i>
-            </button>
+    @if (User.IsInRole("1"))
+    {
+        <div class="row justify-content-center mt-3 mb-3">
+            <div class="col">
+                Haz click en este icono para eliminar permanentemente al administrador
+                <button disabled class="btn btn-sm btn-danger" type="submit">
+                    <i class="bi bi-trash"></i>
+                </button>
+            </div>
         </div>
-    </div>
-
+    }
+ 
     <div class="table-responsive">
-        <table class="table table-hover table-striped table-bordered text-center">
+        <table class="table table-hover table-striped table-bordered text-center" id="OrdenTabla">
             <thead>
                 <tr>
                     <th>Nombres</th>
@@ -139,22 +143,22 @@
                         </td>
                         <td>
                             <div class="btn-group btn-group-sm">
-                                <a class="btn btn-sm btn-warning me-1" asp-action="Administradores" asp-route-idAdmin="@admin.CodigoPersona">
+                                <a title="Editar Administrador" class="btn btn-sm btn-warning me-1" asp-action="Administradores" asp-route-idAdmin="@admin.CodigoPersona">
                                     <i class="bi bi-pencil-square "></i>
                                 </a>
 
                                 <form asp-controller="Person" asp-action="RestablecerPasswordAdmin" asp-route-idAdmin="@admin.CodigoPersona" id="ConfirmRes-@admin.CodigoPersona" method="post" style="display:inline;">
                                     @Html.AntiForgeryToken()
-                                    <button class="btn btn-sm btn-primary me-1" type="submit">
+                                    <button title="Restablecer Contraseña" class="btn btn-sm btn-primary me-1" type="submit">
                                         <i class="bi bi-arrow-repeat"></i>
                                     </button>
                                 </form>
 
                                 @if (admin.EstadoPersona)
                                 {
-                                    <form asp-controller="Person" asp-action="CambioEstadoAdmin" asp-route-idAdmin="@admin.CodigoPersona" id="ConfirmDelet-@admin.CodigoPersona" method="post" style="display:inline;">
+                                    <form asp-controller="Person" asp-action="CambioEstadoAdmin" asp-route-idAdmin="@admin.CodigoPersona" id="ConfirmDes-@admin.CodigoPersona" method="post" style="display:inline;">
                                         @Html.AntiForgeryToken()
-                                        <button class="btn btn-sm btn-secondary me-1" type="submit">
+										<button title="Desactivar Administrador" class="btn btn-sm btn-secondary me-1" type="submit">
                                             <i class="bi bi-person-x"></i>
                                         </button>
                                     </form>
@@ -164,7 +168,7 @@
                                 {
                                     <form asp-controller="Person" asp-action="CambioEstadoAdmin" asp-route-idAdmin="@admin.CodigoPersona" id="ConfirmAct-@admin.CodigoPersona" method="post" style="display:inline;">
                                         @Html.AntiForgeryToken()
-                                        <button class="btn btn-sm btn-success me-1" type="submit">
+                                        <button title="Activar Administrador" class="btn btn-sm btn-success me-1" type="submit">
                                             <i class="bi bi-check-circle"></i>
                                         </button>
                                     </form>
@@ -172,7 +176,7 @@
 
                                 <form asp-controller="Person" asp-action="EliminarAdmin" asp-route-idAdmin="@admin.CodigoPersona" id="ConfirmDelet-@admin.CodigoPersona" method="post" style="display:inline;">
                                     @Html.AntiForgeryToken()
-                                    <button class="btn btn-sm btn-danger me-1" type="submit">
+                                    <button title="Eliminación Definitiva" class="btn btn-sm btn-danger me-1" type="submit">
                                         <i class="bi bi-trash"></i>
                                     </button>
                                 </form>
@@ -184,7 +188,7 @@
         </table>
     </div>
 
-    <div class="d-flex justify-content-center">
+    <div class="d-flex justify-content-center mt-3">
         @Html.PagedListPager(
         Model.oPersonas,
                 page => Url.Action("Administradores", new
@@ -216,13 +220,11 @@
                     <input type="hidden" name="CodigoAdmin" value="@Model.accion.CodigoAdmin" />
 
                     <div class="modal-header justify-content-center">
-                        <h5 class="modal-title">Administrador</h5>
+                        <h5 class="modal-title">@(Model.accion.CodigoAdmin == 0 ? "Nuevo Administrador" : "Editar Administrador")</h5>
                         <a href="@Url.Action("Administradores")" class="btn-close"></a>
                     </div>
 
                     <div class="modal-body justify-content-center ">
-                        <h3 class="text-center">@(Model.accion.CodigoAdmin == 0 ? "Nuevo Administrador" : "Editar Administrador")</h3>
-
                         <label class="form-label">Nombres</label>
                         <input class="form-control text-center" type="text" name="NombresAdmin" value="@Model.accion.NombresAdmin" />
                         <span class="text-danger">@Html.ValidationMessage("NombresAdmin")</span>
@@ -263,7 +265,7 @@
     </div>
 }
 
-
+<script src="~/js/DesactivarRegistro.js"></script>
 <script src="~/js/ConfirmDelete.js"></script>
 <script src="~/js/RestablecerPassword.js"></script>
 <script src="~/js/ActivarRegistro.js"></script>

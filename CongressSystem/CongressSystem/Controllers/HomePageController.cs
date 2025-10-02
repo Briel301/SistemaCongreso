@@ -72,7 +72,10 @@ namespace CongressSystem.Controllers
             return View(modelo);
         }
 
-
+        public IActionResult Denied()
+        {
+            return View();
+        }
 
     }
 }

@@ -14,6 +14,7 @@
 }
 
 
+
 <div class="container my-4">
     <div class="row">
         <div class="col-12">
@@ -54,7 +55,7 @@
         <button class="btn btn-success mt-2 mb-2" type="submit">Exportar Excel</button>
     </form>
 
-	<label class="form-label"><strong> Cantidad de tickets:</strong> @Model.TotalItemCount</label>
+    <label class="form-label"><strong> Cantidad de tickets:</strong> @Model.TotalItemCount</label>
     <hr />
 
 
@@ -65,7 +66,7 @@
         <!--lista de tickest -->
         @if (Model != null && Model.Any())
         {
-            <table class="table table-hover table-striped table-bordered text-center">
+            <table class="table table-hover table-striped table-bordered text-center" id="OrdenTabla">
                 <thead>
                     <tr>
                         <th>ID</th>
@@ -110,7 +111,7 @@
         }
     </div>
 
-    <div class="d-flex justify-content-center">
+    <div class="mt-3 d-flex justify-content-center">
         <!-- paginacion -->
         @Html.PagedListPager(
                  Model,
@@ -173,7 +174,7 @@
         inputHidden.value = selectCongreso.value;
         selectCongreso.addEventListener('change', function() {inputHidden.value = this.value;});
     </script>
-
+    <script src="~/js/OrdenTabla.js"></script>
     <script src="~/js/AlertTicket.js"></script>
     <script src="~/js/ConfirmDelete.js"></script>
 }

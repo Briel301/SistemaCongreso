@@ -10,6 +10,7 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/OrdenTabla.js"></script>
 }
 
 @if (TempData["AlertTitle"] != null)
@@ -43,7 +44,7 @@
                 <input class="form-control text-center mb-2" type="text" name="busqueda" placeholder="Buscar..." value="@(ViewBag.Busqueda ?? "")" />
             </div>
             <div class="col-sm-12 col-md-4 col-lg-3 text-center">
-                <button class="btn btn-info w-100 mb-2" type="submit">Buscar Alumno</button>
+                <button title="Realizar busqueda" class="btn btn-info w-100 mb-2" type="submit">Buscar Alumno</button>
             </div>
         </div>
     </form>
@@ -93,122 +94,137 @@
         </div>
     </div>
 
-    <div class="row justify-content-center mt-3 mb-3">
-        <div class="col">
-            Haz click en este icono para eliminar permanentemente al alumno
-            <button disabled class="btn btn-sm btn-danger" type="submit">
-                <i class="bi bi-trash"></i>
-            </button>
+
+    @if (User.IsInRole("1"))
+    {
+        <div class="row justify-content-center mt-3 mb-3">
+            <div class="col">
+                Haz click en este icono para eliminar permanentemente al alumno
+                <button disabled class="btn btn-sm btn-danger" type="submit">
+                    <i class="bi bi-trash"></i>
+                </button>
+            </div>
         </div>
-    </div>
+    }
+    
 
-    <div class="table-responsive">
-        <table class="table table-hover table-striped table-bordered text-center">
-            <thead>
-                <tr>
-                    <th>Carné</th>
-                    <th>Nombres y Apellidos</th>
-                    <th>Correo</th>
-                    <th>Ticket registrado</th>
-                    @if (User.IsInRole("1"))
-                    {
-                        <th>Estado</th>
-                    }
-                    <th>Acciones</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var alumnos in Model.oPersonas)
-                {
+    @if (Model.oPersonas != null && Model.oPersonas.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-hover table-striped table-bordered text-center" id="OrdenTabla">
+                <thead class="text-start">
                     <tr>
-                        <td>@alumnos.CarnePersona</td>
-                        <td>@alumnos.NombresPersona @alumnos.ApellidosPersona</td>
-                        <td>@alumnos.CorreoPersona</td>
-                        <td>@alumnos.UsuarioPersona</td>
-
+                        <th>Carné</th>
+                        <th>Nombres y Apellidos</th>
+                        <th>Correo</th>
+                        <th>Ticket registrado</th>
                         @if (User.IsInRole("1"))
                         {
-                            <td>
-                                @if (alumnos.EstadoPersona)
-                                {
-                                    <span class="badge rounded-pill text-bg-success">Activo</span>
-                                }
-                                else
-                                {
-                                    <span class="badge rounded-pill text-bg-danger">Inactivo</span>
-                                }
-                            </td>
+                            <th>Estado</th>
                         }
-
-                        <td>
-                            <div class="btn-group btn-group-sm" role="group" aria-label="Acciones de alumno">
-                                <a class="btn btn-sm btn-warning me-1" asp-action="Alumnos" asp-route-idEditar="@alumnos.CodigoPersona">
-                                    <i class="bi bi-pencil-square"></i>
-                                </a>
-
-                                <form asp-controller="Person" asp-action="RestablecerPasswordAlumno" asp-route-idPersona="@alumnos.CodigoPersona" id="ConfirmRes-@alumnos.CodigoPersona" method="post" style="display:inline;">
-                                    @Html.AntiForgeryToken()
-                                    <button class="btn btn-sm btn-primary me-1" type="submit">
-                                        <i class="bi bi-arrow-repeat"></i>
-                                    </button>
-                                </form>
-
-                                @if (alumnos.EstadoPersona)
-                                {
-                                    <form asp-controller="Person" asp-action="CambiarEstadoAlumno" asp-route-idAlumno="@alumnos.CodigoPersona" id="ConfirmDelet-@alumnos.CodigoPersona" method="post" style="display:inline;">
-                                        @Html.AntiForgeryToken()
-                                        <button class="btn btn-sm btn-secondary me-1" type="submit">
-                                            <i class="bi bi-person-x"></i>
-                                        </button>
-                                    </form>
-                                }
-
-                                @if (User.IsInRole("1") && !alumnos.EstadoPersona)
-                                {
-                                    <form asp-controller="Person" asp-action="CambiarEstadoAlumno" asp-route-idAlumno="@alumnos.CodigoPersona" id="ConfirmAct-@alumnos.CodigoPersona" method="post" style="display:inline;">
-                                        @Html.AntiForgeryToken()
-                                        <button class="btn btn-sm btn-success me-1" type="submit">
-                                            <i class="bi bi-check-circle"></i>
-                                        </button>
-                                    </form>
-                                }
-
-                                @if (User.IsInRole("1"))
-                                {
-                                    <form asp-controller="Person" asp-action="EliminarAlumno" asp-route-idAlumno="@alumnos.CodigoPersona" id="ConfirmDelet-@alumnos.CodigoPersona" method="post" style="display:inline;">
-                                        @Html.AntiForgeryToken()
-                                        <button class="btn btn-sm btn-danger me-1" type="submit">
-                                            <i class="bi bi-trash"></i>
-                                        </button>
-                                    </form>
-                                }
-                            </div>
-                        </td>
+                        <th>Acciones</th>
                     </tr>
-                }
-            </tbody>
-        </table>
-    </div>
+                </thead>
+                <tbody>
+                    @foreach (var alumnos in Model.oPersonas)
+                    {
+                        <tr>
+                            <td>@alumnos.CarnePersona</td>
+                            <td>@alumnos.NombresPersona @alumnos.ApellidosPersona</td>
+                            <td>@alumnos.CorreoPersona</td>
+                            <td>@alumnos.UsuarioPersona</td>
 
-    <div class="d-flex justify-content-center">
+                            @if (User.IsInRole("1"))
+                            {
+                                <td>
+                                    @if (alumnos.EstadoPersona)
+                                    {
+                                        <span class="badge rounded-pill text-bg-success">Activo</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge rounded-pill text-bg-danger">Inactivo</span>
+                                    }
+                                </td>
+                            }
+
+                            <td>
+                                <div class="btn-group btn-group-sm" role="group" aria-label="Acciones de alumno">
+                                    <a title="Editar Alumno" class="btn btn-sm btn-warning me-1" asp-action="Alumnos" asp-route-idEditar="@alumnos.CodigoPersona">
+                                        <i class="bi bi-pencil-square"></i>
+                                    </a>
+
+                                    <form asp-controller="Person" asp-action="RestablecerPasswordAlumno" asp-route-idPersona="@alumnos.CodigoPersona" id="ConfirmRes-@alumnos.CodigoPersona" method="post" style="display:inline;">
+                                        @Html.AntiForgeryToken()
+                                        <button title="Restablecer Contraseña" class="btn btn-sm btn-primary me-1" type="submit">
+                                            <i class="bi bi-arrow-repeat"></i>
+                                        </button>
+                                    </form>
+
+                                    @if (alumnos.EstadoPersona)
+                                    {
+                                        <form asp-controller="Person" asp-action="CambiarEstadoAlumno" asp-route-idAlumno="@alumnos.CodigoPersona" id="ConfirmDes-@alumnos.CodigoPersona" method="post" style="display:inline;">
+                                            @Html.AntiForgeryToken()
+                                            <button title="Desactivar Alumno" class="btn btn-sm btn-secondary me-1" type="submit">
+                                                <i class="bi bi-person-x"></i>
+                                            </button>
+                                        </form>
+                                    }
+
+                                    @if (User.IsInRole("1") && !alumnos.EstadoPersona)
+                                    {
+                                        <form asp-controller="Person" asp-action="CambiarEstadoAlumno" asp-route-idAlumno="@alumnos.CodigoPersona" id="ConfirmAct-@alumnos.CodigoPersona" method="post" style="display:inline;">
+                                            @Html.AntiForgeryToken()
+                                            <button title="Activar Alumno" class="btn btn-sm btn-success me-1" type="submit">
+                                                <i class="bi bi-check-circle"></i>
+                                            </button>
+                                        </form>
+                                    }
+
+                                    @if (User.IsInRole("1"))
+                                    {
+                                        <form asp-controller="Person" asp-action="EliminarAlumno" asp-route-idAlumno="@alumnos.CodigoPersona" id="ConfirmDelet-@alumnos.CodigoPersona" method="post" style="display:inline;">
+                                            @Html.AntiForgeryToken()
+                                            <button title="Eliminación Definitiva" class="btn btn-sm btn-danger me-1" type="submit">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </form>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="col-12">
+            <div class="alert alert-info text-center">No se encontraron registros.</div>
+        </div>
+    }
+
+
+    <div class="d-flex justify-content-center mt-3">
         @Html.PagedListPager(
-        Model.oPersonas,
-                page => Url.Action("Alumnos", new
-                {
-                    page,
-                    opcion = ViewBag.OpcionSeleccionada,
-                    busqueda = ViewBag.Busqueda
-                }),
-                new PagedListRenderOptions
-                {
-                    LiElementClasses = new[] { "page-item" },
-                    PageClasses = new[] { "page-link" },
-                    DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
-                    DisplayLinkToNextPage = PagedListDisplayMode.Always,
-                    DisplayLinkToFirstPage = PagedListDisplayMode.Never,
-                    DisplayLinkToLastPage = PagedListDisplayMode.Never,
-                    MaximumPageNumbersToDisplay = 5
-                })
+                 Model.oPersonas,
+                 page => Url.Action("Alumnos", new
+                 {
+                     page,
+                     opcion = ViewBag.OpcionSeleccionada,
+                     busqueda = ViewBag.Busqueda
+                 }),
+                 new PagedListRenderOptions
+        {
+            LiElementClasses = new[] { "page-item" },
+            PageClasses = new[] { "page-link" },
+            DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
+            DisplayLinkToNextPage = PagedListDisplayMode.Always,
+            DisplayLinkToFirstPage = PagedListDisplayMode.Never,
+            DisplayLinkToLastPage = PagedListDisplayMode.Never,
+            MaximumPageNumbersToDisplay = 5
+        })
     </div>
 </div>
 
@@ -257,6 +273,7 @@
     </div>
 }
 
+<script src="~/js/DesactivarRegistro.js"></script>
 <script src="~/js/ConfirmDelete.js"></script>
 <script src="~/js/RestablecerPassword.js"></script>
 <script src="~/js/ActivarRegistro.js"></script>

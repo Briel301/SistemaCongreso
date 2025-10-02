@@ -7,6 +7,8 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using X.PagedList.Extensions;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.AspNetCore.Hosting;
+using System.Collections.Generic;
 
 namespace CongressSystem.Controllers
 {
@@ -14,12 +16,14 @@ namespace CongressSystem.Controllers
     public class PersonController : Controller
     {
         private readonly CongressSystemContext _DBContext;
-        private readonly EmailService _emailService;
+        private readonly EmailService _emailService; 
+        private readonly IWebHostEnvironment _env;
 
-        public PersonController(CongressSystemContext context, EmailService emailService)
+        public PersonController(CongressSystemContext context, EmailService emailService, IWebHostEnvironment env)
         {
             _DBContext = context;
-            _emailService = emailService;
+            _emailService = emailService; 
+            _env = env;
         }
 
         public IActionResult EditarPersona(ListasPersonasVM.editarPersona model, string vista, string personMenssege)
@@ -118,18 +122,23 @@ namespace CongressSystem.Controllers
 
             try
             {
-                // nueva contraseña
                 string password = PasswordUtil.generateRandomPassword();
                 string passwordHash = PasswordUtil.ConvertSHA3_512(password);
 
-                // Guarda el hash en la DB
                 persona.PasswordPersona = passwordHash;
                 _DBContext.SaveChanges();
 
-                // enviar correo
-                string path = Path.Combine(Directory.GetCurrentDirectory(), "EmailTemplates", "Credentials_Template.html");
-                string content = System.IO.File.ReadAllText(path);
+                // Ruta segura en wwwroot
+                
+                string path = Path.Combine(_env.WebRootPath, "EmailTemplates", "Credentials_Template.html");
 
+                if (!System.IO.File.Exists(path))
+                {
+                    AlertUtil.SetAlert(this, "¡Error!", $"No se encontró la plantilla de correo en: {path}", "error", true);
+                    return RedirectToAction(vista);
+                }
+
+                string content = System.IO.File.ReadAllText(path);
                 string htmlBody = string.Format(content,
                     persona.NombresPersona,
                     persona.ApellidosPersona,
@@ -146,9 +155,9 @@ namespace CongressSystem.Controllers
                 bool emailSent = _emailService.Enviar(emailDTO);
 
                 if (emailSent)
-                    AlertUtil.SetAlert(this, "¡Exito!", "Se han enviado sus credenciales al correo.", "success", true);
+                    AlertUtil.SetAlert(this, "¡Éxito!", "Se han enviado sus credenciales al correo.", "success", true);
                 else
-                    AlertUtil.SetAlert(this, "¡Error!", "No se ha logrado enviarle sus credenciales.", "error", true);
+                    AlertUtil.SetAlert(this, "¡Error!", "No se logró enviar las credenciales.", "error", true);
             }
             catch (Exception ex)
             {
@@ -157,6 +166,9 @@ namespace CongressSystem.Controllers
 
             return RedirectToAction(vista);
         }
+
+
+
 
         public IActionResult EliminarPersona(int? idPersona, string vista, string personMenssege)
         {
@@ -191,6 +203,7 @@ namespace CongressSystem.Controllers
         }
 
         [HttpGet]
+        [Authorize(Roles = "1")]
         public IActionResult Administradores(int? page, int? opcion, string busqueda, int? idAdmin)
         {
          
@@ -254,6 +267,7 @@ namespace CongressSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "1")]
         public IActionResult AccionAdmin(AdminsVM.accionAdmin model)
         {
             if (!ModelState.IsValid)
@@ -306,7 +320,13 @@ namespace CongressSystem.Controllers
                     _DBContext.SaveChanges();
 
                     // enviar correo
-                    string path = Path.Combine(Directory.GetCurrentDirectory(), "EmailTemplates", "Credentials_Template.html");
+                    string path = Path.Combine(_env.WebRootPath, "EmailTemplates", "Credentials_Template.html");
+
+                    if (!System.IO.File.Exists(path))
+                    {
+                        AlertUtil.SetAlert(this, "¡Error!", $"No se encontró la plantilla de correo en: {path}", "error", true);
+                        return RedirectToAction("Administradores");
+                    }
                     string content = System.IO.File.ReadAllText(path);
 
                     string htmlBody = string.Format(content,
@@ -365,6 +385,7 @@ namespace CongressSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "1")]
         public IActionResult CambioEstadoAdmin(int? idAdmin)
         {
             return CambioEstado(idAdmin, "Administradores", "administrador");
@@ -372,6 +393,7 @@ namespace CongressSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "1")]
         public IActionResult RestablecerPasswordAdmin(int? idAdmin)
         {
             return RestablecerPassword(idAdmin, "Administradores", "administrador");
@@ -379,12 +401,14 @@ namespace CongressSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "1")]
         public IActionResult EliminarAdmin(int? idAdmin)
         {
             return EliminarPersona(idAdmin, "Administradores", "administrador");
         }
 
         [HttpGet]
+        [Authorize(Roles = "1,2")]
         public IActionResult Alumnos(int? page, int? opcion, string busqueda, int? idEditar)
         {
             int pageNumber = page ?? 1;
@@ -441,6 +465,7 @@ namespace CongressSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "1,2")]
         public IActionResult EditarAlumno(ListasPersonasVM.editarPersona model)
         {
             return EditarPersona(model, "Alumnos", "alumno");
@@ -448,6 +473,7 @@ namespace CongressSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "1,2")]
         public IActionResult RestablecerPasswordAlumno(int? idPersona)
         {
             return RestablecerPassword(idPersona, "Alumnos", "alumno");
@@ -455,6 +481,7 @@ namespace CongressSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "1,2")]
         public IActionResult CambiarEstadoAlumno(int? idAlumno)
         {
             return CambioEstado(idAlumno, "Alumnos", "alumno");
@@ -462,12 +489,14 @@ namespace CongressSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "1")]
         public IActionResult EliminarAlumno(int? idAlumno)
         {
             return EliminarPersona(idAlumno, "Alumnos", "alumno");
         }
 
         [HttpGet]
+        [Authorize(Roles = "1,2")]
         public IActionResult Catedratico(int? page, int? opcion, string busqueda, int? idEditar)
         {
             int pageNumber = page ?? 1;
@@ -521,6 +550,7 @@ namespace CongressSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "1,2")]
         public IActionResult EditarCatedratico(ListasPersonasVM.editarPersona model)
         {
             return EditarPersona(model, "Catedratico", "catedrático");
@@ -528,12 +558,14 @@ namespace CongressSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "1,2")]
         public IActionResult CambiarEstadoCate(int? idCatedratico)
         {
             return CambioEstado(idCatedratico, "Catedratico", "catedrático");
         }     
 
         [HttpPost]
+        [Authorize(Roles = "1,2")]
         [ValidateAntiForgeryToken]
         public IActionResult RestablecerPasswordCate(int? idPersona)
         {
@@ -542,6 +574,7 @@ namespace CongressSystem.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "1")]
         public IActionResult EliminarCate(int? idCatedratico)
         {
             return EliminarPersona(idCatedratico, "Catedratico", "catedrático");

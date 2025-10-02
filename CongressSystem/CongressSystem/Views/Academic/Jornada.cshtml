@@ -1,4 +1,4 @@
-﻿@using X.PagedList
+﻿﻿@using X.PagedList
 @using X.PagedList.Mvc.Core
 @using CongressSystem.ViewModels
 @model JornadaVM.listaVM
@@ -10,6 +10,7 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/OrdenTabla.js"></script>
 }
 
 @if (TempData["AlertTitle"] != null)
@@ -66,18 +67,19 @@
         </div>
     </div>
 
-    <div class="row justify-content-center mt-3 mb-3">
-        <div class="col">
-            Haz click en este icono para eliminar permanentemente la jornada
-            <button disabled class="btn btn-sm btn-danger" type="submit">
-                <i class="bi bi-trash"></i>
-            </button>
+    @if(User.IsInRole("1")){
+        <div class="row justify-content-center mt-3 mb-3">
+            <div class="col">
+                Haz click en este icono para eliminar permanentemente la jornada
+                <button disabled class="btn btn-sm btn-danger" type="submit">
+                    <i class="bi bi-trash"></i>
+                </button>
 
+            </div>
         </div>
-    </div>
-
+    }
     <div class="table-responsive">
-        <table class="table table-hover table-striped table-bordered text-center">
+        <table class="table table-hover table-striped table-bordered text-center" id="OrdenTabla">
             <thead>
                 <tr>
                     <th>ID</th>
@@ -110,15 +112,15 @@
 
                         <td>
                             <div class="btn-group btn-group-sm">
-                                <a class="btn btn-sm btn-warning me-1" asp-action="Jornada" asp-route-idJornada="@jorn.IdJornada">
+                                <a title="Editar Jornada" class="btn btn-sm btn-warning me-1" asp-action="Jornada" asp-route-idJornada="@jorn.IdJornada">
                                     <i class="bi bi-pencil-square"></i>
                                 </a>
 
                                 @if (jorn.EstadoJornada)
                                 {
-                                    <form asp-controller="Academic" asp-action="CambioEstadoJornada" asp-route-idJornada="@jorn.IdJornada" id="ConfirmDelet-@jorn.IdJornada" method="post" style="display:inline;">
+                                    <form asp-controller="Academic" asp-action="CambioEstadoJornada" asp-route-idJornada="@jorn.IdJornada" id="ConfirmDes-@jorn.IdJornada" method="post" style="display:inline;">
                                         @Html.AntiForgeryToken()
-                                        <button class="btn btn-sm btn-secondary me-1" type="submit">
+                                        <button title="Desactivar Jornada" class="btn btn-sm btn-secondary me-1" type="submit">
                                             <i class="bi bi-watch"></i>
                                         </button>
                                     </form>
@@ -127,7 +129,7 @@
                                 {
                                     <form asp-controller="Academic" asp-action="CambioEstadoJornada" asp-route-idJornada="@jorn.IdJornada" id="ConfirmAct-@jorn.IdJornada" method="post" style="display:inline;">
                                         @Html.AntiForgeryToken()
-                                        <button class="btn btn-sm btn-success me-1" type="submit">
+                                        <button title="Activar Jornada" class="btn btn-sm btn-success me-1" type="submit">
                                             <i class="bi bi-watch"></i>
                                         </button>
                                     </form>
@@ -138,7 +140,7 @@
                                 {
                                     <form asp-controller="Academic" asp-action="EliminarJornada" asp-route-idJornada="@jorn.IdJornada" id="ConfirmDelet-@jorn.IdJornada" method="post" style="display:inline;">
                                         @Html.AntiForgeryToken()
-                                        <button class="btn btn-sm btn-danger me-1" type="submit">
+                                        <button title="Eliminacion Definitiva" class="btn btn-sm btn-danger me-1" type="submit">
                                             <i class="bi bi-trash"></i>
                                         </button>
                                     </form>
@@ -152,25 +154,25 @@
     </div>
 
     <!--Paginación-->
-    <div class="d-flex justify-content-center">
+    <div class="d-flex justify-content-center mt-3">
         @Html.PagedListPager(
-        Model.oJornada,
-                page => Url.Action("Jornada", new
-                {
-                    page,
-                    opcion = ViewBag.OpcionSeleccionada,
-                    busqueda = ViewBag.Busqueda
-                }),
-                new PagedListRenderOptions
-                {
-                    LiElementClasses = new[] { "page-item" },
-                    PageClasses = new[] { "page-link" },
-                    DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
-                    DisplayLinkToNextPage = PagedListDisplayMode.Always,
-                    DisplayLinkToFirstPage = PagedListDisplayMode.Never,
-                    DisplayLinkToLastPage = PagedListDisplayMode.Never,
-                    MaximumPageNumbersToDisplay = 5
-                })
+                 Model.oJornada,
+                 page => Url.Action("Jornada", new
+                 {
+                     page,
+                     opcion = ViewBag.OpcionSeleccionada,
+                     busqueda = ViewBag.Busqueda
+                 }),
+                 new PagedListRenderOptions
+        {
+            LiElementClasses = new[] { "page-item" },
+            PageClasses = new[] { "page-link" },
+            DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
+            DisplayLinkToNextPage = PagedListDisplayMode.Always,
+            DisplayLinkToFirstPage = PagedListDisplayMode.Never,
+            DisplayLinkToLastPage = PagedListDisplayMode.Never,
+            MaximumPageNumbersToDisplay = 5
+        })
     </div>
 </div>
 
@@ -186,13 +188,11 @@
                     <input type="hidden" name="IdJornada" value="@Model.Accion.IdJornada" />
 
                     <div class="modal-header justify-content-center">
-                        <h5 class="modal-title">Jornadas</h5>
+                        <h5 class="modal-title">@(Model.Accion.IdJornada == 0 ? "Nueva Jornada" : "Editar Jornada")</h5>
                         <a href="@Url.Action("Jornada")" class="btn-close"></a>
                     </div>
 
                     <div class="modal-body justify-content-center">
-                        <h3 class="text-center">@(Model.Accion.IdJornada == 0 ? "Nueva Jornada" : "Editar Jornada")</h3>
-
                         <label class="form-label">Nombre jornada:</label>
                         <input class="text-center form-control" type="text" name="NombreJornada" value="@Model.Accion.NombreJornada" />
                         <span class="text-danger">@Html.ValidationMessage("NombreJornada")</span>
@@ -208,6 +208,6 @@
     </div>
 }
 
-
+<script src="~/js/DesactivarRegistro.js"></script>
 <script src="~/js/ConfirmDelete.js"></script>
 <script src="~/js/ActivarRegistro.js"></script>
