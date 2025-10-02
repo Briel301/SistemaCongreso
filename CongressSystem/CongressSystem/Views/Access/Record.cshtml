@@ -14,13 +14,13 @@
 	@await Html.PartialAsync("_SweetAlert")
 }
 
-<div style="position:fixed; top:20px; left:20px; z-index:1000;">
-	<a asp-action="Authentication" asp-controller="Access" class="btn">
-		<i class="bi bi-arrow-left text-white fs-5"></i> <span class="text-white fs-5 fw-bold">Autenticarse</span>
+<div class="botonRegresar">
+	<a asp-action="Authentication" asp-controller="Access" class="btn text-white text-decoration-none p-0">
+		<i class="bi bi-arrow-left fs-5"></i> <span class="fs-5 fw-bold">Autenticarse</span>
 	</a>
 </div>
 
-<div class="container bg-white p-5 rounded-4 shadow record-container">
+<div class="container bg-white p-5 rounded-4 shadow record-container ">
 	<div class="row">
 		<div class="col-md-12 text-center">
 			<img src="~/imagenes/EmprendeTecNegro.png" style="width:150px;" />
@@ -104,9 +104,9 @@
 				*Campos Obligatorios
 			</div>
 		</div>
-		<div class="row mt-3">
-			<div class="col-md-12 text-center fw-bold">
-				<button class="botonLogin" type="submit" id="btnSubmit">Registrarse</button>
+		<div class="row mt-3 justify-conten-center text-center">
+			<div class="col-md-12 ">
+				<button class="botonLogin btn text-center fw-bold fs-5" type="submit" id="btnSubmit">Registrarse</button>
 			</div>
 		</div>
 

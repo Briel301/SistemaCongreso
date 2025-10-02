@@ -28,7 +28,7 @@
 
     .form-container {
         background-color: #fff;
-        border-radius: 20px;
+        border-radius: 12px;
         padding: 40px;
         max-width: 500px;
         width: 100%;
@@ -53,7 +53,7 @@
         display: flex;
         align-items: center;
         border: 2px solid #2f324f;
-        border-radius: 12px;
+        border-radius: 8px;
         padding: 14px 18px;
         background-color: white;
         margin-bottom: 20px;
@@ -74,22 +74,6 @@
         color: #2f324f;
     }
 
-    .login-btn {
-        width: 100%;
-        padding: 18px;
-        border: none;
-        border-radius: 100px;
-        background-color: #2f324f;
-        color: white;
-        font-size: 1.4rem;
-        font-weight: bold;
-        transition: background-color 0.3s ease;
-    }
-
-        .login-btn:hover {
-            background-color: #444766;
-        }
-
     .text-danger {
         font-size: 1rem;
         margin-top: 5px;
@@ -106,7 +90,7 @@
 
 <div class="form-wrapper">
     <div class="form-container">
-        <img src="~/imagenes/EmprendeTecNegro.png" alt="Emprendetec Logo" class="logo" />
+        <img src="~/imagenes/EmprendeTecNegro.png" alt="Emprendetec Logo" class="mb-3 mt-3" style="width:175px;" />
         <h2>Autenticación</h2>
 
         <form asp-controller="Access" asp-action="Authentication" method="post">
@@ -128,7 +112,7 @@
                 <a asp-controller="Access" asp-action="Login">¿Ya tienes una cuenta? Ingrese aquí</a>
             </div>
 
-            <button type="submit" class="login-btn">Autenticar</button>
+            <button type="submit" class="botonLogin btn text-center fw-bold fs-5">Autenticar</button>
 
         </form>
 
@@ -144,8 +128,8 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
             </div>
             <div class="modal-body">
-                <img src="~/imagenes/Ejemplo Ticket.png" alt="Ejemplo ticket" width="100%">
-                Tu número de ticket está en el correo de confirmación o en el ticket físico entregado al registrarte.
+                <img src="~/imagenes/Ticket_ejemploEmprendetec.png" alt="Ejemplo ticket" width="100%">
+                Tu número de ticket se encuentra abajo del código QR de tu ticket, así como lo muestra la imágen.
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>

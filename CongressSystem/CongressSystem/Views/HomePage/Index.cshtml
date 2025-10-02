@@ -10,16 +10,7 @@
     <nav class="navbar navbar-expand-lg navbar-dark position-absolute top-0 start-0 w-100 z-2 px-4 px-md-5">
         <div class="container">
             <a class="navbar-brand" asp-controller="HomePage" asp-action="Index">
-
-                @if (Model.Congreso.LogoCongreso == null)
-                {
-                    <img src="~/Imagenes/EmprendeTecLogo.png" alt="Emprendetec" width="195" height="32">
-                }
-                else
-                {
-                    <img src="data:image/png;base64,@Convert.ToBase64String(Model.Congreso.LogoCongreso)"
-                         alt="Emprendetec" width="195" height="32">
-                }
+                <img src="~/Imagenes/EmprendeTecLogo.png" alt="Emprendetec" width="195" height="32">
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
@@ -354,17 +345,8 @@
 <div class="container-fluid mt-4 p-5 piePagina text-white d-md-flex justify-content-md-center">
     <div class="row ">
         <div class="col-md-4 mb-md-0 mb-3 text-center">
-            @if (Model.Congreso.FotoDescripcion == null)
-            {
-                <img src="~/Imagenes/EmprendeTecLogo.png" alt="Emprendetec" width="195" height="32">
-            }
-            else
-            {
-                <img src="data:image/png;base64,@Convert.ToBase64String(Model.Congreso.LogoCongreso)"
-                     alt="Emprendetec" width="195" height="32">
-            }
+            <img src="~/Imagenes/EmprendeTecLogo.png" alt="Emprendetec" width="195" height="32">
         </div>
-
 
         <div class="col-md-4 mb-md-0 mb-3 text-center">
             <h3>Contacto</h3>
@@ -416,31 +398,73 @@
     <div>
         ©2025 Página y Sistema desarrollados por estudiantes del sexto semestre de ingeniería en sistemas jornada matutina.
     </div>
-    <div class="mb-3">
+    <div class="mb-5">
         La página y el sistema son independientes y no pertenecen a la Universidad de Occidente
     </div>
 </div>
 
+<div>
+    <a asp-controller="Access" asp-action="Login" class="btn botonFlotanteLogin boton-oculto">
+        Ingresar
+    </a>
+    <a href="#inicio" class="btn botonFlotanteRegresar boton-oculto-Regresar">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="text-white bi bi-arrow-up" viewBox="0 0 16 16">
+            <path fill-rule="evenodd" d="M8 15a.5.5 0 0 0 .5-.5V2.707l3.146 3.147a.5.5 0 0 0 .708-.708l-4-4a.5.5 0 0 0-.708 0l-4 4a.5.5 0 1 0 .708.708L7.5 2.707V14.5a.5.5 0 0 0 .5.5" />
+        </svg>
+    </a>
+</div>
+
+
 <script>
+    const botonFlotante = document.querySelector('.botonFlotanteLogin');
+    const botonFlotanteRegresar = document.querySelector('.botonFlotanteRegresar');
+    const distanciaParaMostrar = 35;
+
+    function toggleScrollButton() {
+        if (window.scrollY > distanciaParaMostrar) {
+            botonFlotante.classList.remove('boton-oculto');
+            botonFlotanteRegresar.classList.remove('boton-oculto-Regresar');
+            botonFlotante.classList.add('boton-visible');
+            botonFlotanteRegresar.classList.add('boton-visible-Regresar');
+        } else {
+            botonFlotante.classList.remove('boton-visible');
+            botonFlotanteRegresar.classList.remove('boton-visible-Regresar');
+            botonFlotante.classList.add('boton-oculto');
+            botonFlotanteRegresar.classList.add('boton-oculto-Regresar');
+        }
+    }
+
+    window.addEventListener('load', toggleScrollButton);
+    window.addEventListener('scroll', toggleScrollButton);
+
     document.querySelectorAll('.elementoNav').forEach(link => {
         link.addEventListener('click', function (e) {
-            e.preventDefault(); // Evita que el navegador haga scroll automáticamente
+            e.preventDefault();
 
             const targetId = this.getAttribute('href');
             const target = document.querySelector(targetId);
 
+            if (!targetId || targetId === '#') return;
+
             const offcanvasElement = document.getElementById('offcanvasNavbar');
-            const bsOffcanvas = bootstrap.Offcanvas.getInstance(offcanvasElement);
 
-            // Cierra el offcanvas primero
-            bsOffcanvas.hide();
+            if (window.innerWidth < 992) {
+                const bsOffcanvas = bootstrap.Offcanvas.getInstance(offcanvasElement);
+                if (bsOffcanvas) {
+                    bsOffcanvas.hide();
 
-            // Espera a que termine la animación del offcanvas (~500ms por defecto)
-            setTimeout(() => {
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth' });
+                    setTimeout(() => {
+                        if (target) {
+                            target.scrollIntoView({ behavior: 'smooth' });
+                        }
+                    }, 550);
+                    return;
                 }
-            }, 550); // Ajusta este tiempo si tu animación es más rápida o lenta
+            }
+
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
         });
     });
 </script>

@@ -52,12 +52,24 @@
                     </li>
                     <li>
                         <a asp-controller="Home" asp-action="Index">
-                            <img src="~/imagenes/iconos_sb/icono_inicio.svg" alt="" />
+                            <img src="~/imagenes/iconos_sb/icono_inicio.svg" alt="Home" />
                             <span>
                                 Inicio
                             </span>
                         </a>
                     </li>
+
+                    @if (User.IsInRole("4"))
+                    {
+                        <li>
+                            <a asp-controller="Alumno" asp-action="InformacionGeneral">
+                                <img src="~/imagenes/iconos_sb/icono_info.svg" alt="info" />
+                                <span>
+                                    Información Importante
+                                </span>
+                            </a>
+                        </li>
+                    }
 
                     @if (User.IsInRole("1"))
                     {
