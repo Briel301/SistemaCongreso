@@ -1,120 +1,74 @@
 ﻿@model CongressSystem.ViewModels.LoginVM
 
 @{
-	ViewData["Title"] = "Login";
-	Layout = "~/Views/Shared/_LayoutAccess.cshtml";
+    ViewData["Title"] = "Login";
+    Layout = "~/Views/Shared/_LayoutAccess.cshtml";
 }
-<div>
-	<style>
-		.login-container {
-			width: fit-content;
-			background-color: rgba(255, 255, 255, 0.95);
-			border-radius: 15px;
-			box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-			text-align: center;
-			margin: 5px 5px;
-			/* Nuevo: Transiciones suaves para los cambios de tamaño */
-			transition: max-width 0.3s ease, padding 0.3s ease;
-		}
 
-		/* --- Media Query para dispositivos móviles y tabletas --- */
-		@@media (max-width: 768px) {
-			.login-container {
-				max-width: 90%;
-				/* Ocupa el 90% del ancho de la pantalla en móviles */
-				padding: 20px;
-				/* Reduce el padding para pantallas más pequeñas */
-				margin: 20px;
-				/* Añade un pequeño margen para que no se pegue a los bordes */
-			}
-		}
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
 
-		.logo-img {
-			max-width: 200px;
-			margin-bottom: 20px;
-		}
+@if (TempData["AlertTitle"] != null)
+{
+    @await Html.PartialAsync("_SweetAlert")
+}
 
-		.form-group label {
-			width: 30px;
-			text-align: left;
-			display: block;
-			margin-bottom: 20px;
-			font-weight: bold;
-			font-size: 25px;
-		}
-
-		.form-control {
-			margin: 20px;
-			width: 300px;
-			border-radius: 8px;
-			padding: 15px 15px;
-			font-size: 25px;
-			border-color: black;
-			border-width: 2px;
-		}
-
-		.btn-custom {
-			width: 250px;
-			background-color: #4A4A6A;
-			border-color: #4A4A6A;
-			color: white;
-			font-size: 20px;
-			padding: 10px 10px;
-			border-radius: 18px;
-			margin-top: 20px;
-		}
-
-		.btn-custom:hover {
-			background-color: #3A3A5A;
-			border-color: #3A3A5A;
-		}
-
-		.link-register {
-			margin-top: 15px;
-			display: block;
-			font-size: 0.95em;
-		}
-
-		.link-register a {
-			color: #007bff;
-			text-decoration: none;
-		}
-
-		.link-register a:hover {
-			text-decoration: underline;
-		}
-	</style>
-	<form asp-controller="Access" asp-action="Login" method="post" class="login-container p-5">
-
-		@Html.AntiForgeryToken()
-
-		<img src="~/imagenes/EmprendeTecNegro.png" alt="Logo EMPRENDETEC" class="logo-img" />
-
-		<h2 class="text-center mb-4" style="color: black; font-weight: bold;">INICIAR SESIÓN</h2>
-
-		<div class="form-group">
-			<label> Usuario: </label>
-			<input class="form-control form-control-lg" PlaceHolder="usuarioejemplo123" required
-				asp-for="Usuario"/>
-		</div>
-		<div class="form-group">
-			<label>Contraseña</label>
-			<input type="password" class="form-control form-control-lg" PlaceHolder="contraseña123" required
-				asp-for="Password"/>
-		</div>
-
-		<div class="link-register">
-			<a asp-controller="Access" asp-action="Authentication">¿No tiene usuario? Ingrese aquí</a>
-		</div>
-	
-		@if (TempData["AlertTitle"] != null)
-		{
-			@await Html.PartialAsync("_SweetAlert")
-		}
-
-		<div class="mt-3">
-			<button type="submit" class="btn btn-custom fw-bolder">Ingresar</button>
-		</div>
-
-	</form>
+<div style="position:fixed; top:20px; left:20px; z-index:1000;">
+    <a asp-action="Index" asp-controller="HomePage" class="btn">
+        <i class="bi bi-arrow-left text-white fs-5"></i> <span class="text-white fs-5 fw-bold">Página de Inicio</span>
+    </a>
 </div>
+
+<div class="d-flex justify-content-center align-items-center">
+    <div class="container rounded-3 mt-3 mb-3 p-5 bg-white">
+        <form asp-controller="Access" asp-action="Login" method="post">
+
+            @Html.AntiForgeryToken()
+
+            <img src="~/imagenes/EmprendeTecNegro.png" alt="Logo EMPRENDETEC" class="logo-img mb-3 mt-3" />
+
+            <h2 class="text-center mb-4 fw-bold">INICIAR SESIÓN</h2>
+
+            <div class="form-group mt-2 mb-2">
+                <h4 class="form-label fw-bold"> Usuario: </h4>
+                <input class="form-control form-control-lg" PlaceHolder="xxxxxx-xxxxxx" asp-for="Usuario" maxlength="30"
+                       style="text-transform: uppercase;" id="ticket" />
+                <span asp-validation-for="Usuario" class="text-danger"></span>
+            </div>
+            <div class="form-group mt-2">
+                <h4 class="form-label fw-bold">Contraseña</h4>
+                <div class="input-group">
+                    <input type="password" class="form-control form-control-lg" PlaceHolder="Contraseña" asp-for="Password" id="passwordInput" />
+                    <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                        <i class="bi bi-eye"></i>
+                    </button>
+                </div>
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+
+            <div class="link-body-emphasis mt-3 text-center">
+                <a asp-controller="Access" asp-action="Authentication">¿No tiene usuario? Ingrese aquí</a>
+            </div>
+
+            <div class="mt-3 text-white text-center">
+                <button type="submit" class="btn btn-lg w-100 fw-bold text-white" style="background-color:#2F324F" onmouseover="this.style.backgroundColor='#444766'" onmouseout="this.style.backgroundColor='#2F324F'">Ingresar</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<script>
+    document.getElementById('togglePassword').addEventListener('click', function () {
+        const passwordInput = document.getElementById('passwordInput');
+
+        if (passwordInput.type === 'password') {
+            passwordInput.type = 'text';
+            this.innerHTML = '<i class="bi bi-eye-slash"></i>';
+        } else {
+            passwordInput.type = 'password';
+            this.innerHTML = '<i class="bi bi-eye"></i>';
+        }
+    });
+</script>

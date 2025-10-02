@@ -1,0 +1,218 @@
+﻿@model List<CongressSystem.Models.Asistencium>
+
+<div class="py-3 bg-body-tertiary shadow-sm">
+    <h2 class="mt-2 mb-3 text-center fondoTitulo">Mis Conferencias</h2>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="row">
+            @foreach (var asistencia in Model)
+            {
+                var exposicion = asistencia.CodigoExpoCarreraNavigation.CodigoExposicionNavigation;
+                var congresista = exposicion.CodigoCongresistaNavigation;
+                var abreviatura = congresista.CodigoAbreviaturaNavigation;
+
+                string estado;
+                string color;
+
+                if (!asistencia.FechaAsistencia.HasValue && !asistencia.EstadoAsistencia && exposicion.FechaExposicion.Date >= DateTime.Today)
+                {
+                    estado = "Pendiente";
+                    color = "bg-warning text-dark";
+                }
+                else if (asistencia.EstadoAsistencia && asistencia.FechaAsistencia.HasValue)
+                {
+                    estado = "Presente";
+                    color = "bg-success text-white";
+                }
+                else if (!asistencia.EstadoAsistencia && exposicion.FechaExposicion.Date < DateTime.Today)
+                {
+                    estado = "Ausente";
+                    color = "bg-danger text-white";
+                }
+                else
+                {
+                    estado = "Pendiente";
+                    color = "bg-warning text-dark";
+                }
+
+                <div class="col-md-4 mb-3 d-flex">
+                    <div class="card shadow border-0 h-100 w-100">
+                        <div class="card-body d-flex flex-column">
+                            <h4 class="card-title">@exposicion.NombreExposicion</h4>
+
+                            <div class="mb-3 d-flex align-items-center">
+                                <i class="bi bi-calendar-event me-2 text-muted fs-4"></i>
+                                <div>
+                                    <small class="text-muted d-block">Fecha y hora</small>
+                                    <span class="text-muted fw-bold">@exposicion.FechaExposicion</span>
+                                </div>
+                            </div>
+
+                            <div class="mb-3 d-flex align-items-center">
+                                <i class="bi bi-geo-alt me-2 text-muted fs-4"></i>
+                                <div>
+                                    <small class="text-muted d-block">Salón</small>
+                                    <span class="text-muted fw-bold">@exposicion.SalaExposicion</span>
+                                </div>
+                            </div>
+
+                            <div class="mb-3 d-flex align-items-center">
+                                <i class="bi bi-person me-2 text-muted fs-4"></i>
+                                <div>
+                                    <small class="text-muted d-block">Congresista</small>
+                                    <span class="text-muted fw-bold">@abreviatura.Abreviatura1 @congresista.NombresCongresista</span>
+                                </div>
+                            </div>
+
+                            <div class="mb-3 d-flex align-items-center">
+                                <i class="bi bi-hourglass-split me-2 text-muted fs-4"></i>
+                                <div>
+                                    <small class="text-muted d-block">Estado</small>
+                                    <span class="badge @color">@estado</span>
+                                </div>
+                            </div>
+
+                            <div class="mb-3 d-flex align-items-center">
+                                <i class="bi bi-clock-history me-2 text-muted fs-4"></i>
+                                <div>
+                                    <small class="text-muted d-block">Fecha asistencia</small>
+                                    <span class="text-muted fw-bold">@(asistencia.FechaAsistencia.HasValue ? asistencia.FechaAsistencia : "N/A")</span>
+                                </div>
+                            </div>
+
+                            <div class="mb-3 d-flex align-items-center">
+                                <i class="bi bi-chat-square-text me-2 text-muted fs-4"></i>
+                                <div>
+                                    <small class="text-muted d-block">Comentario:</small>
+                                    <span class="text-muted fw-bold">
+                                        @(asistencia.Comentario == null ? "Pendiente" : "Realizado")
+                                    </span>
+                                </div>
+                            </div>
+
+                            @if (asistencia.EstadoAsistencia && asistencia.Comentario == null)
+                            {
+                                <div class="mt-auto text-center">
+                                    <button class="btn btn-success btn-comentario"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#modalComentario"
+                                    data-codigo="@asistencia.CodigoAsistencia"
+                                    data-nombre="@exposicion.NombreExposicion"
+                                    data-comentario="@asistencia.Comentario"
+                                    data-calificacion="@asistencia.Calificacion">
+                                        Agregar Comentario
+                                    </button>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <p>No tiene conferencias asignadas</p>
+    }
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="modalComentario" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form asp-controller="Home" asp-action="Cometario" method="post">
+                @Html.AntiForgeryToken()
+                <div class="modal-header">
+                    <h5 class="modal-title" id="tituloModal"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" name="CodigoAsistencia" id="codigoAsistencia" />
+
+                    <div class="alert alert-info d-flex align-items-start p-3 rounded shadow-sm">
+                        <i class="bi bi-chat-dots fs-3 me-3 text-primary"></i>
+                        <div>
+                            <strong>¡Tu opinión es importante!</strong>
+                            <p class="mb-0 small text-muted">
+                                Cuéntanos qué te pareció la conferencia y tu opinión sobre el conferencista.
+                                Tus comentarios nos ayudarán a mejorar futuras ediciones y serán completamente anónimos.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label d-block mb-2"><strong>¿Cómo califica su experiencia en esta conferencia?</strong></label>
+                        <div id="radiosCalificacion" class="rating d-flex flex-row-reverse justify-content-between w-100">
+                            @{
+                                string[] valores = new string[] { "Muy mala", "Mala", "Regular", "Buena", "Excelente" };
+                                for (int i = 5; i >= 1; i--)
+                                {
+                                    <input type="radio" name="Calificacion" id="calificacion-@i" value="@i" class="d-none" required />
+                                    <label for="calificacion-@i" class="flex-fill text-center">
+                                        <i class="bi bi-star-fill fs-2"></i>
+                                        <div class="mt-1 small text-muted">@valores[i - 1]</div>
+                                    </label>
+                                }
+                            }
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="comentario" class="form-label"><strong>Comentario:</strong></label>
+                        <textarea id="comentario" name="Comentario" class="form-control" rows="5" maxlength="300" required></textarea>
+                        <small class="text-muted">
+                            Máximo 300 caracteres. <span id="contador">0</span>/300
+                        </small>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-success">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    
+</style>
+
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const modal = document.getElementById('modalComentario');
+        const titulo = document.getElementById('tituloModal');
+        const codigoInput = document.getElementById('codigoAsistencia');
+        const comentarioTextarea = document.getElementById('comentario');
+        const contador = document.getElementById('contador');
+        const radios = document.querySelectorAll('#radiosCalificacion input');
+
+        // contador de caracteres
+        comentarioTextarea.addEventListener("input", function () {
+            contador.textContent = comentarioTextarea.value.length;
+        });
+
+        modal.addEventListener('show.bs.modal', function (event) {
+            const button = event.relatedTarget;
+            const codigo = button.getAttribute('data-codigo');
+            const nombre = button.getAttribute('data-nombre');
+            const comentario = button.getAttribute('data-comentario') || '';
+            const calificacion = button.getAttribute('data-calificacion');
+
+            titulo.textContent = nombre;
+            codigoInput.value = codigo;
+            comentarioTextarea.value = comentario;
+            contador.textContent = comentario.length;
+
+            radios.forEach(r => r.checked = false);
+            if (calificacion) {
+                const radio = document.querySelector(`#radiosCalificacion input[value='${calificacion}']`);
+                if (radio) radio.checked = true;
+            }
+        });
+    });
+</script>

@@ -1,15 +1,151 @@
-﻿
+﻿@using X.PagedList
+@using X.PagedList.Mvc.Core
+@model IPagedList<CongressSystem.Models.Carrera>
+
 @{
     ViewData["Title"] = "Carrera";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<div class="container my-4">
+<div class="container py-4">
     <div class="row">
         <div class="col-12">
             <div class="p-5 rounded shadow text-center" style="background-color: #417b5a; color: white;">
-                <h1 class="h3 fw-bold mb-1">Administración de Carreras</h1>
+                <h1 class="h3 fw-bold mb-1">Registro de Carreras</h1>
             </div>
         </div>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-sm-12 col-md-3 col-lg-3">
+        <button class="btn btn-outline-success w-100" disabled>Nuevo Carrera</button>
+    </div>
+</div>
+
+<div class="row justify-content-center mt-3 mb-3">
+    <label class="form-label text-center">
+        Cantidad de carreras:
+        <strong class="form-label" style="color:red"> @Model.TotalItemCount</strong>
+    </label>
+</div>
+
+<div class="text-center container rounded-3 bg-body-tertiary mt-3 mb-3 p-3">
+
+    <div class="row justify-content-center mt-3 mb-3">
+        <div class="col">
+            Haz click en este icono para editar la carrera
+            <button disabled class="btn btn-sm btn-warning" type="submit">
+                <i class="bi bi-pencil-square"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="row justify-content-center mt-3 mb-3">
+        <div class="col">
+            Haz click en este icono para desactivar la carrera
+            <button disabled class="btn btn-sm btn-secondary" type="submit">
+                <i class="bi bi-watch"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="row justify-content-center mt-3 mb-3">
+        <div class="col">
+            Haz click en este icono para activar la carrera
+            <button disabled class="btn btn-sm btn-success" type="submit">
+                <i class="bi bi-watch"></i>
+            </button>
+        </div>
+    </div>
+
+    @if (User.IsInRole("1"))
+    {
+        <div class="row justify-content-center mt-3 mb-3">
+            <div class="col">
+                Haz click en este icono para eliminar permanentemente la carrera
+                <button disabled class="btn btn-sm btn-danger" type="submit">
+                    <i class="bi bi-trash"></i>
+                </button>
+            </div>
+        </div>
+    }
+
+    <div class="table-responsive">
+        <table class="table table-hover table-striped table-bordered text-center">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre de la Carrera</th>
+                    <th>Facultad</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var carrera in Model)
+                {
+                    <tr>
+                        <td>@carrera.IdCarrera</td>
+                        <td>@carrera.NombreCarrera</td>
+                        <td>@carrera.IdFacultadNavigation?.NombreFacultad</td>
+
+                        @if (User.IsInRole("1"))
+                        {
+                            <td>
+                                @if (carrera.EstadoCarrera)
+                                {
+                                    <span class="badge rounded-pill text-bg-success">Activo</span>
+                                }
+                                else
+                                {
+                                    <span class="badge rounded-pill text-bg-danger">Inactivo</span>
+                                }
+                            </td>
+                        }
+
+                        <td>
+                            <div class="btn-group btn-group-sm">
+                                <button class="btn btn-sm btn-warning me-1" disabled title="Editar Carrera">
+                                    <i class="bi bi-pencil-square"></i>
+                                </button>
+
+                                <button class="btn btn-sm btn-secondary me-1" disabled title="Desactivar Carrera">
+                                    <i class="bi bi-watch"></i>
+                                </button>
+
+                                <button class="btn btn-sm btn-success me-1" disabled title="Activar Carrera">
+                                    <i class="bi bi-watch"></i>
+                                </button>
+
+                                @if (User.IsInRole("1"))
+                                {
+                                    <button class="btn btn-sm btn-danger me-1" disabled title="Eliminar Carrera">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!--Paginación-->
+    <div class="d-flex justify-content-center">
+        @Html.PagedListPager(
+                 Model,
+                 page => Url.Action("Carrera", new { page }),
+                 new PagedListRenderOptions
+        {
+            LiElementClasses = new[] { "page-item" },
+            PageClasses = new[] { "page-link" },
+            DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
+            DisplayLinkToNextPage = PagedListDisplayMode.Always,
+            DisplayLinkToFirstPage = PagedListDisplayMode.Never,
+            DisplayLinkToLastPage = PagedListDisplayMode.Never,
+            MaximumPageNumbersToDisplay = 5
+        })
     </div>
 </div>

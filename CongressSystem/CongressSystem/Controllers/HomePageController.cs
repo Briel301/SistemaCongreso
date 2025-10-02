@@ -26,8 +26,14 @@ namespace CongressSystem.Controllers
                     .OrderByDescending(c => c.FechaInicio)
                     .FirstOrDefault();
 
+
+            if (congreso != null)
+            {
+                HttpContext.Session.SetInt32("IdCongresoActivo", congreso.IdCongreso);
+            }
+
             //lista de congresistas con exposciciones
-                    var congresistas = _DBContext.Exposicions
+            var congresistas = _DBContext.Exposicions
              .Include(e => e.CodigoCongresistaNavigation)             
                  .ThenInclude(c => c.CodigoAbreviaturaNavigation)   
              .Where(e => e.EstadoExposicion == true && e.CodigoCongresistaNavigation.EstadoCongresista == true)
@@ -66,7 +72,10 @@ namespace CongressSystem.Controllers
             return View(modelo);
         }
 
-
+        public IActionResult Denied()
+        {
+            return View();
+        }
 
     }
 }

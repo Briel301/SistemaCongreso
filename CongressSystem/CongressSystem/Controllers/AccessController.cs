@@ -9,9 +9,8 @@ using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication;
-using Microsoft.AspNetCore.Identity;
-using System;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.AspNetCore.Hosting;
 
 
 namespace CongressSystem.Controllers
@@ -21,11 +20,13 @@ namespace CongressSystem.Controllers
 
         private readonly CongressSystemContext _DBContext;
         private readonly EmailService _emailService;
+        private readonly IWebHostEnvironment _env;
 
-        public AccessController(CongressSystemContext context, EmailService emailService)
+        public AccessController(CongressSystemContext context, EmailService emailService, IWebHostEnvironment env)
         {
             _DBContext = context;
             _emailService = emailService;
+            _env = env;
         }
 
         [HttpGet]
@@ -67,7 +68,7 @@ namespace CongressSystem.Controllers
                 new Claim("name", accountFound.NombresPersona.ToString()),
                 new Claim("lastName", accountFound.ApellidosPersona.ToString()),
                 new Claim(ClaimTypes.Role, accountFound.IdRol.ToString()),
-                new Claim("rolName", accountFound.IdRolNavigation.NombreRol)
+                new Claim("rolName", accountFound.IdRolNavigation.NombreRol),
             };
 
             ClaimsIdentity claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
@@ -108,14 +109,14 @@ namespace CongressSystem.Controllers
 
             if (ticketFound == null)
             {
-                AlertUtil.SetAlert(this, "¡Aviso!", "Numero de ticket no valido o ya registrado", "warning");
+                AlertUtil.SetAlert(this, "¡Aviso!", "Número de ticket no valido o ya registrado", "warning");
                 return View(model);
             }
 
             HttpContext.Session.SetString("CodigoValido", "true");
             HttpContext.Session.SetString("TicketIngresado", ticketFound.Ticket1);
 
-            AlertUtil.SetAlert(this, "¡Exito!", "Numero de ticket valido", "success", timer:1500);
+            AlertUtil.SetAlert(this, "¡Exito!", "Número de ticket valido", "success", timer:1500);
             return RedirectToAction("Record", "Access");
         }
 
@@ -145,6 +146,19 @@ namespace CongressSystem.Controllers
             return Json(carreras);
         }
 
+
+        [HttpGet]
+        public JsonResult GetJornadas(int carreraId)
+        {
+            var jornadas = _DBContext.Pensums
+                            .Where(c => c.IdCarrera == carreraId)
+                            .Select(c => new { c.IdJornada, c.IdJornadaNavigation.NombreJornada })
+                            .Distinct()
+                            .ToList();
+
+            return Json(jornadas);
+        }
+
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Record(RecordVM model)
@@ -155,47 +169,65 @@ namespace CongressSystem.Controllers
 
                 if (string.IsNullOrEmpty(ticket))
                 {
-                    AlertUtil.SetAlert(this, "¡Aviso!", "Numero de ticket no valido o ya registrado", "warning");
+                    AlertUtil.SetAlert(this, "¡Aviso!", "Número de ticket no válido o ya registrado", "warning");
                     return RedirectToAction("Authentication", "Access");
                 }
 
                 var ticketEntity = await _DBContext.Tickets
-                     .Where(t => t.Ticket1 == ticket && !t.EstadoTicket && t.IdCongresoNavigation.EstadoCongreso)
-                     .FirstOrDefaultAsync();
+                    .Where(t => t.Ticket1 == ticket && !t.EstadoTicket && t.IdCongresoNavigation.EstadoCongreso)
+                    .FirstOrDefaultAsync();
 
                 if (ticketEntity == null)
                 {
-                    AlertUtil.SetAlert(this, "¡Aviso!", "Numero de ticket no valido o ya registrado", "warning");
+                    AlertUtil.SetAlert(this, "¡Aviso!", "Número de ticket no válido o ya registrado", "warning");
                     return RedirectToAction("Authentication", "Access");
                 }
 
                 string password = PasswordUtil.generateRandomPassword();
                 string passwordHash = PasswordUtil.ConvertSHA3_512(password);
-                model.oPersona.PasswordPersona = passwordHash;
-                model.oPersona.IdRol = 4;
-                model.oPersona.CodigoTicket = ticketEntity.CodigoTicket;
-                model.oPersona.UsuarioPersona = ticketEntity.Ticket1;
-                model.oPersona.EstadoPersona = true;
 
-                //Actualizacion datos del ticket fechaVenta = fechaRegistro
+                var persona = new Persona
+                {
+                    CarnePersona = model.CarnePersona,
+                    CorreoPersona = model.CorreoPersona,
+                    NombresPersona = model.NombresPersona,
+                    ApellidosPersona = model.ApellidosPersona,
+                    IdCarrera = model.IdCarrera,
+                    IdJornada = model.IdJornada,
+                    IdRol = 4,
+                    CodigoTicket = ticketEntity.CodigoTicket,
+                    UsuarioPersona = ticketEntity.Ticket1,
+                    PasswordPersona = passwordHash,
+                    EstadoPersona = true
+                };
+
                 ticketEntity.EstadoTicket = true;
                 ticketEntity.FechaRegistro = DateTime.Now;
-                
 
-                _DBContext.Personas.Add(model.oPersona);
+                _DBContext.Personas.Add(persona);
                 await _DBContext.SaveChangesAsync();
 
                 HttpContext.Session.Remove("TicketIngresado");
 
-                // Enviar correo
-                string path = Path.Combine(Directory.GetCurrentDirectory(), "EmailTemplates", "Credentials_Template.html");
-                string content = System.IO.File.ReadAllText(path);
+                // Ruta segura en wwwroot
+                string path = Path.Combine(_env.WebRootPath, "EmailTemplates", "Credentials_Template.html");
 
-                string htmlBody = string.Format(content, model.oPersona.NombresPersona, model.oPersona.ApellidosPersona, model.oPersona.UsuarioPersona, password);
+                if (!System.IO.File.Exists(path))
+                {
+                    AlertUtil.SetAlert(this, "¡Error!", $"No se encontró la plantilla de correo en: {path}", "error");
+                    return View(model);
+                }
+
+                string content = System.IO.File.ReadAllText(path);
+                string htmlBody = string.Format(content,
+                    persona.NombresPersona,
+                    persona.ApellidosPersona,
+                    persona.UsuarioPersona,
+                    password);
 
                 var emailDTO = new EmailDTO
                 {
-                    To = model.oPersona.CorreoPersona,
+                    To = persona.CorreoPersona,
                     Subject = "Credenciales de acceso",
                     Body = htmlBody
                 };
@@ -203,22 +235,21 @@ namespace CongressSystem.Controllers
                 bool emailSent = _emailService.Enviar(emailDTO);
 
                 if (emailSent)
-                {
-                    AlertUtil.SetAlert(this, "¡Exito!", "Se ha enviado sus credenciales al correo proporcionado. Por favor, revise su bandeja de entrada o la carpeta de spam.", "success",true);
-                }
+                    AlertUtil.SetAlert(this, "¡Éxito!", "Se han enviado sus credenciales al correo proporcionado.", "success", true);
                 else
-                {
-                    AlertUtil.SetAlert(this, "¡Error!", "No se ha logrado enviarle sus credenciales, porfavor contactenos.", "error", true);
-                }
+                    AlertUtil.SetAlert(this, "¡Error!", "No se logró enviar las credenciales. Contacte al administrador.", "error", true);
 
                 return RedirectToAction("Login", "Access");
             }
-            catch
+            catch (Exception ex)
             {
-                AlertUtil.SetAlert(this, "¡Error!", "Ocurrió un error. Por favor, inténtelo de nuevo más tarde.", "error", true);
+                AlertUtil.SetAlert(this, "¡Error!", $"Ocurrió un error: {ex.Message}", "error");
                 return View(model);
             }
         }
+
+
+
 
     }
 }

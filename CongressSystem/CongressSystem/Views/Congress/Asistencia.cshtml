@@ -1,16 +1,134 @@
-﻿
+﻿@model List<CongressSystem.Models.Asistencium>
+
 @{
     ViewData["Title"] = "Asistencia";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<div class="container my-4">
+@if (TempData["AlertTitle"] != null)
+{
+    @await Html.PartialAsync("_SweetAlert")
+}
+
+<div class="container py-5 bg-body-tertiary shadow-sm">
+
+    <!-- Encabezado -->
     <div class="row">
         <div class="col-12">
             <div class="p-5 rounded shadow text-center" style="background-color: #3d405b; color: white;">
-                <h1 class="h3 fw-bold mb-1">Registro de Asistecias</h1>
+                <h1 class="h3 fw-bold mb-1">Registro de Asistencias</h1>
             </div>
         </div>
     </div>
-</div>
 
+    <!-- Formulario de búsqueda -->
+    <div class="row mt-4">
+        <form method="get" asp-action="Asistencia">
+            <div class="text-center mb-2">
+                <h5>Filtrar por:</h5>
+            </div>
+
+            <div class="d-flex justify-content-center align-items-center flex-wrap gap-2">
+
+                <div>
+                    <select class="form-select" name="opcion" style="min-width:150px;">
+                        <option value="1" selected="@(ViewBag.OpcionSeleccionada != null && ViewBag.OpcionSeleccionada == 1 ? "selected" : null)">Carné</option>
+                        <option value="2" selected="@(ViewBag.OpcionSeleccionada != null && ViewBag.OpcionSeleccionada == 2 ? "selected" : null)">Nombres</option>
+                        <option value="3" selected="@(ViewBag.OpcionSeleccionada != null && ViewBag.OpcionSeleccionada == 3 ? "selected" : null)">Ticket</option>
+                    </select>
+                </div>
+
+                <div>
+                    <input class="form-control" type="text" name="busqueda" placeholder="Buscar..." value="@(ViewBag.Busqueda ?? "")" style="min-width:250px;" />
+                </div>
+
+                <div>
+                    <button class="btn btn-outline-info" type="submit">Buscar</button>
+                </div>
+
+            </div>
+        </form>
+    </div>
+
+
+
+    <!-- Resultados en cards -->
+    <div class="row mt-4">
+        @if (Model != null && Model.Count > 0)
+        {
+            <h2 class="text-center mt-4 mb-4">Coincidencias encontradas</h2>
+
+            @foreach (var a in Model)
+            {
+                <div class="col-lg-4 col-md-6 mb-3">
+                    <div class="card h-100 shadow border-0">
+                        <div class="card-body">
+                            @if (a.CodigoPersonaNavigation != null)
+                            {
+
+                                @if (!string.IsNullOrEmpty(a.CodigoPersonaNavigation.CarnePersona))
+                                {
+                                    <div class="mb-3 d-flex align-items-center">
+                                        <i class="bi bi-person-vcard-fill me-2 text-muted fs-4"></i>
+                                        <div>
+                                            <small class="text-muted d-block">Carné: </small>
+                                            <span class="text-muted fw-bold">@a.CodigoPersonaNavigation.CarnePersona</span>
+                                        </div>
+                                    </div>
+                                }
+                                <div class="mb-3 d-flex align-items-center">
+                                    <i class="bi bi-person-vcard-fill me-2 text-muted fs-4"></i>
+                                    <div>
+                                        <small class="text-muted d-block">Nombres: </small>
+                                        <span class="text-muted fw-bold"> @a.CodigoPersonaNavigation.NombresPersona @a.CodigoPersonaNavigation.ApellidosPersona</span>
+                                    </div>
+                                </div>
+                                
+                                @if (a.CodigoPersonaNavigation.IdCarreraNavigation != null)
+                                {
+                                    <div class="mb-3 d-flex align-items-center">
+                                        <i class="bi bi-suitcase-lg-fill me-2 text-muted fs-4"></i>
+                                        <div>
+                                            <small class="text-muted d-block">Carrera: </small>
+                                            <span class="text-muted fw-bold"> @a.CodigoPersonaNavigation.IdCarreraNavigation.NombreCarrera</span>
+                                        </div>
+                                    </div>
+                                }
+
+                                @if (a.CodigoPersonaNavigation.IdJornadaNavigation != null)
+                                {
+                                    <div class="mb-3 d-flex align-items-center">
+                                        <i class="bi bi-watch me-2 text-muted fs-4"></i>
+                                        <div>
+                                            <small class="text-muted d-block">Jornada: </small>
+                                            <span class="text-muted fw-bold"> @a.CodigoPersonaNavigation.IdJornadaNavigation.NombreJornada</span>
+                                        </div>
+                                    </div>
+                                }
+                                <div class="mb-3 d-flex align-items-center">
+                                    <i class="bi bi-ticket-perforated-fill me-2 text-muted fs-4"></i>
+                                    <div>
+                                        <small class="text-muted d-block">Ticket: </small>
+                                        <span class="text-muted fw-bold"> @a.CodigoPersonaNavigation.CodigoTicketNavigation.Ticket1</span>
+                                    </div>
+                                </div>
+                            }
+
+                            <form asp-controller="Congress" asp-action="RealizarAsistencia" asp-route-idPersona="@a.CodigoPersona" method="post" style="display:inline;" class="d-flex justify-content-center">
+                                @Html.AntiForgeryToken()
+                                <button class="btn btn-success" type="submit">Realizar asistencia</button>
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12">
+                <div class="alert alert-info text-center">Aún no se han encontrado registros.</div>
+            </div>
+        }
+    </div>
+</div>

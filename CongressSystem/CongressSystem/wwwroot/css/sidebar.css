@@ -1,97 +1,108 @@
-﻿*{
+﻿* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
 
-} /*Para aplicarlo a todo*/
 body {
     width: 100%;
     height: 100%;
-    
 }
-/*Header*/
+
+/* Header */
 header {
     height: 53px;
-    z-index: 200; /*para que esté sobre todos los elementos de la página*/
+    z-index: 1000;
     width: 100%;
     display: flex;
     justify-content: space-between;
     padding: 0.65rem 2rem 0.65rem 1.27rem;
-    position: fixed; /*para que esté siempre en su posición aunque se haga scroll*/
+    position: fixed;
     background-color: #AA1A2D;
     top: 0;
     left: 0;
     right: 0;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); /* sombra hacia abajo */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
 }
 
-/* Layout principal: sidebar + contenido */
 .main-layout {
-    margin-top: 52px; /* para no quedar debajo del header */
+    margin-top: 52px;
     height: calc(100vh - 52px);
-    width: 100%; /* ancho total */
+    width: 100%;
 }
 
-/*Sección Left*/
-.left{
-
+.left {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 1.4rem;
 }
 
-/*Menu*/
-.menu-container{
+.menu-container {
     height: 100%;
-    display:flex;
-    align-items:center;
-    cursor: pointer
+    display: flex;
+    align-items: center;
+    cursor: pointer;
 }
-.menu{
-    width: 1.7rem;
-    height: 65%;
-    display:flex;
-    flex-direction: column;
-    justify-content: space-between;
+
+.icono_menu {
+    width: 35px;
+    height: 35px;
+    filter: invert(100%);
+    flex-shrink: 0;
 }
-    .menu div {
-        width: 100%;
-        height: 0.15rem;
-        background-color: white;
+
+.right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+}
+
+.btn-usuario {
+    transition: transform 0.3s ease;
+}
+
+    .btn-usuario:hover {
+        transform: scale(1.05);
     }
 
-/*Sección Right*/
-.right {
-    display:flex;
-    align-content:center;
-    justify-content:center;
-    gap:1.6rem;
-
+.mostrarNombre {
+    display: none;
 }
+
+@media (max-width: 768px) {
+    .nombresUsuario {
+        display: none; /* Oculta el elemento */
+    }
+
+    .mostrarNombre {
+        display: block;
+    }
+}
+
 .brand {
-    display:flex;
-    justify-content:center;
+    display: flex;
+    justify-content: center;
     align-items: center;
 }
-.brand .logo {
-    width: 10rem;
-}
+
+    .brand .logo {
+        width: 10rem;
+    }
 
 .btn-logout {
     text-decoration: none;
-    padding:5px 10px;
-    transition: background-color 0.3s ease;
-    border-radius:8px;
+    transition: transform 0.3s ease;
 }
+
     .btn-logout:hover {
-        background-color: #C74C5D;
+        transform: scale(1.2);
     }
 
-/*Sidebar*/
-/* Estado expandido (normal) */
+/* Sidebar (Estado para Desktop) */
 .sidebar {
-    width: 16.5rem; /* ancho expandido */
+    width: 16.5rem;
     height: calc(100vh - 52px);
     position: fixed;
     top: 53px;
@@ -99,12 +110,12 @@ header {
     padding: 1.1rem 0;
     overflow-y: auto;
     background-color: #3D405B;
-    transition: width 0.3s ease;
-    box-shadow: 4px 0 6px rgba(0, 0, 0, 0.2); /* sombra hacia la derecha */
-    overflow-x: hidden; /* evita scroll horizontal */
+    transition: width 0.3s ease, transform 0.3s ease; /* Añadimos transform a la transición */
+    box-shadow: 4px 0 6px rgba(0, 0, 0, 0.2);
+    overflow-x: hidden;
+    z-index: 1000; /* Aumentamos el z-index */
 }
 
-    /* Estado colapsado */
     .sidebar.collapsed {
         width: 4rem;
     }
@@ -130,23 +141,23 @@ header {
         font-weight: normal;
         transition: all 0.1s ease;
     }
+
         .sidebar a:hover {
             background-color: #63657D;
         }
+
         .sidebar a.selected {
             background-color: #417B5A;
         }
 
-    /* Centrar íconos cuando está colapsado */
     .sidebar.collapsed a {
         justify-content: center;
         padding-left: 0;
         padding-right: 0;
-        margin:0;
+        margin: 0;
         gap: 0;
     }
 
-    /* Iconos tamaño fijo */
     .sidebar img {
         width: 24px;
         height: 24px;
@@ -154,22 +165,92 @@ header {
         flex-shrink: 0;
     }
 
-    /* Ocultar texto en modo colapsado */
-    .sidebar.collapsed a span {
-        display: none;
-    }
+    .sidebar.collapsed a span,
     .sidebar.collapsed li p {
         display: none;
     }
 
-/* Contenedor de contenido */
+/* Contenedor de contenido (Desktop) */
 .content-container {
-    padding-left: 17.3rem;
+    padding-left: 18rem;
     height: calc(100vh - 52px);
-    overflow-y: auto;
+    overflow: visible; /* no barras extras */
     transition: padding-left 0.3s ease;
-    box-sizing: border-box; /* para que el padding no afecte el ancho total */
+    box-sizing: border-box;
 }
-.sidebar.collapsed + .content-container {
-    padding-left: 4.6rem;
+
+/* CORRECCIÓN APLICADA AQUÍ */
+.sidebar.collapsed ~ .content-container {
+    padding-left: 5.3rem;
+}
+
+.icon_logout {
+    width: 24px;
+    height: 24px;
+    filter: invert(100%);
+    flex-shrink: 0;
+}
+
+
+/* ---- NUEVOS ESTILOS PARA EL OFFCANVAS ---- */
+
+/* Overlay (Fondo oscuro) */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden; /* Oculto por defecto */
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+    .overlay.active {
+        opacity: 1;
+        visibility: visible; /* Visible cuando el menú está activo */
+    }
+
+
+/* Estilos para pantallas pequeñas (móviles) */
+@media (max-width: 768px) {
+
+    /* El sidebar por defecto está oculto fuera de la pantalla */
+    .sidebar {
+        transform: translateX(-100%);
+        box-shadow: 2px 0 10px rgba(0,0,0,0.3);
+    }
+
+        /* Cuando está abierto, se desliza a su posición */
+        .sidebar.open {
+            transform: translateX(0);
+        }
+
+        /* En móvil, el estado "collapsed" no tiene efecto visual, siempre se oculta */
+        .sidebar.collapsed {
+            transform: translateX(-100%);
+            width: 16.5rem; /* Forzamos el ancho original */
+        }
+
+            /* Ocultamos el texto si por alguna razón queda el estado collapsed */
+            .sidebar.collapsed a span,
+            .sidebar.collapsed li p {
+                display: inline-block; /* Lo restauramos para que se vea si se abre */
+            }
+
+            .sidebar.collapsed a {
+                justify-content: flex-start; /* Restauramos la justificación */
+            }
+
+    /* El contenido principal ocupa todo el ancho */
+    .content-container {
+        padding-left: 1rem; /* Un pequeño padding para que no se pegue al borde */
+    }
+
+    /* El padding ya no cambia si el sidebar está colapsado */
+    .sidebar.collapsed + .content-container {
+        padding-left: 1rem;
+    }
 }
