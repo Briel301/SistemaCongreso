@@ -1,0 +1,40 @@
+﻿public class CarrerasController : Controller
+{
+    // Simulando una base de datos temporal
+    private static List<Carrera>
+    carreras = new List<Carrera>
+        {
+        new Carrera { IdCarrera = 1, IdFacultad = 1, NombreCarrera = "Ingeniería en Sistemas", EstadoCarrera = true },
+        new Carrera { IdCarrera = 2, IdFacultad = 2, NombreCarrera = "Administración de Empresas", EstadoCarrera = false }
+        };
+
+        public IActionResult Index()
+        {
+        return View("Carrera", carreras);
+        }
+
+        // GET: Carreras/Create
+        public IActionResult Create()
+        {
+        return View(); // Esto carga el formulario vacío
+        }
+
+        // POST: Carreras/Create
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult Create(Carrera nuevaCarrera)
+        {
+        if (ModelState.IsValid)
+        {
+        // Generar un ID nuevo
+        nuevaCarrera.IdCarrera = carreras.Count > 0 ? carreras.Max(c => c.IdCarrera) + 1 : 1;
+        carreras.Add(nuevaCarrera);
+
+        TempData["SuccessMessage"] = "Carrera guardada correctamente";
+        return RedirectToAction("Index");
+        }
+
+        TempData["ErrorMessage"] = "Ocurrió un error al guardar la carrera";
+        return View(nuevaCarrera);
+        }
+        }

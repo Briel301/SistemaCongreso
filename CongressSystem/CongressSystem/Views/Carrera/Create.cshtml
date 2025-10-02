@@ -1,0 +1,149 @@
+﻿@model CongressSystem.Models.Carrera
+
+@{
+    ViewData["Title"] = "Crear Carrera";
+}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #e3f2fd, #fce4ec);
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .form-container {
+        background: white;
+        padding: 2rem;
+        border-radius: 15px;
+        box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.15);
+        max-width: 500px;
+        width: 100%;
+        text-align: center;
+        animation: fadeIn 0.5s ease-in-out;
+    }
+
+    h2 {
+        color: #8E2F3B; /* Mezcla entre #AA1A2D y #3D405B */
+        font-weight: bold;
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+        font-weight: 600;
+        color: #8E2F3B; /* Igual que el título */
+    }
+
+    .form-control {
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        padding: 10px;
+    }
+
+    .btn-primary {
+        background-color: #8E2F3B; /* Botón en color mezcla */
+        border: none;
+        border-radius: 8px;
+        padding: 0.5rem 1.2rem;
+        transition: 0.3s;
+    }
+
+        .btn-primary:hover {
+            background-color: #6F2A36; /* Versión más oscura para hover */
+        }
+
+    .btn-secondary {
+        border-radius: 8px;
+        padding: 0.5rem 1.2rem;
+        background-color: #3D405B;
+        color: white;
+        border: none;
+    }
+
+        .btn-secondary:hover {
+            background-color: #2F3146;
+        }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Centrar vertical y horizontalmente */
+    .page-center {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        padding: 1rem;
+    }
+</style>
+
+<div class="page-center">
+    <div class="form-container">
+        <h2>Crear Nueva Carrera</h2>
+
+        <form asp-action="Create" method="post">
+            <div class="form-group mb-3">
+                <label>Facultad</label>
+                <select asp-for="IdFacultad" class="form-control">
+                    <option value="">Seleccione una facultad</option>
+                    <option value="Ingeniería">Ingeniería</option>
+                    <option value="Ciencias Económicas">Ciencias Económicas</option>
+                </select>
+                <span asp-validation-for="IdFacultad" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label>Nombre de la carrera</label>
+                <input asp-for="NombreCarrera" class="form-control" />
+                <span asp-validation-for="NombreCarrera" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label>Estado</label>
+                <select asp-for="EstadoCarrera" class="form-control">
+                    <option value="Activo">Activo</option>
+                    <option value="Inactivo">Inactivo</option>
+                </select>
+                <span asp-validation-for="EstadoCarrera" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        @if (TempData["SuccessMessage"] != null)
+        {
+                    <text>
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Éxito',
+                            text: '@TempData["SuccessMessage"]',
+                            confirmButtonColor: '#8E2F3B'
+                        });
+                    </text>
+        }
+        @if (TempData["ErrorMessage"] != null)
+        {
+                    <text>
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Error',
+                            text: '@TempData["ErrorMessage"]',
+                            confirmButtonColor: '#8E2F3B'
+                        });
+                    </text>
+        }
+    </script>
+}
