@@ -22,7 +22,8 @@
         showCancelButton: true,
         confirmButtonColor: "#3085d6",
         cancelButtonColor: "#d33",
-        confirmButtonText: "Sí, actualizar mi perfil"
+        confirmButtonText: "Sí, actualizar mi perfil",
+        cancelButtonText : "Cancelar"
     }).then((result) => {
         if (result.isConfirmed) {
             form.submit();

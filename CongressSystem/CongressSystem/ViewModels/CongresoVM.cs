@@ -44,7 +44,7 @@ namespace CongressSystem.ViewModels
             public IFormFile? LogoArchivo { get; set; }
             public IFormFile? FotoDescripcionArchivo { get; set; }
 
-            // 🔹 Validación personalizada
+            
             public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
             {
                 if (FechaInicio > FechaFin)
@@ -61,6 +61,7 @@ namespace CongressSystem.ViewModels
         {
             public IPagedList<Congreso> oCongreso { get; set; }
             public AccionCongreso Accion { get; set; }
+           
         }
     }
 }
