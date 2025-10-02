@@ -228,12 +228,38 @@ namespace CongressSystem.Controllers
 
             var pagedList = lista.ToPagedList(pageNumber, pageSize);
 
+            // Obtener IDs de congresos de la página actual
+            var congresosIds = pagedList.Select(c => c.IdCongreso).ToList();
+
+            // CALCULAR PROMEDIOS EN LA BASE DE DATOS solo para congresos de esta página
+            var promedios = _DBContext.Asistencia
+                .Where(a => a.Calificacion.HasValue && congresosIds.Contains(a.CodigoExpoCarreraNavigation.CodigoExposicionNavigation.IdCongreso))
+                .GroupBy(a => a.CodigoExpoCarreraNavigation.CodigoExposicionNavigation.IdCongreso)
+                .Select(g => new
+                {
+                    CongresoId = g.Key,
+                    Promedio = g.Average(a => a.Calificacion.Value)
+                })
+                .ToDictionary(x => x.CongresoId, x => (decimal)x.Promedio);
+
+            // Asegurar que los congresos sin calificaciones tengan promedio 0
+            foreach (var id in congresosIds)
+            {
+                if (!promedios.ContainsKey(id))
+                    promedios[id] = 0;
+            }
+
+
+
+
+
             CongresoVM.AccionCongreso eCongreso = null;
 
             if (idCongreso.HasValue)
             {
                 if (idCongreso != 0)
                 {
+
                     var congreso = _DBContext.Congresos.FirstOrDefault(p => p.IdCongreso == idCongreso.Value);
                     if (congreso != null)
                     {
@@ -262,9 +288,11 @@ namespace CongressSystem.Controllers
             var model = new CongresoVM.listaVM
             {
                 oCongreso = pagedList,
-                Accion = eCongreso
+                Accion = eCongreso,
+                
             };
 
+            ViewBag.Promedios = promedios;
             ViewBag.Busqueda = busqueda;
 
             return View(model);
