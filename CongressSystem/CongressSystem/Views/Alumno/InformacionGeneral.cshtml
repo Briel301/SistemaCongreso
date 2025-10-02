@@ -12,22 +12,27 @@
         </div>
     </div>
 
-    <div class="p-3 mb-3 border rounded bg-white shadow-sm" style="border-left: 5px solid #3D405B !important">
-        <h5 class="fw-bold text-danger">Inicio</h5>
-        <p>En esta sección podrá visualizar todas las conferencias programadas a las que debe asistir para la acreditación de créditos.</p>
-    </div>
+    <a asp-controller="Home" asp-action="Index" class="text-dark" style="text-decoration: none;">
+        <div class="p-3 mb-3 border rounded bg-white shadow-sm" style="border-left: 5px solid #3D405B !important">
+            <h5 class="fw-bold text-danger">Inicio</h5>
+            <p>En esta sección podrá visualizar todas las conferencias programadas a las que debe asistir para la acreditación de créditos.</p>
+		</div>
+	</a>
 
-    <div class="p-3 mb-3 border rounded bg-white shadow-sm" style="border-left: 5px solid #3D405B !important">
-        <h5 class="fw-bold text-danger">Datos Personales</h5>
-        <p>Aquí puede consultar y actualizar su información personal en cualquier momento. Podrá modificar datos como su nombre, apellido, carné, correo electrónico, así como la facultad y carrera a la que pertenece.</p>
-    </div>
+    <a asp-controller="Home" asp-action="Perfil" class="text-dark" style="text-decoration: none;">
+        <div class="p-3 mb-3 border rounded bg-white shadow-sm" style="border-left: 5px solid #3D405B !important">
+            <h5 class="fw-bold text-danger">Datos Personales</h5>
+            <p>Aquí puede consultar y actualizar su información personal en cualquier momento. Podrá modificar datos como su nombre, apellido, carné, correo electrónico, así como la facultad y carrera a la que pertenece.</p>
+        </div>
+    </a>
 
-    <div class="p-3 mb-3 border rounded bg-white shadow-sm" style="border-left: 5px solid #3D405B !important">
-        <h5 class="fw-bold text-danger">Asignación de Cursos</h5>
-        <p>
-            Esta es la opción más importante del sistema. Al ingresar por primera vez, debe asignarse los cursos que está llevando actualmente.
-            Este paso es <strong class="text-danger">indispensable</strong> para que se le puedan acreditar los puntos extras correspondientes en cada materia.
-        </p>
-    </div>
-
+    <a asp-controller="Alumno" asp-action="AsignacionCurso" class="text-dark" style="text-decoration: none;">
+        <div class="p-3 mb-3 border rounded bg-white shadow-sm" style="border-left: 5px solid #3D405B !important">
+            <h5 class="fw-bold text-danger">Asignación de Cursos</h5>
+            <p>
+                Esta es la opción más importante del sistema. Al ingresar por primera vez, debe asignarse los cursos que está llevando actualmente.
+                Este paso es <strong class="text-danger">indispensable</strong> para que se le puedan acreditar los puntos extras correspondientes en cada materia.
+            </p>
+        </div>
+    </a>
 </div>
