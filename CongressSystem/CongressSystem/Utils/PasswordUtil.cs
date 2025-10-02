@@ -8,7 +8,7 @@ namespace CongressSystem.Utils
 
         public static string generateRandomPassword(int longitud = 8)
         {
-            const string caracteres = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+            const string caracteres = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@$!%?&";
             var random = new System.Random();
             var resultado = new System.Text.StringBuilder();
 
