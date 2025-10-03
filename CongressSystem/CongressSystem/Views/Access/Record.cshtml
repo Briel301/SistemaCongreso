@@ -6,10 +6,6 @@
 
 @section Scripts {
 	<partial name="_ValidationScriptsPartial" />
-	<script>
-		const getCarrerasUrl = '@Url.Action("GetCarreras", "Access")';
-		const getJornadasUrl = '@Url.Action("GetJornadas", "Access")';
-	</script>
 	<script src="~/js/Record.js" asp-append-version="true"></script>
 }
 
@@ -117,3 +113,8 @@
 
 	</form>
 </div>
+
+<script>
+	const getCarrerasUrl = '@Url.Action("GetCarreras", "Access")';
+	const getJornadasUrl = '@Url.Action("GetJornadas", "Access")';
+</script>
