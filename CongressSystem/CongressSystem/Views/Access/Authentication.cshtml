@@ -112,7 +112,7 @@
                 <a asp-controller="Access" asp-action="Login">¿Ya tienes una cuenta? Ingrese aquí</a>
             </div>
 
-            <button type="submit" class="botonLogin btn text-center fw-bold fs-5">Autenticar</button>
+            <button id="btnAccion" disabled type="submit" class="botonLogin btn text-center fw-bold fs-5">Autenticar</button>
 
         </form>
 
@@ -137,5 +137,14 @@
         </div>
     </div>
 </div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const btn = document.getElementById("btnAccion");
+        if (btn) {
+            btn.removeAttribute("disabled");
+        }
+    });
+</script>
 
 <script src="~/js/ValidationTicket.js"></script>
