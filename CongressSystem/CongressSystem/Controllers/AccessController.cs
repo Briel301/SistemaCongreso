@@ -170,81 +170,91 @@ namespace CongressSystem.Controllers
         {
             try
             {
-                var ticket = HttpContext.Session.GetString("TicketIngresado");
-
-                if (string.IsNullOrEmpty(ticket))
+                if (model.IdCarrera != null || model.IdJornada != null)
                 {
-                    AlertUtil.SetAlert(this, "¡Aviso!", "Número de ticket no válido o ya registrado", "warning");
-                    return RedirectToAction("Authentication", "Access");
+                    var ticket = HttpContext.Session.GetString("TicketIngresado");
+
+                    if (string.IsNullOrEmpty(ticket))
+                    {
+                        AlertUtil.SetAlert(this, "¡Aviso!", "Número de ticket no válido o ya registrado", "warning");
+                        return RedirectToAction("Authentication", "Access");
+                    }
+
+                    var ticketEntity = await _DBContext.Tickets
+                        .Where(t => t.Ticket1 == ticket && !t.EstadoTicket && t.IdCongresoNavigation.EstadoCongreso)
+                        .FirstOrDefaultAsync();
+
+                    if (ticketEntity == null)
+                    {
+                        AlertUtil.SetAlert(this, "¡Aviso!", "Número de ticket no válido o ya registrado", "warning");
+                        return RedirectToAction("Authentication", "Access");
+                    }
+
+                    string password = PasswordUtil.generateRandomPassword();
+                    string passwordHash = PasswordUtil.ConvertSHA3_512(password);
+
+                    var persona = new Persona
+                    {
+                        CarnePersona = model.CarnePersona,
+                        CorreoPersona = model.CorreoPersona,
+                        NombresPersona = model.NombresPersona,
+                        ApellidosPersona = model.ApellidosPersona,
+                        IdCarrera = model.IdCarrera,
+                        IdJornada = model.IdJornada,
+                        IdRol = 4,
+                        CodigoTicket = ticketEntity.CodigoTicket,
+                        UsuarioPersona = ticketEntity.Ticket1,
+                        PasswordPersona = passwordHash,
+                        EstadoPersona = true
+                    };
+
+                    ticketEntity.EstadoTicket = true;
+                    ticketEntity.FechaRegistro = DateTime.Now;
+
+                    _DBContext.Personas.Add(persona);
+                    await _DBContext.SaveChangesAsync();
+
+                    HttpContext.Session.Remove("TicketIngresado");
+
+                    // Ruta segura en wwwroot
+                    string path = Path.Combine(_env.WebRootPath, "EmailTemplates", "Credentials_Template.html");
+
+                    if (!System.IO.File.Exists(path))
+                    {
+                        AlertUtil.SetAlert(this, "¡Error!", $"No se encontró la plantilla de correo en: {path}", "error");
+                        return View(model);
+                    }
+
+                    string content = System.IO.File.ReadAllText(path);
+                    string htmlBody = string.Format(content,
+                        persona.NombresPersona,
+                        persona.ApellidosPersona,
+                        persona.UsuarioPersona,
+                        password);
+
+                    var emailDTO = new EmailDTO
+                    {
+                        To = persona.CorreoPersona,
+                        Subject = "Credenciales de acceso",
+                        Body = htmlBody
+                    };
+
+                    bool emailSent = _emailService.Enviar(emailDTO);
+
+                    if (emailSent)
+                        AlertUtil.SetAlert(this, "¡Éxito!", "Se han enviado sus credenciales al correo proporcionado.", "success", true);
+                    else
+                        AlertUtil.SetAlert(this, "¡Error!", "No se logró enviar las credenciales. Contacte al administrador.", "error", true);
+
+                    return RedirectToAction("Login", "Access");
+
                 }
-
-                var ticketEntity = await _DBContext.Tickets
-                    .Where(t => t.Ticket1 == ticket && !t.EstadoTicket && t.IdCongresoNavigation.EstadoCongreso)
-                    .FirstOrDefaultAsync();
-
-                if (ticketEntity == null)
-                {
-                    AlertUtil.SetAlert(this, "¡Aviso!", "Número de ticket no válido o ya registrado", "warning");
-                    return RedirectToAction("Authentication", "Access");
-                }
-
-                string password = PasswordUtil.generateRandomPassword();
-                string passwordHash = PasswordUtil.ConvertSHA3_512(password);
-
-                var persona = new Persona
-                {
-                    CarnePersona = model.CarnePersona,
-                    CorreoPersona = model.CorreoPersona,
-                    NombresPersona = model.NombresPersona,
-                    ApellidosPersona = model.ApellidosPersona,
-                    IdCarrera = model.IdCarrera,
-                    IdJornada = model.IdJornada,
-                    IdRol = 4,
-                    CodigoTicket = ticketEntity.CodigoTicket,
-                    UsuarioPersona = ticketEntity.Ticket1,
-                    PasswordPersona = passwordHash,
-                    EstadoPersona = true
-                };
-
-                ticketEntity.EstadoTicket = true;
-                ticketEntity.FechaRegistro = DateTime.Now;
-
-                _DBContext.Personas.Add(persona);
-                await _DBContext.SaveChangesAsync();
-
-                HttpContext.Session.Remove("TicketIngresado");
-
-                // Ruta segura en wwwroot
-                string path = Path.Combine(_env.WebRootPath, "EmailTemplates", "Credentials_Template.html");
-
-                if (!System.IO.File.Exists(path))
-                {
-                    AlertUtil.SetAlert(this, "¡Error!", $"No se encontró la plantilla de correo en: {path}", "error");
-                    return View(model);
-                }
-
-                string content = System.IO.File.ReadAllText(path);
-                string htmlBody = string.Format(content,
-                    persona.NombresPersona,
-                    persona.ApellidosPersona,
-                    persona.UsuarioPersona,
-                    password);
-
-                var emailDTO = new EmailDTO
-                {
-                    To = persona.CorreoPersona,
-                    Subject = "Credenciales de acceso",
-                    Body = htmlBody
-                };
-
-                bool emailSent = _emailService.Enviar(emailDTO);
-
-                if (emailSent)
-                    AlertUtil.SetAlert(this, "¡Éxito!", "Se han enviado sus credenciales al correo proporcionado.", "success", true);
                 else
-                    AlertUtil.SetAlert(this, "¡Error!", "No se logró enviar las credenciales. Contacte al administrador.", "error", true);
+                {
+                    return RedirectToAction("Authentication", "Access");
+                }
 
-                return RedirectToAction("Login", "Access");
+                
             }
             catch (Exception ex)
             {
