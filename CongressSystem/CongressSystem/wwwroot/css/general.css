@@ -7,6 +7,11 @@
     height: 75vh;
 }
 
+.iconoNav
+{
+    filter: brightness(0) invert(1);
+}
+
 .imagenFondo {
     background-image: url('/Imagenes/Fondo_Congreso_1.JPG');
     background-size: cover;

@@ -1,7 +1,17 @@
 @model CongressSystem.ViewModels.AuthenticationVM;
+
+@using CongressSystem.Models
+@inject CongressSystemContext _context
+
 @{
     ViewData["Title"] = "Login";
     Layout = "~/Views/Shared/_LayoutAccess.cshtml";
+    var congresoActivo = _context.Congresos
+        .Where(c => c.EstadoCongreso == true)
+        .OrderByDescending(c => c.FechaInicio)
+        .FirstOrDefault();
+        
+    byte[] logoBaseDatos = congresoActivo?.LogoCongreso;
 }
 
 @section Scripts {
@@ -90,7 +100,14 @@
 
 <div class="form-wrapper">
     <div class="form-container">
-        <img src="~/imagenes/EmprendeTecNegro.png" alt="Emprendetec Logo" class="mb-3 mt-3" style="width:175px;" />
+        @if (logoBaseDatos == null)
+        {
+            <img src="~/imagenes/SinLogo Negro.png" alt="icon-emprendetec" class="iconoDash" style="width: 175px;"/>
+        }
+        else
+        {
+            <img class="iconoDash" src="data:image/png;base64,@Convert.ToBase64String(logoBaseDatos)" alt="Logo Congreso" style="width: 175px;"/>
+        }
         <h2>Autenticación</h2>
 
         <form asp-controller="Access" asp-action="Authentication" method="post">

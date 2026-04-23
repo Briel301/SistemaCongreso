@@ -22,6 +22,7 @@ namespace CongressSystem.Controllers
         {
             _DBContext = context;
         }
+        
 
         [HttpGet]
         [Authorize(Roles = "1,2")]
