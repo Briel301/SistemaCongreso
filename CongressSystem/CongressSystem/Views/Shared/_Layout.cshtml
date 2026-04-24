@@ -41,11 +41,11 @@
                 <a title="Página de inicio" asp-controller="HomePage" asp-action="Index" class="btn-usuario">
                    @if (logoBaseDatos == null)
                     {
-                        <img src="~/imagenes/SinLogo Negro.png" alt="icon-emprendetec" class="iconoDash" />
+                        <img src="~/imagenes/SinLogo Negro.png" alt="icon-emprendetec" class="logoDash" />
                     }
                     else
                     {
-                        <img class="iconoDash" src="data:image/png;base64,@Convert.ToBase64String(logoBaseDatos)" alt="Logo Congreso" />
+                        <img class="logoDash" src="data:image/png;base64,@Convert.ToBase64String(logoBaseDatos)" alt="Logo Congreso" />
                     }
                 </a>
             </div>

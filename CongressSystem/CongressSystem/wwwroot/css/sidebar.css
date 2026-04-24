@@ -30,6 +30,10 @@ header {
     height: calc(100vh - 52px);
     width: 100%;
 }
+.logoDash
+{
+    width: 150px;
+}
 
 .left {
     display: flex;
