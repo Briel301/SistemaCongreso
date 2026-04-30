@@ -20,7 +20,9 @@
 <!-- Botón Nuevo Pensum -->
 <div class="row justify-content-center">
     <div class="col-sm-12 col-md-3 col-lg-3">
-        <button class="btn btn-outline-success w-100" disabled>Nuevo Pensum</button>
+        <button type="button" class="btn btn-outline-success w-100" data-bs-toggle="modal" data-bs-target="#modalConfiguracion">
+            Nuevo Registro Completo
+        </button>
     </div>
 </div>
 
@@ -156,5 +158,66 @@
             DisplayLinkToLastPage = PagedListDisplayMode.Never,
             MaximumPageNumbersToDisplay = 5
         })
+    </div>
+
+    <!-- Modal -->
+    <div class="modal fade" id="modalConfiguracion" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Configurar Carrera - Jornada - Curso</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form asp-action="CrearConfiguracionCompleta" method="post">
+                    @Html.AntiForgeryToken()
+                    <div class="modal-body">
+
+                        <div class="mb-3">
+                            <label class="form-label">Carrera</label>
+                            <select name="idCarrera" class="form-select" required>
+                                <option value="">Seleccione Carrera...</option>
+                                @foreach (var item in ViewBag.Carreras)
+                                {
+                                    <option value="@item.IdCarrera">@item.NombreCarrera</option>
+                                }
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Jornada</label>
+                            <select name="idJornada" class="form-select" required>
+                                <option value="">Seleccione Jornada...</option>
+                                @foreach (var item in ViewBag.Jornadas)
+                                {
+                                    <option value="@item.IdJornada">@item.NombreJornada</option>
+                                }
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Semestre</label>
+                            <select name="idSemestre" class="form-select" required>
+                                <option value="">Seleccione Semestre...</option>
+                                @foreach (var item in ViewBag.Semestres)
+                                {
+                                    <option value="@item.IdSemestre">@item.NombreSemestre</option>
+                                }
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Nombre del Curso</label>
+                            <input type="text" name="nombreCurso" class="form-control" placeholder="Ej: Programación I" required />
+                            <small class="text-muted">Si el curso no existe, se creará automáticamente.</small>
+                        </div>
+
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">Guardar Configuración</button>
+                    </div>
+                </form>
+            </div>
+        </div>
     </div>
 </div>

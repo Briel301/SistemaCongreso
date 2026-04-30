@@ -15,6 +15,7 @@
 
 @section Scripts {
 	<partial name="_ValidationScriptsPartial" />
+	<script src="~/js/Record.js" asp-append-version="true"></script>
 }
 
 
@@ -88,7 +89,7 @@
 			<div class="col-md-4">
 				<div class="form-group">
 					<label class="fw-bold mb-2">Facultad <strong class="text-danger fw-bold">*</strong></label>
-					<select class="form-select" id="facultadSelect" asp-items="ViewBag.Facultades" asp-for="IdFacultad">
+					<select class="form-select" id="facultadSelect" asp-items="ViewBag.Facultades" asp-for="IdFacultad" required>
 						<option value="" disabled selected>Seleccione una facultad</option>
 					</select>
 					<span asp-validation-for="IdFacultad" class="text-danger"></span>
@@ -98,7 +99,7 @@
 			<div class="col-md-4">
 				<div class="form-group">
 					<label class="fw-bold mb-2">Carrera <strong class="text-danger fw-bold">*</strong></label>
-					<select class="form-select" id="carreraSelect" asp-for="IdCarrera">
+					<select class="form-select" id="carreraSelect" asp-for="IdCarrera" required>
 						<option value="" disabled selected>Seleccione una carrera</option>
 					</select>
 					<span asp-validation-for="IdCarrera" class="text-danger"></span>
@@ -108,7 +109,7 @@
 			<div class="col-md-4">
 				<div class="form-group">
 					<label class="fw-bold mb-2">Jornada <strong class="text-danger fw-bold">*</strong></label>
-					<select class="form-select" id="jornadaSelect" asp-for="IdJornada">
+					<select class="form-select" id="jornadaSelect" asp-for="IdJornada" required>
 						<option disabled selected>Seleccione una jornada</option>
 					</select>
 					<span asp-validation-for="IdJornada" class="text-danger"></span>
@@ -133,4 +134,3 @@
 	const getCarrerasUrl = '@Url.Action("GetCarreras", "Access")';
 	const getJornadasUrl = '@Url.Action("GetJornadas", "Access")';
 </script>
-<script src="~/js/Record.js" asp-append-version="true"></script>

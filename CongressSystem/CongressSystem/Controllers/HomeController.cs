@@ -234,8 +234,6 @@ public class HomeController : Controller
                     if (string.IsNullOrWhiteSpace(model.CarnePersona) || model.IdCarrera == null || model.IdJornada == null)
                     {
                         AlertUtil.SetAlert(this, "¡Cuidado!", "Los campos de carrera y jornada son obligatorios. Inténtelo nuevamente.", "warning", true);
-
-
                         return RedirectToAction("Perfil", "Home");
                     }
 
