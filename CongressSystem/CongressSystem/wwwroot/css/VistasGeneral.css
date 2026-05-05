@@ -31,11 +31,17 @@ ni nombres de etiquetas de html, para evitar errores, también comenten sus nomb
 }
 
 /*Para la vista parcial _DashBoard*/
-.iconoDash {
+ .iconoDash {
     width: 24px;
     height: 24px;
     filter: invert(100%);
     flex-shrink: 0;
+} 
+
+.logoDash
+{
+    width: 150px;
+    filter: brightness(0) invert(1);
 }
 
 .fondoDashAzul {

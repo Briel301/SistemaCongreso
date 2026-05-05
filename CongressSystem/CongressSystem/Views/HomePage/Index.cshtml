@@ -1,7 +1,16 @@
 ﻿@model CongressSystem.ViewModels.HomePageVM
 
+@using CongressSystem.Models
+@inject CongressSystemContext _context
+
 @{
     Layout = "~/Views/Shared/_LayoutInformativo.cshtml"; //Para la página informativa existe su propio Layout, es la página que alberga el index.cshtml
+    var congresoActivo = _context.Congresos
+        .Where(c => c.EstadoCongreso == true)
+        .OrderByDescending(c => c.FechaInicio)
+        .FirstOrDefault();
+        
+    byte[] logoBaseDatos = congresoActivo?.LogoCongreso;
 }
 
 <!--Esto es todo el div para la imagen del inicio-->
@@ -10,7 +19,14 @@
     <nav class="navbar navbar-expand-lg navbar-dark position-absolute top-0 start-0 w-100 z-2 px-4 px-md-5">
         <div class="container">
             <a class="navbar-brand" asp-controller="HomePage" asp-action="Index">
-                <img src="~/Imagenes/EmprendeTecLogo.png" alt="Emprendetec" width="195" height="32">
+                @if (logoBaseDatos == null)
+                {
+                    <img src="~/imagenes/SinLogo Negro.png" alt="icon-emprendetec" class="iconoNav" width="195" height="32"/>
+                }
+                else
+                {
+                    <img class="iconoNav" src="data:image/png;base64,@Convert.ToBase64String(logoBaseDatos)" alt="Logo Congreso" width="195" height="32"/>
+                }
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
@@ -19,8 +35,15 @@
             <!-- OFFCANVAS -->
             <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
                 <div class="offcanvas-header">
-                    <h5 class="offcanvas-title" id="offcanvasNavbarLabel">EMPRENDETEC 2025</h5>  <!--Aquí se almacena el nombre del congreso, se puede cambiar dependiendo de que congreso está activo-->
-                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                    @if (logoBaseDatos == null)
+                    {
+                        <img src="~/imagenes/SinLogo Negro.png" alt="icon-emprendetec" class="iconoNav" width="150"/>
+                    }
+                    else
+                    {
+                        <img class="iconoNav" src="data:image/png;base64,@Convert.ToBase64String(logoBaseDatos)" alt="Logo Congreso" width="150"/>
+                    }
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
                 </div>
                 <div class="offcanvas-body">
                     <ul class="navbar-nav justify-content-end flex-grow-1 ms-auto">
@@ -345,7 +368,14 @@
 <div class="container-fluid mt-4 p-5 piePagina text-white d-md-flex justify-content-md-center">
     <div class="row ">
         <div class="col-md-4 mb-md-0 mb-3 text-center">
-            <img src="~/Imagenes/EmprendeTecLogo.png" alt="Emprendetec" width="195" height="32">
+                @if (logoBaseDatos == null)
+                {
+                    <img src="~/imagenes/SinLogo Negro.png" alt="icon-emprendetec" class="iconoNav" width="195" height="32"/>
+                }
+                else
+                {
+                    <img class="iconoNav" src="data:image/png;base64,@Convert.ToBase64String(logoBaseDatos)" alt="Logo Congreso" width="195" height="32"/>
+                }
         </div>
 
         <div class="col-md-4 mb-md-0 mb-3 text-center">

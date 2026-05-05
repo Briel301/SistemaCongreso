@@ -7,6 +7,47 @@
     height: 75vh;
 }
 
+.iconoNav
+{
+    filter: brightness(0) invert(1);
+}
+
+.body-access, .html-access {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow-y: auto; /* Permite el scroll vertical */
+    overflow-x: hidden; /* Mantiene bloqueado el scroll horizontal */
+}
+
+        /* Contenedor para la imagen y la superposición */
+.fondo-container-access {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+            /* Pseudo-elemento para la capa de color rojo */
+
+    .fondo-container-access::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgb(170, 26, 45, 0.7); /* Rojo con 70% de transparencia */
+    }
+
+.fondo-access {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
 .imagenFondo {
     background-image: url('/Imagenes/Fondo_Congreso_1.JPG');
     background-size: cover;
@@ -19,6 +60,62 @@
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
+}
+
+.formulario-entero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.contenedor-formulario {
+    border-radius: 12px;
+    padding: 40px;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+    .contenedor-formulario h2 {
+        font-size: 2rem;
+        font-weight: bold;
+        margin-bottom: 30px;
+        color: #000;
+    }
+
+.input-contenedor {
+    position: relative;
+    display: flex;
+    align-items: center;
+    border: 2px solid #2f324f;
+    border-radius: 8px;
+    padding: 14px 18px;
+    background-color: white;
+    margin-bottom: 20px;
+}
+
+.input-contenedor input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 1.4rem;
+    background-color: transparent;
+}
+
+.icono-info {
+    cursor: pointer;
+    font-size: 1.4rem;
+    margin-left: 10px;
+    color: #2f324f;
+}
+
+.texto-danger {
+    font-size: 1rem;
+    margin-top: 5px;
+    display: block;
+    text-align: left;
 }
 
 .bannerDivision {

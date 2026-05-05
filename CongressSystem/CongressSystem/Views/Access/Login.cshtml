@@ -1,8 +1,17 @@
 ﻿@model CongressSystem.ViewModels.LoginVM
+@using CongressSystem.Models
+@inject CongressSystemContext _context
 
 @{
     ViewData["Title"] = "Login";
     Layout = "~/Views/Shared/_LayoutAccess.cshtml";
+
+    var congresoActivo = _context.Congresos
+        .Where(c => c.EstadoCongreso == true)
+        .OrderByDescending(c => c.FechaInicio)
+        .FirstOrDefault();
+        
+    byte[] logoBaseDatos = congresoActivo?.LogoCongreso;
 }
 
 @section Scripts {
@@ -26,7 +35,14 @@
 
             @Html.AntiForgeryToken()
             <div class="row d-flex justify-content-center">
-                <img src="~/imagenes/EmprendeTecNegro.png" alt="Logo EMPRENDETEC" class="mb-3 mt-3" style="width:175px;" />
+                @if (logoBaseDatos == null)
+                {
+                    <img src="~/imagenes/SinLogo Negro.png" alt="icon-emprendetec" class="iconoDash" style="width: 175px;"/>
+                }
+                else
+                {
+                    <img class="iconoDash" src="data:image/png;base64,@Convert.ToBase64String(logoBaseDatos)" alt="Logo Congreso" style="width: 175px;"/>
+                }
             </div>
 
             <h2 class="text-center mb-4 fw-bold">Iniciar Sesión</h2>
