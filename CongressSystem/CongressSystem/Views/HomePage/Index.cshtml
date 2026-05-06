@@ -17,7 +17,7 @@
 <div id="inicio"
      class="row position-relative bannerCongreso text-white d-flex align-items-center justify-content-center">
     <!-- El Navbar transparente -->
-    <nav class="navbar navbar-expand-lg navbar-dark position-absolute top-0 start-0 w-100 z-2 px-4 px-md-5">
+    <nav class="navbar navbar-expand-lg navbar-dark position-absolute top-0 start-0 w-100 z-2 px-4 px-md-5 pt-4">
         <div class="container">
             <a class="navbar-brand" asp-controller="HomePage" asp-action="Index">
                 @if (logoBaseDatos == null)
@@ -111,7 +111,7 @@
         <div class="row text-center mt-5 fs-4 fw-normal">
 
             @foreach (var parrafo in Model.Congreso.SubtituloCongreso.Split(new[] { "\r\n", "\r", "\n" },
-                                                                                                                                                                                                                                                                                                                                                                                    StringSplitOptions.None))
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    StringSplitOptions.None))
             {
                 <p>@parrafo</p>
             }
@@ -201,7 +201,7 @@
             </div>
             <div class="row">
                 @foreach (var parrafo in Model.Congreso.DescripcionCongreso.Split(new[] { "\r\n", "\r", "\n" },
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                StringSplitOptions.None))
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                StringSplitOptions.None))
                 {
                     <p class="fs-5" style="text-align:justify;">@parrafo</p>
                 }
@@ -315,7 +315,7 @@
 
             <div class="col-md-6 col-lg-4 col-sm-12 text-center my-4">
                 @if (c.CodigoCongresistaNavigation.FotoCongresista != null &&
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            c.CodigoCongresistaNavigation.FotoCongresista.Length > 0)
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            c.CodigoCongresistaNavigation.FotoCongresista.Length > 0)
                 {
                     var base64 = Convert.ToBase64String(c.CodigoCongresistaNavigation.FotoCongresista);
                     var imgSrc = $"data:image/jpeg;base64,{base64}";
@@ -357,7 +357,7 @@
                         <div class="modal-body">
                             <div class="text-center mb-3">
                                 @if (c.CodigoCongresistaNavigation.FotoCongresista != null &&
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            c.CodigoCongresistaNavigation.FotoCongresista.Length > 0)
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            c.CodigoCongresistaNavigation.FotoCongresista.Length > 0)
                                 {
                                     var base64 = Convert.ToBase64String(c.CodigoCongresistaNavigation.FotoCongresista);
                                     var imgSrc = $"data:image/jpeg;base64,{base64}";
@@ -462,7 +462,7 @@
 </div>
 <div class="piePagina text-center p-1 text-white">
     <div>
-        ©2025 Página y Sistema desarrollados por estudiantes del sexto semestre de ingeniería en sistemas jornada
+        ©2026 Página y Sistema desarrollados por estudiantes del séptimo semestre de ingeniería en sistemas jornada
         matutina.
     </div>
     <div class="mb-5">
