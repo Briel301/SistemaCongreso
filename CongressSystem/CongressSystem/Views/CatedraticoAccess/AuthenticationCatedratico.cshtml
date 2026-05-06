@@ -1,7 +1,16 @@
 ﻿@model CongressSystem.ViewModels.AuthenticationVM
+
+@using CongressSystem.Models
+@inject CongressSystemContext _context
+
 @{
     ViewData["Title"] = "Autenticación Catedrático";
     Layout = "~/Views/Shared/_LayoutAccess.cshtml";
+    var congresoActivo = _context.Congresos
+        .Where(c => c.EstadoCongreso == true)
+        .OrderByDescending(c => c.FechaInicio)
+        .FirstOrDefault();
+    byte[] logoBaseDatos = congresoActivo?.LogoCongreso;
 }
 
 @section Scripts {
@@ -36,17 +45,17 @@
         text-align: center;
     }
 
-        .form-container img {
-            width: 200px;
-            margin-bottom: 20px;
-        }
+    .form-container img {
+        width: 200px;
+        margin-bottom: 20px;
+    }
 
-        .form-container h2 {
-            font-size: 2rem;
-            font-weight: bold;
-            margin-bottom: 30px;
-            color: #000;
-        }
+    .form-container h2 {
+        font-size: 2rem;
+        font-weight: bold;
+        margin-bottom: 30px;
+        color: #000;
+    }
 
     .input-container {
         position: relative;
@@ -59,13 +68,13 @@
         margin-bottom: 20px;
     }
 
-        .input-container input {
-            flex: 1;
-            border: none;
-            outline: none;
-            font-size: 1.4rem;
-            background-color: transparent;
-        }
+    .input-container input {
+        flex: 1;
+        border: none;
+        outline: none;
+        font-size: 1.4rem;
+        background-color: transparent;
+    }
 
     .icon-info {
         cursor: pointer;
@@ -86,9 +95,9 @@
         transition: background-color 0.3s ease;
     }
 
-        .login-btn:hover {
-            background-color: #444766;
-        }
+    .login-btn:hover {
+        background-color: #444766;
+    }
 
     .text-danger {
         font-size: 1rem;
@@ -102,7 +111,15 @@
 
 <div class="form-wrapper">
     <div class="form-container">
-        <img src="~/imagenes/EmprendeTecNegro.png" alt="Emprendetec Logo" class="logo" />
+        @if (logoBaseDatos == null)
+        {
+            <img src="~/imagenes/SinLogo Negro.png" alt="icon-emprendetec" class="iconoAccess" />
+        }
+        else
+        {
+            <img class="iconoAccess" src="data:image/png;base64,@Convert.ToBase64String(logoBaseDatos)"
+                 alt="Logo Congreso" />
+        }
         <h2>Autenticación</h2>
 
         <form asp-controller="CatedraticoAccess" asp-action="AuthenticationCatedratico" method="post">
@@ -116,7 +133,7 @@
 
             <span asp-validation-for="Ticket" class="text-danger"></span>
 
-            <button type="submit" class="login-btn">Autenticar</button>
+            <button type="submit" class="botonLogin btn">Autenticar</button>
         </form>
     </div>
 </div>
@@ -130,14 +147,14 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
             </div>
             <div class="modal-body">
-                <img src="~/imagenes/Ejemplo Ticket.png" alt="Ejemplo ticket" width="100%">
-                Tu número de ticket está en el correo de confirmación o en el ticket físico entregado al registrarte.
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                <img src="~/imagenes/ticket_ejemplo_Modulor.png" alt="Ejemplo ticket" width="100%">
+                    Tu número de ticket está en el correo de confirmación o en el ticket físico entregado al registrarte.
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
             </div>
         </div>
     </div>
-</div>
 
-<script src="~/js/ValidationTicket.js"></script>
+    <script src="~/js/ValidationTicket.js"></script>

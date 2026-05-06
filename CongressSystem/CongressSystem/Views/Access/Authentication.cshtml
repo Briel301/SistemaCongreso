@@ -31,14 +31,16 @@
 </div>
 
 <div class="formulario-entero">
-    <div class="contenedor-formulario bg-white">
+    <div class="contenedor-formulario bg-white ">
         @if (logoBaseDatos == null)
         {
-            <img src="~/imagenes/SinLogo Negro.png" alt="icon-emprendetec" class="iconoDash" style="width: 175px;"/>
+            <img src="~/imagenes/SinLogo Negro.png" alt="icon-emprendetec" class="iconoDash iconoAccess mb-4"
+                 style="width: 175px;" />
         }
         else
         {
-            <img class="iconoDash" src="data:image/png;base64,@Convert.ToBase64String(logoBaseDatos)" alt="Logo Congreso" style="width: 175px;"/>
+            <img class="iconoAccess mb-4" src="data:image/png;base64,@Convert.ToBase64String(logoBaseDatos)"
+                 alt="Logo Congreso" />
         }
         <h2>Autenticación</h2>
 
@@ -61,7 +63,8 @@
                 <a asp-controller="Access" asp-action="Login">¿Ya tienes una cuenta? Ingrese aquí</a>
             </div>
 
-            <button id="btnAccion" disabled type="submit" class="botonLogin btn text-center fw-bold fs-5">Autenticar</button>
+            <button id="btnAccion" disabled type="submit"
+                    class="botonLogin btn text-center fw-bold fs-5">Autenticar</button>
 
         </form>
 
@@ -77,23 +80,23 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
             </div>
             <div class="modal-body">
-                <img src="~/imagenes/Ticket_ejemploEmprendetec.png" alt="Ejemplo ticket" width="100%">
-                Tu número de ticket se encuentra abajo del código QR de tu ticket, así como lo muestra la imágen.
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                <img src="~/imagenes/ticket_ejemplo_Modulor.png" alt="Ejemplo ticket" width="100%">
+                    Tu número de ticket se encuentra ariiba del logo de tu ticket, así como lo muestra la imágen.
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
             </div>
         </div>
     </div>
-</div>
 
-<script>
-    document.addEventListener("DOMContentLoaded", function () {
-        const btn = document.getElementById("btnAccion");
-        if (btn) {
-            btn.removeAttribute("disabled");
-        }
-    });
-</script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const btn = document.getElementById("btnAccion");
+            if (btn) {
+                btn.removeAttribute("disabled");
+            }
+        });
+    </script>
 
-<script src="~/js/ValidationTicket.js"></script>
+    <script src="~/js/ValidationTicket.js"></script>

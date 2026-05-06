@@ -2,7 +2,7 @@
 
 <div class="row pt-3">
     <div class="col-lg-6 col-md-12 col-12 d-flex justify-content-center">
-        <div class="container-fluid bg-success text-white p-4 rounded-3 shadow">
+        <div class="container-fluid fondoDashVerde text-white p-4 rounded-3 shadow">
             <div class="row">
                 <div class="col-md-12 d-flex align-items-center gap-1 gap-md-3">
 
@@ -12,7 +12,8 @@
                     }
                     else
                     {
-                        <img class="logoDash" src="data:image/png;base64,@Convert.ToBase64String(Model.LogoCongreso)" alt="Logo Congreso" />
+                        <img class="logoDash" src="data:image/png;base64,@Convert.ToBase64String(Model.LogoCongreso)"
+                             alt="Logo Congreso" />
                     }
                     <span class="fs-2 fw-bold numeroCiclo">@Model.ciclo</span> @*Aquí irá el ciclo del congreso activo*@
                 </div>
@@ -28,8 +29,10 @@
         <div class="container-fluid fondoDashAzul text-white p-4 rounded-3 shadow">
             <div class="row">
                 <div class="col-md-12 d-flex align-items-center gap-3">
-                    <span class="fs-1 fw-bold">@Model.CantidadConferencias</span>@*Aquí irá el logo del congreso activo*@
-                    <img src="~/imagenes/iconos_sb/icono_conferencia.svg" class="iconoDash" alt="" />@*Aquí irá el ciclo del congreso activo*@
+                    <span class="fs-1 fw-bold">@Model.CantidadConferencias</span>@*Aquí irá el logo del congreso
+                    activo*@
+                    <img src="~/imagenes/iconos_sb/icono_conferencia.svg" class="iconoDash" alt="" />@*Aquí irá el ciclo
+                    del congreso activo*@
                 </div>
             </div>
             <div class="row">
@@ -43,8 +46,10 @@
         <div class="container-fluid fondoDashAzul text-white p-4 rounded-3 shadow">
             <div class="row">
                 <div class="col-md-12 d-flex align-items-center gap-3">
-                    <span class="fs-1 fw-bold">@Model.CantidadCongresistas</span>@*Aquí irá el logo del congreso activo*@
-                    <img src="~/imagenes/iconos_sb/icono_congrecista.svg" class="iconoDash" alt="" />@*Aquí irá el ciclo del congreso activo*@
+                    <span class="fs-1 fw-bold">@Model.CantidadCongresistas</span>@*Aquí irá el logo del congreso
+                    activo*@
+                    <img src="~/imagenes/iconos_sb/icono_congrecista.svg" class="iconoDash" alt="" />@*Aquí irá el ciclo
+                    del congreso activo*@
                 </div>
             </div>
             <div class="row">
@@ -61,7 +66,8 @@
             <div class="row">
                 <div class="col-md-12 d-flex align-items-center gap-1 gap-md-3">
                     <span class="fs-4 fw-bold">@Model.LugarCongreso</span>@*Aquí irá el logo del congreso activo*@
-                    <img src="~/imagenes/iconos_sb/icono_ubicacion.svg" class="iconoDash" alt="" />@*Aquí irá el ciclo del congreso activo*@
+                    <img src="~/imagenes/iconos_sb/icono_ubicacion.svg" class="iconoDash" alt="" />@*Aquí irá el ciclo
+                    del congreso activo*@
                 </div>
             </div>
             <div class="row">
@@ -78,7 +84,8 @@
                     <span class="fs-4 fw-bold">
                         @Model.FechaInicio.ToString("dd 'de' MMMM") al @Model.FechaFin.ToString("dd 'de' MMMM")
                     </span>
-                    <img src="~/imagenes/iconos_sb/icono-ciclo.svg" class="iconoDash" alt="" />@*Aquí irá el ciclo del congreso activo*@
+                    <img src="~/imagenes/iconos_sb/icono-ciclo.svg" class="iconoDash" alt="" />@*Aquí irá el ciclo del
+                    congreso activo*@
                 </div>
             </div>
             <div class="row">
@@ -95,7 +102,8 @@
             <div class="row">
                 <div class="col-md-12 d-flex align-items-center gap-1 gap-lg-3">
                     <span class="fs-2 fw-bold">@Model.TotalTickets</span>@*Aquí irá el logo del congreso activo*@
-                    <img src="~/imagenes/iconos_sb/icono_ticket.svg" class="iconoDash" alt="" />@*Aquí irá el ciclo del congreso activo*@
+                    <img src="~/imagenes/iconos_sb/icono_ticket.svg" class="iconoDash" alt="" />@*Aquí irá el ciclo del
+                    congreso activo*@
                 </div>
             </div>
             <div class="row">
@@ -110,7 +118,8 @@
             <div class="row">
                 <div class="col-md-12 d-flex align-items-center gap-1 gap-lg-3">
                     <span class="fs-2 fw-bold">@Model.TicketsRegistrados</span>@*Aquí irá el logo del congreso activo*@
-                    <img src="~/imagenes/iconos_sb/icono_tickets_registrados.svg" class="iconoDash" alt="" />@*Aquí irá el ciclo del congreso activo*@
+                    <img src="~/imagenes/iconos_sb/icono_tickets_registrados.svg" class="iconoDash" alt="" />@*Aquí irá
+                    el ciclo del congreso activo*@
                 </div>
             </div>
             <div class="row">
@@ -125,7 +134,8 @@
             <div class="row">
                 <div class="col-md-12 d-flex align-items-center gap-1 gap-lg-3">
                     <span class="fs-2 fw-bold">@Model.TicketsPendientes</span>@*Aquí irá el logo del congreso activo*@
-                    <img src="~/imagenes/iconos_sb/icono_tickets_sin registrar.svg" class="iconoDash" alt="" />@*Aquí irá el ciclo del congreso activo*@
+                    <img src="~/imagenes/iconos_sb/icono_tickets_sin registrar.svg" class="iconoDash" alt="" />@*Aquí
+                    irá el ciclo del congreso activo*@
                 </div>
             </div>
             <div class="row">
@@ -140,7 +150,8 @@
             <div class="row">
                 <div class="col-md-12 d-flex align-items-center gap-1 gap-lg-3">
                     <span class="fs-2 fw-bold">@Model.CantidadPersonas</span>@*Aquí irá el logo del congreso activo*@
-                    <img src="~/imagenes/iconos_sb/icono_persona_registrada.svg" class="iconoDash" alt="" />@*Aquí irá el ciclo del congreso activo*@
+                    <img src="~/imagenes/iconos_sb/icono_persona_registrada.svg" class="iconoDash" alt="" />@*Aquí irá
+                    el ciclo del congreso activo*@
                 </div>
             </div>
             <div class="row">

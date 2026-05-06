@@ -3,6 +3,7 @@
     const sidebar = document.querySelector('.sidebar');
     const overlay = document.querySelector('.overlay');
     const sidebarLinks = document.querySelectorAll('.sidebar a');
+    const vistaCompartida = document.querySelector('.vistaCompartida');
 
     // Función para manejar el estado del sidebar
     function toggleSidebar() {
@@ -11,6 +12,7 @@
         if (isMobile) {
             sidebar.classList.toggle('open');
             overlay.classList.toggle('active');
+            vistaCompartida.classList.toggle('activo');
         } else {
             // En desktop, simplemente colapsa/expande
             sidebar.classList.toggle('collapsed');

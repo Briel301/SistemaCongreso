@@ -1,7 +1,14 @@
 ﻿@model CongressSystem.ViewModels.CatedraticoRecord
+@using CongressSystem.Models
+@inject CongressSystemContext _context
 @{
     ViewData["Title"] = "Record Catedrático";
     Layout = "~/Views/Shared/_LayoutAccess.cshtml";
+    var congresoActivo = _context.Congresos
+        .Where(c => c.EstadoCongreso == true)
+        .OrderByDescending(c => c.FechaInicio)
+        .FirstOrDefault();
+    byte[] logoBaseDatos = congresoActivo?.LogoCongreso;
 }
 
 @section Scripts {
@@ -22,7 +29,16 @@
 <div class="container bg-white p-5 rounded-4 shadow record-container">
     <div class="row">
         <div class="col-md-12 text-center">
-            <img src="~/imagenes/EmprendeTecNegro.png" style="width:150px;" />
+            @if (logoBaseDatos == null)
+            {
+                <img src="~/imagenes/SinLogo Negro.png" alt="icon-emprendetec" class="iconoDash iconoAccess"
+                     style="width: 175px;" />
+            }
+            else
+            {
+                <img class="iconoAccess" src="data:image/png;base64,@Convert.ToBase64String(logoBaseDatos)"
+                     alt="Logo Congreso" />
+            }
         </div>
     </div>
     <div class="row text-center">
@@ -38,44 +54,45 @@
         <div class="row my-2">
             <div class="col-md-12">
                 <div class="form-group">
-                    <label class="fw-bold mb-2">Correo Electrónico <strong class="text-danger fw-bold">*</strong></label>
-                    <input class="form-control" type="email" asp-for="CorreoPersona" />
-                    <span asp-validation-for="CorreoPersona" class="text-danger"></span>
+                    <label class="fw-bold mb-2">Correo Electrónico <strong
+                        class="text-danger fw-bold">*</strong></label>
+                        <input class="form-control" type="email" asp-for="CorreoPersona" />
+                        <span asp-validation-for="CorreoPersona" class="text-danger"></span>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <div class="row my-2">
-            <div class="col-md-12">
-                <div class="form-group">
-                    <label class="fw-bold mb-2">Nombre (s) <strong class="text-danger fw-bold">*</strong></label>
-                    <input class="form-control" type="text" asp-for="NombresPersona" />
-                    <span asp-validation-for="NombresPersona" class="text-danger"></span>
+            <div class="row my-2">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <label class="fw-bold mb-2">Nombre (s) <strong class="text-danger fw-bold">*</strong></label>
+                        <input class="form-control" type="text" asp-for="NombresPersona" />
+                        <span asp-validation-for="NombresPersona" class="text-danger"></span>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <div class="row my-2">
-            <div class="col-md-12">
-                <div class="form-group">
-                    <label class="fw-bold mb-2">Apellido (s) <strong class="text-danger fw-bold">*</strong></label>
-                    <input class="form-control" type="text" asp-for="ApellidosPersona" />
-                    <span asp-validation-for="ApellidosPersona" class="text-danger"></span>
+            <div class="row my-2">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <label class="fw-bold mb-2">Apellido (s) <strong class="text-danger fw-bold">*</strong></label>
+                        <input class="form-control" type="text" asp-for="ApellidosPersona" />
+                        <span asp-validation-for="ApellidosPersona" class="text-danger"></span>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <div class="row">
-            <div class="col-md-12 text-center text-danger fw-bold">
-                *Campos Obligatorios
+            <div class="row">
+                <div class="col-md-12 text-center text-danger fw-bold">
+                    *Campos Obligatorios
+                </div>
             </div>
-        </div>
 
-        <div class="row mt-3">
-            <div class="col-md-12 text-center fw-bold">
-                <button class="botonLogin" type="submit" id="btnSubmit">Registrarse</button>
+            <div class="row mt-3">
+                <div class="col-md-12 text-center fw-bold">
+                    <button class="botonLogin btn" type="submit" id="btnSubmit">Registrarse</button>
+                </div>
             </div>
-        </div>
-    </form>
-</div>
-<script src="~/js/Record.js" asp-append-version="true"></script>
+        </form>
+    </div>
+    <script src="~/js/Record.js" asp-append-version="true"></script>

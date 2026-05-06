@@ -9,7 +9,7 @@
 }
 
 @section Scripts {
-<partial name="_ValidationScriptsPartial" />
+    <partial name="_ValidationScriptsPartial" />
 }
 
 @if (TempData["AlertTitle"] != null)
@@ -20,7 +20,7 @@
 <div class="container py-4">
     <div class="row">
         <div class="col-12">
-            <div class="p-5 rounded shadow text-center" style="background-color: #3d405b; color: white;">
+            <div class="p-5 rounded shadow text-center" style="background-color: #3f2a56; color: white;">
                 <h1 class="h3 fw-bold mb-1">Conferencias</h1>
             </div>
         </div>
@@ -29,239 +29,254 @@
 
 <div class="row justify-content-center">
     <div class="col-sm-12 col-md-3 col-lg-3">
-        <a class="btn btn-outline-success w-100" asp-action="Conferencia" asp-route-idConferencia="0">Nueva Conferencia</a>
-    </div>
-</div>
-
-<div class="container bg-body-tertiary rounded-3 p-4 mt-4 mb-3 shadow-sm">
-    <form method="get" asp-action="Conferencia">
-        <div class="row g-3 justify-content-center align-items-center text-center">    
-            <div class="col-12 col-md-4">
-                <select class="form-select" name="opcion" asp-items="ViewBag.Congresos" onchange="this.form.submit()"></select>
-            </div>
-            <div class="col-12 col-md-4">
-                <input type="text" name="busqueda" class="form-control" placeholder="Nombre de conferencia" value="@ViewBag.Busqueda" />
-            </div>
-            <div class="col-12 col-md-2 d-grid">
-                <button type="submit" class="btn btn-outline-info">Buscar</button>
-            </div>
+        <a class="btn btn-outline-success w-100" asp-action="Conferencia" asp-route-idConferencia="0">Nueva
+            Conferencia</a>
         </div>
-    </form>
-</div>
+    </div>
+
+    <div class="container bg-body-tertiary rounded-3 p-4 mt-4 mb-3 shadow-sm">
+        <form method="get" asp-action="Conferencia">
+            <div class="row g-3 justify-content-center align-items-center text-center">
+                <div class="col-12 col-md-4">
+                    <select class="form-select" name="opcion" asp-items="ViewBag.Congresos"
+                            onchange="this.form.submit()"></select>
+                </div>
+                <div class="col-12 col-md-4">
+                    <input type="text" name="busqueda" class="form-control" placeholder="Nombre de conferencia"
+                           value="@ViewBag.Busqueda" />
+                </div>
+                <div class="col-12 col-md-2 d-grid">
+                    <button type="submit" class="btn btn-outline-info">Buscar</button>
+                </div>
+            </div>
+        </form>
+    </div>
 
 
-<div class="row justify-content-center mt-3 mb-3">
-    <label class="form-label text-center">Cantidad de conferencias:<strong class="form-label" style="color:red"> @Model.oExposicion.TotalItemCount</strong></label>
-</div>
+    <div class="row justify-content-center mt-3 mb-3">
+        <label class="form-label text-center">Cantidad de conferencias:<strong class="form-label" style="color:red">
+            @Model.oExposicion.TotalItemCount</strong></label>
+        </div>
 
-<div class="container mt-4 mb-4 bg-body-tertiary rounded-3 p-4 mt-4 mb-3 shadow-sm">
-    <div class="row g-4 justify-content-center">
-        @if (Model.oExposicion != null && Model.oExposicion.Any())
-        {
-            @foreach (var confe in Model.oExposicion)
-            {
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card h-100 shadow-sm rounded-3 border-0 p-3">
-                        <div class="card-body d-flex flex-column">
+        <div class="container mt-4 mb-4 bg-body-tertiary rounded-3 p-4 mt-4 mb-3 shadow-sm">
+            <div class="row g-4 justify-content-center">
+                @if (Model.oExposicion != null && Model.oExposicion.Any())
+                {
+                    @foreach (var confe in Model.oExposicion)
+                    {
+                        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                            <div class="card h-100 shadow-sm rounded-3 border-0 p-3">
+                                <div class="card-body d-flex flex-column">
 
-                            <h5 class="card-title fw-bold mb-3 text-center">@confe.NombreExposicion</h5>
+                                    <h5 class="card-title fw-bold mb-3 text-center">@confe.NombreExposicion</h5>
 
-                            <ul class="list-unstyled mb-3">
-                                <li><strong>Congresista:</strong> @confe.CodigoCongresistaNavigation.NombresCongresista</li>
-                                <li><strong>Fecha:</strong> @confe.FechaExposicion.ToString("dd/MM/yyyy")</li>
-                                <li><strong>Hora:</strong> @confe.FechaExposicion.ToString("hh:mm tt")</li>
+                                    <ul class="list-unstyled mb-3">
+                                        <li><strong>Congresista:</strong> @confe.CodigoCongresistaNavigation.NombresCongresista</li>
+                                        <li><strong>Fecha:</strong> @confe.FechaExposicion.ToString("dd/MM/yyyy")</li>
+                                        <li><strong>Hora:</strong> @confe.FechaExposicion.ToString("hh:mm tt")</li>
 
-                                <li><strong>Sala:</strong> @confe.SalaExposicion</li>
-                                @if (User.IsInRole("1"))
-                                {
-                                    <li>
-                                        <strong>Estado:</strong>
+                                        <li><strong>Sala:</strong> @confe.SalaExposicion</li>
+                                        @if (User.IsInRole("1"))
+                                        {
+                                            <li>
+                                                <strong>Estado:</strong>
+                                                @if (confe.EstadoExposicion)
+                                                {
+                                                    <span class="badge rounded-pill text-bg-success">Activo</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge rounded-pill text-bg-danger">Inactivo</span>
+                                                }
+                                            </li>
+                                        }
+                                    </ul>
+
+                                    <div class="d-flex mb-4 gap-2">
+                                        <a title="Agrega a las carreras que participaran" asp-controller="Congress"
+                                           asp-action="ConferenciaCarrera" asp-route-idConferencia="@confe.CodigoExposicion"
+                                           class="btn btn-sm btn-outline-primary w-50">Participantes</a>
+                                        <a title="Observa los comentarios de esta conferencia" asp-controller="Congress"
+                                           asp-action="Comentario" asp-route-idConferencia="@confe.CodigoExposicion"
+                                           class="btn btn-sm btn-outline-success w-50">Comentarios</a>
+                                    </div>
+
+                                    <div class="mt-auto d-flex justify-content-center gap-1 flex-wrap">
+
+                                        <a title="Editar Conferencia" class="btn btn-sm btn-warning" asp-action="Conferencia"
+                                               asp-route-idConferencia="@confe.CodigoExposicion">
+                                            <i class="bi bi-pencil-square"></i>
+                                        </a>
+
                                         @if (confe.EstadoExposicion)
                                         {
-                                            <span class="badge rounded-pill text-bg-success">Activo</span>
+                                            <form asp-controller="Congress" asp-action="CambioEstadoConferencia"
+                                                  asp-route-idConferencia="@confe.CodigoExposicion" id="ConfirmDes-@confe.CodigoExposicion"
+                                                  method="post" class="m-0">
+                                                @Html.AntiForgeryToken()
+                                                <button title="Desactivar Conferencia" class="btn btn-sm btn-secondary" type="submit">
+                                                    <i class="bi bi-watch"></i>
+                                                </button>
+                                            </form>
                                         }
                                         else
                                         {
-                                            <span class="badge rounded-pill text-bg-danger">Inactivo</span>
+                                            <form asp-controller="Congress" asp-action="CambioEstadoConferencia"
+                                                  asp-route-idConferencia="@confe.CodigoExposicion" id="ConfirmAct-@confe.CodigoExposicion"
+                                                  method="post" class="m-0">
+                                                @Html.AntiForgeryToken()
+                                                <button title="Activar Conferencia" class="btn btn-sm btn-success" type="submit">
+                                                    <i class="bi bi-watch"></i>
+                                                </button>
+                                            </form>
                                         }
-                                    </li>
-                                }
-                            </ul>
 
-                            <div class="d-flex mb-4 gap-2">
-                                <a title="Agrega a las carreras que participaran" asp-controller="Congress" asp-action="ConferenciaCarrera" asp-route-idConferencia="@confe.CodigoExposicion" class="btn btn-sm btn-outline-primary w-50">Participantes</a>
-                                <a title="Observa los comentarios de esta conferencia" asp-controller="Congress" asp-action="Comentario" asp-route-idConferencia="@confe.CodigoExposicion" class="btn btn-sm btn-outline-success w-50">Comentarios</a>
-                            </div>
-
-                            <div class="mt-auto d-flex justify-content-center gap-1 flex-wrap">
-
-                                <a title="Editar Conferencia" class="btn btn-sm btn-warning" asp-action="Conferencia" asp-route-idConferencia="@confe.CodigoExposicion">
-                                    <i class="bi bi-pencil-square"></i>
-                                </a>
-
-                                @if (confe.EstadoExposicion)
-                                {
-                                    <form asp-controller="Congress" asp-action="CambioEstadoConferencia" asp-route-idConferencia="@confe.CodigoExposicion" id="ConfirmDes-@confe.CodigoExposicion" method="post" class="m-0">
-                                        @Html.AntiForgeryToken()
-                                        <button title="Desactivar Conferencia" class="btn btn-sm btn-secondary" type="submit">
-                                            <i class="bi bi-watch"></i>
-                                        </button>
-                                    </form>
-                                }
-                                else
-                                {
-                                    <form asp-controller="Congress" asp-action="CambioEstadoConferencia" asp-route-idConferencia="@confe.CodigoExposicion" id="ConfirmAct-@confe.CodigoExposicion" method="post" class="m-0">
-                                        @Html.AntiForgeryToken()
-                                        <button title="Activar Conferencia" class="btn btn-sm btn-success" type="submit">
-                                            <i class="bi bi-watch"></i>
-                                        </button>
-                                    </form>
-                                }
-
-                                @if (User.IsInRole("1"))
-                                {
-                                    <form asp-controller="Congress" asp-action="EliminarConferencia" asp-route-idConferencia="@confe.CodigoExposicion" id="ConfirmDelet-@confe.CodigoExposicion" method="post" class="m-0">
-                                        @Html.AntiForgeryToken()
-                                        <button title="Eliminar Conferencia" class="btn btn-sm btn-danger" type="submit">
-                                            <i class="bi bi-trash"></i>
-                                        </button>
-                                    </form>
-                                }
+                                        @if (User.IsInRole("1"))
+                                        {
+                                            <form asp-controller="Congress" asp-action="EliminarConferencia"
+                                                  asp-route-idConferencia="@confe.CodigoExposicion" id="ConfirmDelet-@confe.CodigoExposicion"
+                                                  method="post" class="m-0">
+                                                @Html.AntiForgeryToken()
+                                                <button title="Eliminar Conferencia" class="btn btn-sm btn-danger" type="submit">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </form>
+                                        }
+                                    </div>
+                                </div>
                             </div>
                         </div>
+                    }
+                }
+                else
+                {
+                    <div class="col-12">
+                        <div class="alert alert-info text-center">
+                            No hay conferencias disponibles.
+                        </div>
                     </div>
-                </div>
-            }
-        }
-        else
-        {
-            <div class="col-12">
-                <div class="alert alert-info text-center">
-                    No hay conferencias disponibles.
-                </div>
+                }
+
+
             </div>
-        }
 
-
-    </div>
-
-    <!-- Paginación -->
-    <div class="d-flex justify-content-center mt-4">
-        @Html.PagedListPager(
-                 Model.oExposicion,
-                 page => Url.Action("Conferencia", new
-                 {
-                     page,
-                     opcion = ViewBag.OpcionSeleccionada,
-                     busqueda = ViewBag.Busqueda
-                 }),
-                 new PagedListRenderOptions
-        {
-            LiElementClasses = new[] { "page-item" },
-            PageClasses = new[] { "page-link" },
-            DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
-            DisplayLinkToNextPage = PagedListDisplayMode.Always,
-            DisplayLinkToFirstPage = PagedListDisplayMode.Never,
-            DisplayLinkToLastPage = PagedListDisplayMode.Never,
-            MaximumPageNumbersToDisplay = 5
-        })
-    </div>
-</div>
-
-<!--MODAL-->
-@if (Model.Accion != null)
-{
-    <div class="modal fade show" style="display:block; background-color: rgba(0,0,0,0.5);">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <form method="post" asp-action="AccionConferencia">
-                    @Html.AntiForgeryToken()
-
-                    <input type="hidden" name="CodigoExposicion" value="@Model.Accion.CodigoExposicion" />
-
-                    <div class="modal-header justify-content-center">
-                        <h5 class="modal-title">@(Model.Accion.CodigoExposicion == 0 ? "Nueva conferencia" : "Editar conferencia")</h5>
-                        <a href="@Url.Action("Conferencia")" class="btn-close"></a>
-                    </div>
-
-                    <div class="modal-body justify-content-center">
-
-                        <div class="mb-3">
-                            <label class="form-label">Congreso:</label>
-                            <select class="form-select" name="IdCongreso" required>
-                                <option disabled selected>Seleccione un congreso</option>
-                                @foreach (var congre in ViewBag.CongresoAccion as List<SelectListItem>)
-                                {
-                                    if (Model.Accion.IdCongreso.ToString() == congre.Value)
-                                    {
-                                        <option value="@congre.Value" selected>@congre.Text</option>
-                                    }
-                                    else
-                                    {
-                                        <option value="@congre.Value">@congre.Text</option>
-                                    }
-                                }
-                            </select>
-                            <span class="text-danger">@Html.ValidationMessage("IdCongreso")</span>
-                        </div>
-                        
-                        <div class="mb-3">
-                            <label class="form-label">Nombre de la conferencia:</label>
-                            <input class="text-center form-control" type="text" name="NombreExposicion" value="@Model.Accion.NombreExposicion" />
-                            <span class="text-danger">@Html.ValidationMessage("NombreExposicion")</span>
-                        </div>
-
-                        <div class="mb-3">
-                            <label class="form-label">Congresista acargo:</label>
-                            <select class="form-select" name="CodigoCongresista" required>
-                                <option disabled selected>Seleccione un congresista</option>
-                                @foreach (var congre in ViewBag.Congresista as List<SelectListItem>)
-                                {
-                                    if (Model.Accion.CodigoCongresista.ToString() == congre.Value)
-                                    {
-                                        <option value="@congre.Value" selected>@congre.Text</option>
-                                    }
-                                    else
-                                    {
-                                        <option value="@congre.Value">@congre.Text</option>
-                                    }
-                                }
-                            </select>
-                            <span class="text-danger">@Html.ValidationMessage("CodigoCongresista")</span>
-                        </div>
-
-                        <label class="form-label">Fecha:</label>
-                        <input class="form-control" type="date"
-                               name="FechaExposicion"
-                               value="@(Model.Accion.FechaExposicion.ToString("yyyy-MM-dd"))" />
-                        <span class="text-danger">@Html.ValidationMessage("FechaExposicion")</span>
-
-                        <label class="form-label">Hora:</label>
-                        <input class="form-control" type="time"
-                               name="HoraExposicion"
-                               value="@(Model.Accion.HoraExposicion.ToString("HH\\:mm"))" />
-                        <span class="text-danger">@Html.ValidationMessage("HoraExposicion")</span>
-
-
-                        <div class="mb-3">
-                            <label class="form-label">Salón o sala de la conferencia:</label>
-                            <input class="text-center form-control" type="text" name="SalaExposicion" value="@Model.Accion.SalaExposicion" />
-                            <span class="text-danger">@Html.ValidationMessage("SalaExposicion")</span>
-                        </div>
-                    
-                    </div>
-
-                    <div class="modal-footer">
-                        <a class="btn btn-secondary" asp-action="Conferencia">Cancelar</a>
-                        <button class="btn btn-success" type="submit">Guardar Cambios</button>
-                    </div>
-                </form>
+            <!-- Paginación -->
+            <div class="d-flex justify-content-center mt-4">
+                @Html.PagedListPager(
+                         Model.oExposicion,
+                         page => Url.Action("Conferencia", new
+                         {
+                             page,
+                             opcion = ViewBag.OpcionSeleccionada,
+                             busqueda = ViewBag.Busqueda
+                         }),
+                         new PagedListRenderOptions
+                         {
+                             LiElementClasses = new[] { "page-item" },
+                             PageClasses = new[] { "page-link" },
+                             DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
+                             DisplayLinkToNextPage = PagedListDisplayMode.Always,
+                             DisplayLinkToFirstPage = PagedListDisplayMode.Never,
+                             DisplayLinkToLastPage = PagedListDisplayMode.Never,
+                             MaximumPageNumbersToDisplay = 5
+                         })
             </div>
         </div>
-    </div>
-}
 
-<script src="~/js/DesactivarRegistro.js"></script>
-<script src="~/js/ConfirmDelete.js"></script>
-<script src="~/js/ActivarRegistro.js"></script>
+        <!--MODAL-->
+        @if (Model.Accion != null)
+        {
+            <div class="modal fade show" style="display:block; background-color: rgba(0,0,0,0.5);">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <form method="post" asp-action="AccionConferencia">
+                            @Html.AntiForgeryToken()
+
+                            <input type="hidden" name="CodigoExposicion" value="@Model.Accion.CodigoExposicion" />
+
+                            <div class="modal-header justify-content-center">
+                                <h5 class="modal-title">@(Model.Accion.CodigoExposicion == 0 ? "Nueva conferencia" : "Editar conferencia")</h5>
+                                <a href="@Url.Action("Conferencia")" class="btn-close"></a>
+                            </div>
+
+                            <div class="modal-body justify-content-center">
+
+                                <div class="mb-3">
+                                    <label class="form-label">Congreso:</label>
+                                    <select class="form-select" name="IdCongreso" required>
+                                        <option disabled selected>Seleccione un congreso</option>
+                                        @foreach (var congre in ViewBag.CongresoAccion as List<SelectListItem>)
+                                        {
+                                            if (Model.Accion.IdCongreso.ToString() == congre.Value)
+                                            {
+                                                <option value="@congre.Value" selected>@congre.Text</option>
+                                            }
+                                            else
+                                            {
+                                                <option value="@congre.Value">@congre.Text</option>
+                                            }
+                                        }
+                                    </select>
+                                    <span class="text-danger">@Html.ValidationMessage("IdCongreso")</span>
+                                </div>
+                        
+                                <div class="mb-3">
+                                    <label class="form-label">Nombre de la conferencia:</label>
+                                    <input class="text-center form-control" type="text" name="NombreExposicion"
+                                           value="@Model.Accion.NombreExposicion" />
+                                    <span class="text-danger">@Html.ValidationMessage("NombreExposicion")</span>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Congresista acargo:</label>
+                                    <select class="form-select" name="CodigoCongresista" required>
+                                        <option disabled selected>Seleccione un congresista</option>
+                                        @foreach (var congre in ViewBag.Congresista as List<SelectListItem>)
+                                        {
+                                            if (Model.Accion.CodigoCongresista.ToString() == congre.Value)
+                                            {
+                                                <option value="@congre.Value" selected>@congre.Text</option>
+                                            }
+                                            else
+                                            {
+                                                <option value="@congre.Value">@congre.Text</option>
+                                            }
+                                        }
+                                    </select>
+                                    <span class="text-danger">@Html.ValidationMessage("CodigoCongresista")</span>
+                                </div>
+
+                                <label class="form-label">Fecha:</label>
+                                <input class="form-control" type="date" name="FechaExposicion"
+                                       value="@(Model.Accion.FechaExposicion.ToString("yyyy-MM-dd"))" />
+                                <span class="text-danger">@Html.ValidationMessage("FechaExposicion")</span>
+
+                                <label class="form-label">Hora:</label>
+                                <input class="form-control" type="time" name="HoraExposicion"
+                                       value="@(Model.Accion.HoraExposicion.ToString("HH\\:mm"))" />
+                                <span class="text-danger">@Html.ValidationMessage("HoraExposicion")</span>
+
+
+                                <div class="mb-3">
+                                    <label class="form-label">Salón o sala de la conferencia:</label>
+                                    <input class="text-center form-control" type="text" name="SalaExposicion"
+                                           value="@Model.Accion.SalaExposicion" />
+                                    <span class="text-danger">@Html.ValidationMessage("SalaExposicion")</span>
+                                </div>
+                    
+                            </div>
+
+                            <div class="modal-footer">
+                                <a class="btn btn-secondary" asp-action="Conferencia">Cancelar</a>
+                                <button class="btn btn-success" type="submit">Guardar Cambios</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        }
+
+        <script src="~/js/DesactivarRegistro.js"></script>
+        <script src="~/js/ConfirmDelete.js"></script>
+        <script src="~/js/ActivarRegistro.js"></script>
 
