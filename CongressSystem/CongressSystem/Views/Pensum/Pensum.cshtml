@@ -10,7 +10,7 @@
 <div class="container py-4">
     <div class="row">
         <div class="col-12">
-            <div class="p-5 rounded shadow text-center" style="background-color: #417b5a; color: white;">
+            <div class="p-5 rounded shadow text-center" style="background-color: #00843D; color: white;">
                 <h1 class="h3 fw-bold mb-1">Administrar Pensum</h1>
             </div>
         </div>
@@ -20,7 +20,8 @@
 <!-- Botón Nuevo Pensum -->
 <div class="row justify-content-center">
     <div class="col-sm-12 col-md-3 col-lg-3">
-        <button type="button" class="btn btn-outline-success w-100" data-bs-toggle="modal" data-bs-target="#modalConfiguracion">
+        <button type="button" class="btn btn-outline-success w-100" data-bs-toggle="modal"
+                data-bs-target="#modalConfiguracion">
             Nuevo Registro Completo
         </button>
     </div>
@@ -149,15 +150,15 @@
                  Model,
                  page => Url.Action("Pensum", new { page }),
                  new PagedListRenderOptions
-        {
-            LiElementClasses = new[] { "page-item" },
-            PageClasses = new[] { "page-link" },
-            DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
-            DisplayLinkToNextPage = PagedListDisplayMode.Always,
-            DisplayLinkToFirstPage = PagedListDisplayMode.Never,
-            DisplayLinkToLastPage = PagedListDisplayMode.Never,
-            MaximumPageNumbersToDisplay = 5
-        })
+                 {
+                     LiElementClasses = new[] { "page-item" },
+                     PageClasses = new[] { "page-link" },
+                     DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
+                     DisplayLinkToNextPage = PagedListDisplayMode.Always,
+                     DisplayLinkToFirstPage = PagedListDisplayMode.Never,
+                     DisplayLinkToLastPage = PagedListDisplayMode.Never,
+                     MaximumPageNumbersToDisplay = 5
+                 })
     </div>
 
     <!-- Modal -->
@@ -207,7 +208,8 @@
 
                         <div class="mb-3">
                             <label class="form-label">Nombre del Curso</label>
-                            <input type="text" name="nombreCurso" class="form-control" placeholder="Ej: Programación I" required />
+                            <input type="text" name="nombreCurso" class="form-control" placeholder="Ej: Programación I"
+                                   required />
                             <small class="text-muted">Si el curso no existe, se creará automáticamente.</small>
                         </div>
 

@@ -1,101 +1,101 @@
-﻿﻿ /*Esta Hoja de estilos está diseñada para albergar los estilos de las vistas
+﻿﻿/*Esta Hoja de estilos está diseñada para albergar los estilos de las vistas
 que el sistema va a utilizar, si desea crear un estilo para un elemento en específico,
 porfavor de crear una clase específica para ese elemento, y no usar nombres comunes de bootstrap
 ni nombres de etiquetas de html, para evitar errores, también comenten sus nombres para ver que etiquetas son de cada quien
 */
 /*      Creadas por Alan      */
 .imagenUsuario {
-    width: 16rem;
+  width: 16rem;
 }
 
-@media (max-width:931px) {
-    .imagenUsuario {
-        width: 8rem;
-    }
+@media (max-width: 931px) {
+  .imagenUsuario {
+    width: 8rem;
+  }
 }
 
 .fondoTitulo {
-    background-color: #3D405B;
-    padding: 1.5rem;
-    color: white;
-    border-radius: 5px;
+  background-color: #3f2a56;
+  padding: 1.5rem;
+  color: white;
+  border-radius: 5px;
 }
 
 .colorLabel {
-    color: #3D405B;
+  color: #3d405b;
 }
 
 .bordeFormulario {
-    border: solid 0.05rem #CFBDBD;
-    border-radius: 5px;
+  border: solid 0.05rem #cfbdbd;
+  border-radius: 5px;
 }
 
 /*Para la vista parcial _DashBoard*/
- .iconoDash {
-    width: 24px;
-    height: 24px;
-    filter: invert(100%);
-    flex-shrink: 0;
-} 
+.iconoDash {
+  width: 24px;
+  height: 24px;
+  filter: invert(100%);
+  flex-shrink: 0;
+}
 
-.logoDash
-{
-    width: 150px;
-    filter: brightness(0) invert(1);
+.logoDash {
+  width: 160px;
 }
 
 .fondoDashAzul {
-    background-color: #3D405B;
+  background-color: #3f2a56;
 }
 
-@media(max-width: 1012px) {
-    .numeroCiclo {
-        font-size: 22px !important;
-    }
+@media (max-width: 1012px) {
+  .numeroCiclo {
+    font-size: 22px !important;
+  }
 }
 
-@media(min-width: 992px) {
-    .numeroCiclo {
-        font-size: 22px !important;
-    }
+@media (min-width: 992px) {
+  .numeroCiclo {
+    font-size: 22px !important;
+  }
 }
 
-@media(max-width: 990px) {
-    .numeroCiclo {
-        font-size: 30px !important;
-    }
+@media (max-width: 990px) {
+  .numeroCiclo {
+    font-size: 30px !important;
+  }
 }
 
-@media(max-width: 374px) {
-    .numeroCiclo {
-        font-size: 18px !important;
-    }
+@media (max-width: 374px) {
+  .numeroCiclo {
+    font-size: 18px !important;
+  }
+}
+.fondoDashVerde {
+  background-color: #00843d;
 }
 
 .fondoDashAmarillo {
-    background-color: #E2711D;
+  background-color: #e2711d;
 }
 
 .fondoDashRojo {
-    background-color: #AA1A2D;
+  background-color: #aa1a2d;
 }
-
 
 /*Para estilo de las estrellas*/
 .rating {
-    display: flex;
-    flex-direction: row-reverse;
+  display: flex;
+  flex-direction: row-reverse;
 }
 
 .rating input:checked ~ label i,
 .rating label:hover ~ label i,
 .rating label:hover i {
-    color: #ffc107;
+  color: #ffc107;
 }
 
 .rating label {
-    cursor: pointer;
-    color: #ccc;
-    transition: color 0.2s;
+  cursor: pointer;
+  color: #ccc;
+  transition: color 0.2s;
 }
 /*---------------------------------*/

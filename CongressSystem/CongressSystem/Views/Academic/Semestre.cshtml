@@ -9,8 +9,8 @@
 }
 
 @section Scripts {
-<partial name="_ValidationScriptsPartial" />
-<script src="~/js/OrdenTabla.js"></script>
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/OrdenTabla.js"></script>
 }
 
 @if (TempData["AlertTitle"] != null)
@@ -21,7 +21,7 @@
 <div class="container py-4">
     <div class="row">
         <div class="col-12">
-            <div class="p-5 rounded shadow text-center" style="background-color: #417b5a; color: white;">
+            <div class="p-5 rounded shadow text-center" style="background-color: #00843D color: white;">
                 <h1 class="h3 fw-bold mb-1">Registro de Semestres</h1>
             </div>
         </div>
@@ -30,188 +30,199 @@
 
 <div class="row justify-content-center">
     <div class="col-sm-12 col-md-3 col-lg-3">
-        <a title="Nuevo Semestre" class="btn btn-outline-success w-100" asp-action="Semestre" asp-route-idSemestre="0">Nueva Semestre</a>
+        <a title="Nuevo Semestre" class="btn btn-outline-success w-100" asp-action="Semestre"
+           asp-route-idSemestre="0">Nueva Semestre</a>
     </div>
 </div>
 
 <div class="row justify-content-center mt-3 mb-3">
-    <label class="form-label text-center">Cantidad de semestres:<strong class="form-label" style="color:red"> @Model.oSemestre.TotalItemCount</strong></label>
-</div>
-
-<div class="text-center container rounded-3 bg-body-tertiary mt-3 mb-3 p-3">
-
-    <div class="row justify-content-center mt-3 mb-3">
-        <div class="col">
-            Haz click en este icono para editar el semestre
-            <button disabled class="btn btn-sm btn-warning" type="submit">
-                <i class="bi bi-pencil-square"></i>
-            </button>
-        </div>
+    <label class="form-label text-center">Cantidad de semestres:<strong class="form-label" style="color:red">
+        @Model.oSemestre.TotalItemCount</strong></label>
     </div>
 
-    <div class="row justify-content-center mt-3 mb-3">
-        <div class="col">
-            Haz click en este icono para desactivar el semestre
-            <button disabled class="btn btn-sm btn-secondary" type="submit">
-                <i class="bi bi-watch"></i>
-            </button>
-        </div>
-    </div>
+    <div class="text-center container rounded-3 bg-body-tertiary mt-3 mb-3 p-3">
 
-    <div class="row justify-content-center mt-3 mb-3">
-        <div class="col">
-            Haz click en este icono para activar el semestre
-            <button disabled class="btn btn-sm btn-success" type="submit">
-                <i class="bi bi-watch"></i>
-            </button>
-        </div>
-    </div>
-
-    @if(User.IsInRole("1")){
         <div class="row justify-content-center mt-3 mb-3">
             <div class="col">
-                Haz click en este icono para eliminar permanentemente el semestre
-                <button disabled class="btn btn-sm btn-danger" type="submit">
-                    <i class="bi bi-trash"></i>
+                Haz click en este icono para editar el semestre
+                <button disabled class="btn btn-sm btn-warning" type="submit">
+                    <i class="bi bi-pencil-square"></i>
                 </button>
-
-            </div>
-        </div> 
-    }
-
-    <div class="table-responsive">
-        <table class="table table-hover table-striped table-bordered text-center" id="OrdenTabla">
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Nombre del semstre</th>
-                    @if (User.IsInRole("1"))
-                    {
-                        <th>Estado</th>
-                    }
-                    <th>Acciones</th>
-                </tr>
-            </thead>
-            <tbody>
-
-                @foreach (var semes in Model.oSemestre)
-                {
-                    <tr>
-                        <td>@semes.IdSemestre</td>
-                        <td>@semes.NombreSemestre</td>
-
-                        @if (User.IsInRole("1"))
-                        {
-                            <td>
-                                @if (semes.EstadoSemestre)
-                                {
-                                    <span class="badge rounded-pill text-bg-success">Activo</span>
-                                }
-                                else
-                                {
-                                    <span class="badge rounded-pill text-bg-danger">Inactivo</span>
-                                }
-                            </td>
-                        }
-
-                        <td>
-                            <div class="btn-group btn-group-sm">
-                                <a title="Editar Semestre" class="btn btn-sm btn-warning me-1" asp-action="Semestre" asp-route-idSemestre="@semes.IdSemestre">
-                                    <i class="bi bi-pencil-square"></i>
-                                </a>
-
-                                @if (semes.EstadoSemestre)
-                                {
-                                    <form asp-controller="Academic" asp-action="CambioEstadoSemestre" asp-route-idSemestre="@semes.IdSemestre" id="ConfirmDes-@semes.IdSemestre" method="post" style="display:inline;">
-                                        @Html.AntiForgeryToken()
-                                        <button title="Desactivar Semestre" class="btn btn-sm btn-secondary me-1" type="submit">
-                                            <i class="bi bi-watch"></i>
-                                        </button>
-                                    </form>
-                                }
-                                else
-                                {
-                                    <form asp-controller="Academic" asp-action="CambioEstadoSemestre" asp-route-idSemestre="@semes.IdSemestre" id="ConfirmAct-@semes.IdSemestre" method="post" style="display:inline;">
-                                        @Html.AntiForgeryToken()
-                                        <button title="Activar Semestre" class="btn btn-sm btn-success me-1" type="submit">
-                                            <i class="bi bi-watch"></i>
-                                        </button>
-                                    </form>
-                                }
-
-
-                                @if (User.IsInRole("1"))
-                                {
-                                    <form asp-controller="Academic" asp-action="EliminarSemestre" asp-route-idSemestre="@semes.IdSemestre" id="ConfirmDelet-@semes.IdSemestre" method="post" style="display:inline;">
-                                        @Html.AntiForgeryToken()
-                                        <button title="Eliminacón Definitiva" class="btn btn-sm btn-danger me-1" type="submit">
-                                            <i class="bi bi-trash"></i>
-                                        </button>
-                                    </form>
-                                }
-                            </div>
-                        </td>
-                    </tr>
-                }
-            </tbody>
-        </table>
-    </div>
-
-    <!--Paginación-->
-    <div class="d-flex justify-content-center mt-3">
-        @Html.PagedListPager(
-                 Model.oSemestre,
-                 page => Url.Action("Semestre", new
-                 {
-                     page,
-                     opcion = ViewBag.OpcionSeleccionada,
-                     busqueda = ViewBag.Busqueda
-                 }),
-                 new PagedListRenderOptions
-        {
-            LiElementClasses = new[] { "page-item" },
-            PageClasses = new[] { "page-link" },
-            DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
-            DisplayLinkToNextPage = PagedListDisplayMode.Always,
-            DisplayLinkToFirstPage = PagedListDisplayMode.Never,
-            DisplayLinkToLastPage = PagedListDisplayMode.Never,
-            MaximumPageNumbersToDisplay = 5
-        })
-    </div>
-</div>
-
-<!--MODAL-->
-@if (Model.Accion != null)
-{
-    <div class="modal fade show" style="display:block; background-color: rgba(0,0,0,0.5);">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <form method="post" asp-action="AccionSemestre">
-                    @Html.AntiForgeryToken()
-
-                    <input type="hidden" name="IdSemestre" value="@Model.Accion.IdSemestre" />
-
-                    <div class="modal-header justify-content-center">
-                        <h5 class="modal-title">@(Model.Accion.IdSemestre == 0 ? "Nueva Semestre" : "Editar Semestre")</h5>
-                        <a href="@Url.Action("Semestre")" class="btn-close"></a>
-                    </div>
-
-                    <div class="modal-body justify-content-center">
-                        <label class="form-label">Nombre semestre:</label>
-                        <input class="text-center form-control" type="text" name="NombreSemestre" value="@Model.Accion.NombreSemestre" />
-                        <span class="text-danger">@Html.ValidationMessage("NombreSemestre")</span>
-                    </div>
-
-                    <div class="modal-footer">
-                        <a class="btn btn-secondary" asp-action="Semestre">Cancelar</a>
-                        <button class="btn btn-success" type="submit">Guardar Cambios</button>
-                    </div>
-                </form>
             </div>
         </div>
-    </div>
-}
 
-<script src="~/js/DesactivarRegistro.js"></script>
-<script src="~/js/ConfirmDelete.js"></script>
-<script src="~/js/ActivarRegistro.js"></script>
+        <div class="row justify-content-center mt-3 mb-3">
+            <div class="col">
+                Haz click en este icono para desactivar el semestre
+                <button disabled class="btn btn-sm btn-secondary" type="submit">
+                    <i class="bi bi-watch"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="row justify-content-center mt-3 mb-3">
+            <div class="col">
+                Haz click en este icono para activar el semestre
+                <button disabled class="btn btn-sm btn-success" type="submit">
+                    <i class="bi bi-watch"></i>
+                </button>
+            </div>
+        </div>
+
+        @if (User.IsInRole("1"))
+        {
+            <div class="row justify-content-center mt-3 mb-3">
+                <div class="col">
+                    Haz click en este icono para eliminar permanentemente el semestre
+                    <button disabled class="btn btn-sm btn-danger" type="submit">
+                        <i class="bi bi-trash"></i>
+                    </button>
+
+                </div>
+            </div>
+        }
+
+        <div class="table-responsive">
+            <table class="table table-hover table-striped table-bordered text-center" id="OrdenTabla">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre del semstre</th>
+                        @if (User.IsInRole("1"))
+                        {
+                            <th>Estado</th>
+                        }
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    @foreach (var semes in Model.oSemestre)
+                    {
+                        <tr>
+                            <td>@semes.IdSemestre</td>
+                            <td>@semes.NombreSemestre</td>
+
+                            @if (User.IsInRole("1"))
+                            {
+                                <td>
+                                    @if (semes.EstadoSemestre)
+                                    {
+                                        <span class="badge rounded-pill text-bg-success">Activo</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge rounded-pill text-bg-danger">Inactivo</span>
+                                    }
+                                </td>
+                            }
+
+                            <td>
+                                <div class="btn-group btn-group-sm">
+                                    <a title="Editar Semestre" class="btn btn-sm btn-warning me-1" asp-action="Semestre"
+                                           asp-route-idSemestre="@semes.IdSemestre">
+                                        <i class="bi bi-pencil-square"></i>
+                                    </a>
+
+                                    @if (semes.EstadoSemestre)
+                                    {
+                                        <form asp-controller="Academic" asp-action="CambioEstadoSemestre"
+                                              asp-route-idSemestre="@semes.IdSemestre" id="ConfirmDes-@semes.IdSemestre" method="post"
+                                              style="display:inline;">
+                                            @Html.AntiForgeryToken()
+                                            <button title="Desactivar Semestre" class="btn btn-sm btn-secondary me-1" type="submit">
+                                                <i class="bi bi-watch"></i>
+                                            </button>
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <form asp-controller="Academic" asp-action="CambioEstadoSemestre"
+                                              asp-route-idSemestre="@semes.IdSemestre" id="ConfirmAct-@semes.IdSemestre" method="post"
+                                              style="display:inline;">
+                                            @Html.AntiForgeryToken()
+                                            <button title="Activar Semestre" class="btn btn-sm btn-success me-1" type="submit">
+                                                <i class="bi bi-watch"></i>
+                                            </button>
+                                        </form>
+                                    }
+
+
+                                    @if (User.IsInRole("1"))
+                                    {
+                                        <form asp-controller="Academic" asp-action="EliminarSemestre"
+                                              asp-route-idSemestre="@semes.IdSemestre" id="ConfirmDelet-@semes.IdSemestre"
+                                              method="post" style="display:inline;">
+                                            @Html.AntiForgeryToken()
+                                            <button title="Eliminacón Definitiva" class="btn btn-sm btn-danger me-1" type="submit">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </form>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <!--Paginación-->
+        <div class="d-flex justify-content-center mt-3">
+            @Html.PagedListPager(
+                     Model.oSemestre,
+                     page => Url.Action("Semestre", new
+                     {
+                         page,
+                         opcion = ViewBag.OpcionSeleccionada,
+                         busqueda = ViewBag.Busqueda
+                     }),
+                     new PagedListRenderOptions
+                     {
+                         LiElementClasses = new[] { "page-item" },
+                         PageClasses = new[] { "page-link" },
+                         DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
+                         DisplayLinkToNextPage = PagedListDisplayMode.Always,
+                         DisplayLinkToFirstPage = PagedListDisplayMode.Never,
+                         DisplayLinkToLastPage = PagedListDisplayMode.Never,
+                         MaximumPageNumbersToDisplay = 5
+                     })
+        </div>
+    </div>
+
+    <!--MODAL-->
+    @if (Model.Accion != null)
+    {
+        <div class="modal fade show" style="display:block; background-color: rgba(0,0,0,0.5);">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <form method="post" asp-action="AccionSemestre">
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden" name="IdSemestre" value="@Model.Accion.IdSemestre" />
+
+                        <div class="modal-header justify-content-center">
+                            <h5 class="modal-title">@(Model.Accion.IdSemestre == 0 ? "Nueva Semestre" : "Editar Semestre")</h5>
+                            <a href="@Url.Action("Semestre")" class="btn-close"></a>
+                        </div>
+
+                        <div class="modal-body justify-content-center">
+                            <label class="form-label">Nombre semestre:</label>
+                            <input class="text-center form-control" type="text" name="NombreSemestre"
+                                   value="@Model.Accion.NombreSemestre" />
+                            <span class="text-danger">@Html.ValidationMessage("NombreSemestre")</span>
+                        </div>
+
+                        <div class="modal-footer">
+                            <a class="btn btn-secondary" asp-action="Semestre">Cancelar</a>
+                            <button class="btn btn-success" type="submit">Guardar Cambios</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    }
+
+    <script src="~/js/DesactivarRegistro.js"></script>
+    <script src="~/js/ConfirmDelete.js"></script>
+    <script src="~/js/ActivarRegistro.js"></script>

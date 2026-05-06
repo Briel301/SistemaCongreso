@@ -10,7 +10,7 @@
 <div class="container py-4">
     <div class="row">
         <div class="col-12">
-            <div class="p-5 rounded shadow text-center" style="background-color: #417b5a; color: white;">
+            <div class="p-5 rounded shadow text-center" style="background-color: #00843D; color: white;">
                 <h1 class="h3 fw-bold mb-1">Registro de Carreras</h1>
             </div>
         </div>
@@ -141,14 +141,14 @@
                  Model,
                  page => Url.Action("Carrera", new { page }),
                  new PagedListRenderOptions
-        {
-            LiElementClasses = new[] { "page-item" },
-            PageClasses = new[] { "page-link" },
-            DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
-            DisplayLinkToNextPage = PagedListDisplayMode.Always,
-            DisplayLinkToFirstPage = PagedListDisplayMode.Never,
-            DisplayLinkToLastPage = PagedListDisplayMode.Never,
-            MaximumPageNumbersToDisplay = 5
-        })
+                 {
+                     LiElementClasses = new[] { "page-item" },
+                     PageClasses = new[] { "page-link" },
+                     DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
+                     DisplayLinkToNextPage = PagedListDisplayMode.Always,
+                     DisplayLinkToFirstPage = PagedListDisplayMode.Never,
+                     DisplayLinkToLastPage = PagedListDisplayMode.Never,
+                     MaximumPageNumbersToDisplay = 5
+                 })
     </div>
 </div>

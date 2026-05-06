@@ -6,11 +6,11 @@
 	Layout = "~/Views/Shared/_LayoutAccess.cshtml";
 
 	var congresoActivo = _context.Congresos
-        .Where(c => c.EstadoCongreso == true)
-        .OrderByDescending(c => c.FechaInicio)
-        .FirstOrDefault();
+		.Where(c => c.EstadoCongreso == true)
+		.OrderByDescending(c => c.FechaInicio)
+		.FirstOrDefault();
         
-    byte[] logoBaseDatos = congresoActivo?.LogoCongreso;
+	byte[] logoBaseDatos = congresoActivo?.LogoCongreso;
 }
 
 @section Scripts {
@@ -33,14 +33,15 @@
 <div class="container bg-white p-5 rounded-4 shadow record-container ">
 	<div class="row">
 		<div class="col-md-12 text-center">
-            @if (logoBaseDatos == null)
-            {
-                <img src="~/imagenes/SinLogo Negro.png" alt="icon-emprendetec" class="iconoDash" />
-            }
-            else
-            {
-                <img class="iconoDash" src="data:image/png;base64,@Convert.ToBase64String(logoBaseDatos)" alt="Logo Congreso" />
-            }
+			@if (logoBaseDatos == null)
+			{
+				<img src="~/imagenes/SinLogo Negro.png" alt="icon-emprendetec" class="iconoAccess" />
+			}
+			else
+			{
+				<img class="iconoAccess" src="data:image/png;base64,@Convert.ToBase64String(logoBaseDatos)"
+					 alt="Logo Congreso" />
+			}
 		</div>
 	</div>
 	<div class="row text-center">
@@ -61,76 +62,79 @@
 			</div>
 			<div class="col-md-6">
 				<div class="form-group">
-					<label class="fw-bold mb-2">Correo Electrónico <strong class="text-danger fw-bold">*</strong></label>
-					<input class="form-control" type="email" asp-for="CorreoPersona" />
-					<span asp-validation-for="CorreoPersona" class="text-danger"></span>
+					<label class="fw-bold mb-2">Correo Electrónico <strong
+						class="text-danger fw-bold">*</strong></label>
+						<input class="form-control" type="email" asp-for="CorreoPersona" />
+						<span asp-validation-for="CorreoPersona" class="text-danger"></span>
+					</div>
 				</div>
 			</div>
-		</div>
-		<div class="row my-2">
-			<div class="col-md-12">
-				<div class="form-group">
-					<label class="fw-bold mb-2">Nombre (s) <strong class="text-danger fw-bold">*</strong></label>
-					<input class="form-control" type="text" asp-for="NombresPersona" />
-					<span asp-validation-for="NombresPersona" class="text-danger"></span>
+			<div class="row my-2">
+				<div class="col-md-12">
+					<div class="form-group">
+						<label class="fw-bold mb-2">Nombre (s) <strong class="text-danger fw-bold">*</strong></label>
+						<input class="form-control" type="text" asp-for="NombresPersona" />
+						<span asp-validation-for="NombresPersona" class="text-danger"></span>
+					</div>
 				</div>
 			</div>
-		</div>
-		<div class="row my-2">
-			<div class="col-md-12">
-				<div class="form-group">
-					<label class="fw-bold mb-2">Apellido (s) <strong class="text-danger fw-bold">*</strong></label>
-					<input class="form-control" type="text" asp-for="ApellidosPersona" />
-					<span asp-validation-for="ApellidosPersona" class="text-danger"></span>
+			<div class="row my-2">
+				<div class="col-md-12">
+					<div class="form-group">
+						<label class="fw-bold mb-2">Apellido (s) <strong class="text-danger fw-bold">*</strong></label>
+						<input class="form-control" type="text" asp-for="ApellidosPersona" />
+						<span asp-validation-for="ApellidosPersona" class="text-danger"></span>
+					</div>
 				</div>
 			</div>
-		</div>
-		<div class="row my-2">
-			<div class="col-md-4">
-				<div class="form-group">
-					<label class="fw-bold mb-2">Facultad <strong class="text-danger fw-bold">*</strong></label>
-					<select class="form-select" id="facultadSelect" asp-items="ViewBag.Facultades" asp-for="IdFacultad" required>
-						<option value="" disabled selected>Seleccione una facultad</option>
-					</select>
-					<span asp-validation-for="IdFacultad" class="text-danger"></span>
+			<div class="row my-2">
+				<div class="col-md-4">
+					<div class="form-group">
+						<label class="fw-bold mb-2">Facultad <strong class="text-danger fw-bold">*</strong></label>
+						<select class="form-select" id="facultadSelect" asp-items="ViewBag.Facultades" asp-for="IdFacultad"
+								required>
+							<option value="" disabled selected>Seleccione una facultad</option>
+						</select>
+						<span asp-validation-for="IdFacultad" class="text-danger"></span>
+					</div>
+				</div>
+
+				<div class="col-md-4">
+					<div class="form-group">
+						<label class="fw-bold mb-2">Carrera <strong class="text-danger fw-bold">*</strong></label>
+						<select class="form-select" id="carreraSelect" asp-for="IdCarrera" required>
+							<option value="" disabled selected>Seleccione una carrera</option>
+						</select>
+						<span asp-validation-for="IdCarrera" class="text-danger"></span>
+					</div>
+				</div>
+
+				<div class="col-md-4">
+					<div class="form-group">
+						<label class="fw-bold mb-2">Jornada <strong class="text-danger fw-bold">*</strong></label>
+						<select class="form-select" id="jornadaSelect" asp-for="IdJornada" required>
+							<option disabled selected>Seleccione una jornada</option>
+						</select>
+						<span asp-validation-for="IdJornada" class="text-danger"></span>
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-md-12 text-center text-danger fw-bold">
+					*Campos Obligatorios
+				</div>
+			</div>
+			<div class="row mt-3 justify-conten-center text-center">
+				<div class="col-md-12 ">
+					<button class="botonLogin btn text-center fw-bold fs-5" type="submit"
+							id="btnSubmit">Registrarse</button>
 				</div>
 			</div>
 
-			<div class="col-md-4">
-				<div class="form-group">
-					<label class="fw-bold mb-2">Carrera <strong class="text-danger fw-bold">*</strong></label>
-					<select class="form-select" id="carreraSelect" asp-for="IdCarrera" required>
-						<option value="" disabled selected>Seleccione una carrera</option>
-					</select>
-					<span asp-validation-for="IdCarrera" class="text-danger"></span>
-				</div>
-			</div>
+		</form>
+	</div>
 
-			<div class="col-md-4">
-				<div class="form-group">
-					<label class="fw-bold mb-2">Jornada <strong class="text-danger fw-bold">*</strong></label>
-					<select class="form-select" id="jornadaSelect" asp-for="IdJornada" required>
-						<option disabled selected>Seleccione una jornada</option>
-					</select>
-					<span asp-validation-for="IdJornada" class="text-danger"></span>
-				</div>
-			</div>
-		</div>
-		<div class="row">
-			<div class="col-md-12 text-center text-danger fw-bold">
-				*Campos Obligatorios
-			</div>
-		</div>
-		<div class="row mt-3 justify-conten-center text-center">
-			<div class="col-md-12 ">
-				<button class="botonLogin btn text-center fw-bold fs-5" type="submit" id="btnSubmit">Registrarse</button>
-			</div>
-		</div>
-
-	</form>
-</div>
-
-<script>
-	const getCarrerasUrl = '@Url.Action("GetCarreras", "Access")';
-	const getJornadasUrl = '@Url.Action("GetJornadas", "Access")';
-</script>
+	<script>
+		const getCarrerasUrl = '@Url.Action("GetCarreras", "Access")';
+		const getJornadasUrl = '@Url.Action("GetJornadas", "Access")';
+	</script>

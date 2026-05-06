@@ -10,8 +10,9 @@
 <div class="container py-4">
     <div class="row">
         <div class="col-12">
-            <div class="p-5 rounded shadow text-white" style="background-color: #3d405b;">
-                <div class="d-flex flex-column flex-md-row align-items-center justify-content-center justify-content-md-start gap-3">
+            <div class="p-5 rounded shadow text-white" style="background-color: #3f2a56;">
+                <div
+                    class="d-flex flex-column flex-md-row align-items-center justify-content-center justify-content-md-start gap-3">
                     <a asp-action="Conferencia" class="btn btn-light">
                         <i class="bi bi-arrow-left-circle me-1"></i> Volver
                     </a>
@@ -53,7 +54,8 @@
                 <div class="col-auto d-flex align-items-center">
                     <strong class="me-2">Promedio:</strong>
                     @{
-                        double promedio = Model.comentarios.Any() ? Model.comentarios.Average(c => (double)c.Calificacion) : 0;
+                        double promedio = Model.comentarios.Any() ? Model.comentarios.Average(c => (double)c.Calificacion) :
+                    0;
                         int estrellasCompletas = (int)Math.Floor(promedio);
                         bool tieneMediaEstrella = (promedio - estrellasCompletas) >= 0.5;
                     }
@@ -135,15 +137,15 @@
                      Model.comentarios,
                      page => Url.Action("Comentario", new { page, idConferencia = Model.oConferencia.CodigoExposicion }),
                      new PagedListRenderOptions
-        {
-            LiElementClasses = new[] { "page-item" },
-            PageClasses = new[] { "page-link" },
-            DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
-            DisplayLinkToNextPage = PagedListDisplayMode.Always,
-            DisplayLinkToFirstPage = PagedListDisplayMode.Never,
-            DisplayLinkToLastPage = PagedListDisplayMode.Never,
-            MaximumPageNumbersToDisplay = 5
-        }
+                     {
+                         LiElementClasses = new[] { "page-item" },
+                         PageClasses = new[] { "page-link" },
+                         DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
+                         DisplayLinkToNextPage = PagedListDisplayMode.Always,
+                         DisplayLinkToFirstPage = PagedListDisplayMode.Never,
+                         DisplayLinkToLastPage = PagedListDisplayMode.Never,
+                         MaximumPageNumbersToDisplay = 5
+                     }
                      )
         </div>
     </div>
@@ -168,50 +170,50 @@ else
         const rangos = [1, 2, 3, 4, 5];
 
         const graficoDistribucion = new Chart(ctxDist, {
-            type: 'pie',
-            data: {
-                labels: ["Muy mala","Mala", "Regular","Buena", "Excelente"],
-                datasets: [{
-                    data: rangos.map(r => todasCalificaciones.filter(c => c === r).length),
-                    backgroundColor: ['#36a2eb','#ffcd56','#4bc0c0','#9966ff','#ff9f40']
-                }]
-            },
-            options: {
-                responsive: true,
-                plugins: {
-                    title: { display: true, text: 'Calificación en estrellas', font: { size: 12 } },
-                    legend: {
-                        position: 'bottom',
-                        labels: { font: { size: 10 }, boxWidth: 12, padding: 10, usePointStyle: true },
-                        align: 'center'
-                    }
-                }
-            }
+        type: 'pie',
+        data: {
+        labels: ["Muy mala", "Mala", "Regular", "Buena", "Excelente"],
+        datasets: [{
+        data: rangos.map(r => todasCalificaciones.filter(c => c === r).length),
+        backgroundColor: ['#36a2eb', '#ffcd56', '#4bc0c0', '#9966ff', '#ff9f40']
+        }]
+        },
+        options: {
+        responsive: true,
+        plugins: {
+        title: { display: true, text: 'Calificación en estrellas', font: { size: 12 } },
+        legend: {
+        position: 'bottom',
+        labels: { font: { size: 10 }, boxWidth: 12, padding: 10, usePointStyle: true },
+        align: 'center'
+        }
+        }
+        }
         });
 
         const graficoGusto = new Chart(ctxGusto, {
-            type: 'doughnut',
-            data: {
-                labels: ['Aprobación', 'Desaprobación'],
-                datasets: [{
-                    data: [
-                        todasCalificaciones.filter(c => c >= 3).length,
-                        todasCalificaciones.filter(c => c < 3).length
-                    ],
-                    backgroundColor: ['#28a745', '#dc3545']
-                }]
-            },
-            options: {
-                responsive: true,
-                plugins: {
-                    title: {
-                        display: true,
-                        text: `Porcentaje de aprobación: ${((todasCalificaciones.filter(c => c >= 3).length / todasCalificaciones.length)*100).toFixed(2)}%`,
-                        font: { size: 12 }
-                    },
-                    legend: { position: 'bottom', labels: { font: { size: 10 } } }
-                }
-            }
+        type: 'doughnut',
+        data: {
+        labels: ['Aprobación', 'Desaprobación'],
+        datasets: [{
+        data: [
+        todasCalificaciones.filter(c => c >= 3).length,
+        todasCalificaciones.filter(c => c < 3).length
+        ],
+        backgroundColor: ['#28a745', '#dc3545']
+        }]
+        },
+        options: {
+        responsive: true,
+        plugins: {
+        title: {
+        display: true,
+        text: `Porcentaje de aprobación: ${((todasCalificaciones.filter(c => c >= 3).length / todasCalificaciones.length) * 100).toFixed(2)}%`,
+        font: { size: 12 }
+        },
+        legend: { position: 'bottom', labels: { font: { size: 10 } } }
+        }
+        }
         });
 
     </script>

@@ -9,7 +9,7 @@
 }
 
 @section Scripts {
-<partial name="_ValidationScriptsPartial" />
+    <partial name="_ValidationScriptsPartial" />
 }
 
 @if (TempData["AlertTitle"] != null)
@@ -20,7 +20,7 @@
 <div class="container py-4">
     <div class="row">
         <div class="col-12">
-            <div class="p-5 rounded shadow text-center" style="background-color: #3d405b; color: white;">
+            <div class="p-5 rounded shadow text-center" style="background-color: #3f2a56; color: white;">
                 <h1 class="h3 fw-bold mb-1">Administración de Congresistas</h1>
             </div>
         </div>
@@ -32,222 +32,237 @@
         <div class="row justify-content-center align-items-end">
             <div class="col-sm-12 col-md-6 col-lg-4 text-center">
                 <label class="form-label">Buscar Congresista:</label>
-                <input class="form-control text-center mb-2" type="text" name="busqueda" placeholder="Ingrese nombre..." value="@(ViewBag.Busqueda ?? "")" />
+                <input class="form-control text-center mb-2" type="text" name="busqueda" placeholder="Ingrese nombre..."
+                       value="@(ViewBag.Busqueda ?? "")" />
             </div>
             <div class="col-sm-12 col-md-4 col-lg-3 text-center">
-                <button title="Realizar búsqueda" class="btn btn-info w-100 mb-2" type="submit">Buscar Congresista</button>
+                <button title="Realizar búsqueda" class="btn btn-info w-100 mb-2" type="submit">Buscar
+                    Congresista</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-sm-12 col-md-3 col-lg-3">
+            <a class="btn btn-outline-success w-100" asp-action="Congresista" asp-route-idCongresista="0">Nuevo
+                Congresista</a>
             </div>
         </div>
-    </form>
-</div>
 
-<div class="row justify-content-center">
-    <div class="col-sm-12 col-md-3 col-lg-3">
-        <a class="btn btn-outline-success w-100" asp-action="Congresista" asp-route-idCongresista="0">Nuevo Congresista</a>
-    </div>
-</div>
+        <div class="row justify-content-center mt-3 mb-3">
+            <label class="form-label text-center">Cantidad de congresistas: <strong class="form-label" style="color:red">
+                @Model.oCongresista.TotalItemCount </strong></label>
+            </div>
 
-<div class="row justify-content-center mt-3 mb-3">
-    <label class="form-label text-center">Cantidad de congresistas: <strong class="form-label" style="color:red"> @Model.oCongresista.TotalItemCount </strong></label>
-</div>
+            <div class="container mt-4">
+                <div class="row justify-content-center">
+                    @foreach (var congresista in Model.oCongresista)
+                    {
+                        <div class="col-12 col-md-4 mb-4">
+                            <div class="card shadow-sm h-100 p-2">
+                                <div class="d-flex flex-column align-items-center">
 
-<div class="container mt-4">
-    <div class="row justify-content-center">
-        @foreach (var congresista in Model.oCongresista)
-        {
-            <div class="col-12 col-md-4 mb-4">
-                <div class="card shadow-sm h-100 p-2">
-                    <div class="d-flex flex-column align-items-center">
+                                    <!-- Foto -->
+                                    <div class="mb-2">
+                                        @if (congresista.FotoCongresista != null)
+                                        {
+                                            <img src="data:image/png;base64,@Convert.ToBase64String(congresista.FotoCongresista)"
+                                                 class="img-fluid rounded" style="max-height:150px; width:150px; object-fit:cover;"
+                                                 alt="Foto" />
+                                        }
+                                        else
+                                        {
+                                            <div class="bg-secondary text-white d-flex align-items-center justify-content-center"
+                                                 style="width:150px; height:150px;">
+                                                No Imagen
+                                            </div>
+                                        }
+                                    </div>
 
-                        <!-- Foto -->
-                        <div class="mb-2">
-                            @if (congresista.FotoCongresista != null)
-                            {
-                                <img src="data:image/png;base64,@Convert.ToBase64String(congresista.FotoCongresista)"
-                                class="img-fluid rounded" style="max-height:150px; width:150px; object-fit:cover;" alt="Foto" />
-                            }
-                            else
-                            {
-                                <div class="bg-secondary text-white d-flex align-items-center justify-content-center"
-                                style="width:150px; height:150px;">
-                                    No Imagen
+                                    <!-- Abreviatura y Nombre -->
+                                    <div class="text-center mb-1">
+                                        @if (congresista.CodigoAbreviaturaNavigation != null)
+                                        {
+                                            <strong>
+                                                <span class="me-1">@congresista.CodigoAbreviaturaNavigation.Abreviatura1</span>
+                                            </strong>
+                                        }
+                                        @congresista.NombresCongresista
+                                    </div>
+
+                                    <!-- Profesión -->
+                                    <h6 class="card-subtitle mb-2 text-muted text-center">@congresista.ProfesionConferencista</h6>
+
+                                    <!-- Biografía -->
+                                    <div class="mb-2 p-2 border rounded" style="max-height:120px; overflow-y:auto; width:100%;">
+                                        @congresista.BiografiaCongresista
+                                    </div>
+
+                                    <!-- Estado -->
+                                    <p class="mb-2">
+                                        <strong>Estado:</strong>
+                                        @if (congresista.EstadoCongresista)
+                                        {
+                                            <span class="badge rounded-pill text-bg-success">Activo</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge rounded-pill text-bg-danger">Inactivo</span>
+                                        }
+                                    </p>
+
+                                    <!-- Botones -->
+                                    <div class="d-flex justify-content-center gap-1 flex-wrap">
+                                        <a class="btn btn-warning btn-sm" asp-action="Congresista"
+                                               asp-route-idCongresista="@congresista.CodigoCongresista" title="Editar">
+                                            <i class="bi bi-pencil-square"></i>
+                                        </a>
+
+                                        @if (congresista.EstadoCongresista)
+                                        {
+                                            <form id="ConfirmDes-@congresista.CodigoCongresista" asp-action="CambioEstadoCongresista"
+                                                  asp-route-idCongresista="@congresista.CodigoCongresista" method="post"
+                                                  style="display:inline;">
+                                                @Html.AntiForgeryToken()
+                                                <button class="btn btn-secondary btn-sm" type="submit" title="Desactivar">
+                                                    <i class="bi-check-circle"></i>
+                                                </button>
+                                            </form>
+                                        }
+                                        else
+                                        {
+                                            <form id="ConfirmAct-@congresista.CodigoCongresista" asp-action="CambioEstadoCongresista"
+                                                  asp-route-idCongresista="@congresista.CodigoCongresista" method="post"
+                                                  style="display:inline;">
+                                                @Html.AntiForgeryToken()
+                                                <button class="btn btn-success btn-sm" type="submit" title="Activar">
+                                                    <i class="bi-person-x"></i>
+                                                </button>
+                                            </form>
+                                        }
+
+                                        <form id="ConfirmDelet-@congresista.CodigoCongresista" asp-action="EliminarCongresista"
+                                              asp-route-idCongresista="@congresista.CodigoCongresista" method="post"
+                                              style="display:inline;">
+                                            @Html.AntiForgeryToken()
+                                            <button class="btn btn-danger btn-sm" type="submit" title="Eliminar">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </form>
+                                    </div>
                                 </div>
-                            }
+                            </div>
                         </div>
+                    }
+                </div>
+            </div>
 
-                        <!-- Abreviatura y Nombre -->
-                        <div class="text-center mb-1">
-                            @if (congresista.CodigoAbreviaturaNavigation != null)
-                            {
-                                <strong>
-                                    <span class="me-1">@congresista.CodigoAbreviaturaNavigation.Abreviatura1</span>
-                                </strong>
-                            }
-                            @congresista.NombresCongresista
-                        </div>
 
-                        <!-- Profesión -->
-                        <h6 class="card-subtitle mb-2 text-muted text-center">@congresista.ProfesionConferencista</h6>
 
-                        <!-- Biografía -->
-                        <div class="mb-2 p-2 border rounded" style="max-height:120px; overflow-y:auto; width:100%;">
-                            @congresista.BiografiaCongresista
-                        </div>
+            <div class="d-flex justify-content-center mt-4">
+                @Html.PagedListPager(
+                         Model.oCongresista,
+                         page => Url.Action("Congresista", new { page, busqueda = ViewBag.Busqueda }),
+                         new PagedListRenderOptions
+                         {
+                             LiElementClasses = new[] { "page-item" },
+                             PageClasses = new[] { "page-link" },
+                             DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
+                             DisplayLinkToNextPage = PagedListDisplayMode.Always,
+                             DisplayLinkToFirstPage = PagedListDisplayMode.Never,
+                             DisplayLinkToLastPage = PagedListDisplayMode.Never,
+                             MaximumPageNumbersToDisplay = 5
+                         })
+            </div>
+        </div>
 
-                        <!-- Estado -->
-                        <p class="mb-2">
-                            <strong>Estado:</strong>
-                            @if (congresista.EstadoCongresista)
-                            {
-                                <span class="badge rounded-pill text-bg-success">Activo</span>
-                            }
-                            else
-                            {
-                                <span class="badge rounded-pill text-bg-danger">Inactivo</span>
-                            }
-                        </p>
+        @if (Model.Accion != null)
+        {
+            <div class="modal fade show" style="display:block; background-color: rgba(0,0,0,0.5);">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <form method="post" asp-action="AccionCongresista" enctype="multipart/form-data">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="CodigoCongresista" value="@Model.Accion.CodigoCongresista" />
 
-                        <!-- Botones -->
-                        <div class="d-flex justify-content-center gap-1 flex-wrap">
-                            <a class="btn btn-warning btn-sm" asp-action="Congresista" asp-route-idCongresista="@congresista.CodigoCongresista" title="Editar">
-                                <i class="bi bi-pencil-square"></i>
-                            </a>
+                            <div class="modal-header justify-content-center">
+                                <h5 class="modal-title">@(Model.Accion.CodigoCongresista == 0 ? "Nuevo Congresista" : "Editar Congresista")</h5>
+                                <a href="@Url.Action("Congresista")" class="btn-close"></a>
+                            </div>
 
-                            @if (congresista.EstadoCongresista)
-                            {
-                                <form id="ConfirmDes-@congresista.CodigoCongresista" asp-action="CambioEstadoCongresista" asp-route-idCongresista="@congresista.CodigoCongresista" method="post" style="display:inline;">
-                                    @Html.AntiForgeryToken()
-                                    <button  class="btn btn-secondary btn-sm" type="submit" title="Desactivar">
-                                        <i class="bi-check-circle"></i>
-                                    </button>
-                                </form>
-                            }
-                            else
-                            {
-                                <form id="ConfirmAct-@congresista.CodigoCongresista" asp-action="CambioEstadoCongresista" asp-route-idCongresista="@congresista.CodigoCongresista" method="post" style="display:inline;">
-                                    @Html.AntiForgeryToken()
-                                    <button class="btn btn-success btn-sm" type="submit" title="Activar">
-                                        <i class="bi-person-x"></i>
-                                    </button>
-                                </form>
-                            }
+                            <div class="modal-body">
+                                <div class="row g-3">
 
-                            <form id="ConfirmDelet-@congresista.CodigoCongresista" asp-action="EliminarCongresista" asp-route-idCongresista="@congresista.CodigoCongresista" method="post" style="display:inline;">
-                                @Html.AntiForgeryToken()
-                                <button class="btn btn-danger btn-sm" type="submit" title="Eliminar">
-                                    <i class="bi bi-trash"></i>
-                                </button>
-                            </form>
-                        </div>
+                                    <!-- Abreviatura -->
+                                    <div class="col-12 col-md-6">
+                                        <label class="form-label">Abreviatura</label>
+                                        <select class="form-select" name="CodigoAbreviatura" required>
+                                            <option value="" disabled selected>Seleccione una abreviatura</option>
+                                            @foreach (var ab in ViewBag.Abreviaturas as List<SelectListItem>)
+                                            {
+                                                if (Model.Accion.CodigoAbreviatura.ToString() == ab.Value)
+                                                {
+                                                    <option value="@ab.Value" selected>@ab.Text</option>
+                                                }
+                                                else
+                                                {
+                                                    <option value="@ab.Value">@ab.Text</option>
+                                                }
+                                            }
+                                        </select>
+                                        <span class="text-danger">@Html.ValidationMessage("CodigoAbreviatura")</span>
+                                    </div>
+
+                                    <!-- Nombre -->
+                                    <div class="col-12 col-md-6">
+                                        <label class="form-label">Nombre</label>
+                                        <input class="form-control" type="text" name="NombresCongresista"
+                                               value="@Model.Accion.NombresCongresista" required />
+                                        <span class="text-danger">@Html.ValidationMessage("NombresCongresista")</span>
+                                    </div>
+
+                                    <!-- Profesión -->
+                                    <div class="col-12">
+                                        <label class="form-label">Profesión</label>
+                                        <input class="form-control" type="text" name="ProfesionConferencista"
+                                               value="@Model.Accion.ProfesionConferencista" required />
+                                        <span class="text-danger">@Html.ValidationMessage("ProfesionConferencista")</span>
+                                    </div>
+
+                                    <!-- Biografía -->
+                                    <div class="col-12">
+                                        <label class="form-label">Biografía</label>
+                                        <textarea class="form-control" rows="4"
+                                                  name="BiografiaCongresista">@Model.Accion.BiografiaCongresista</textarea>
+                                        <span class="text-danger">@Html.ValidationMessage("BiografiaCongresista")</span>
+                                    </div>
+
+                                    <!-- Foto -->
+                                    <div class="col-12 col-md-6 text-center">
+                                        <label class="form-label">Foto</label>
+                                        <input class="form-control mb-2" type="file" name="FotoArchivo" />
+                                        @if (Model.Accion.FotoCongresista != null && Model.Accion.FotoCongresista.Length > 0)
+                                        {
+                                            <img src="data:image/png;base64,@Convert.ToBase64String(Model.Accion.FotoCongresista)"
+                                                 style="max-height:150px;" class="img-thumbnail" />
+                                        }
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="modal-footer justify-content-between">
+                                <a class="btn btn-secondary" asp-action="Congresista">Cancelar</a>
+                                <button class="btn btn-success" type="submit">Guardar Cambios</button>
+                            </div>
+                        </form>
                     </div>
                 </div>
             </div>
         }
-    </div>
-</div>
 
-
-
-    <div class="d-flex justify-content-center mt-4">
-        @Html.PagedListPager(
-                 Model.oCongresista,
-                 page => Url.Action("Congresista", new { page, busqueda = ViewBag.Busqueda }),
-                 new PagedListRenderOptions
-        {
-            LiElementClasses = new[] { "page-item" },
-            PageClasses = new[] { "page-link" },
-            DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
-            DisplayLinkToNextPage = PagedListDisplayMode.Always,
-            DisplayLinkToFirstPage = PagedListDisplayMode.Never,
-            DisplayLinkToLastPage = PagedListDisplayMode.Never,
-            MaximumPageNumbersToDisplay = 5
-        })
-    </div>
-</div>
-
-@if (Model.Accion != null)
-{
-    <div class="modal fade show" style="display:block; background-color: rgba(0,0,0,0.5);">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                <form method="post" asp-action="AccionCongresista" enctype="multipart/form-data">
-                    @Html.AntiForgeryToken()
-                    <input type="hidden" name="CodigoCongresista" value="@Model.Accion.CodigoCongresista" />
-
-                    <div class="modal-header justify-content-center">
-                        <h5 class="modal-title">@(Model.Accion.CodigoCongresista == 0 ? "Nuevo Congresista" : "Editar Congresista")</h5>
-                        <a href="@Url.Action("Congresista")" class="btn-close"></a>
-                    </div>
-
-                    <div class="modal-body">
-                        <div class="row g-3">
-
-                            <!-- Abreviatura -->
-                            <div class="col-12 col-md-6">
-                                <label class="form-label">Abreviatura</label>
-                                <select class="form-select" name="CodigoAbreviatura" required>
-                                    <option value="" disabled selected>Seleccione una abreviatura</option>
-                                    @foreach (var ab in ViewBag.Abreviaturas as List<SelectListItem>)
-                                    {
-                                        if (Model.Accion.CodigoAbreviatura.ToString() == ab.Value)
-                                        {
-                                            <option value="@ab.Value" selected>@ab.Text</option>
-                                        }
-                                        else
-                                        {
-                                            <option value="@ab.Value">@ab.Text</option>
-                                        }
-                                    }
-                                </select>
-                                <span class="text-danger">@Html.ValidationMessage("CodigoAbreviatura")</span>
-                            </div>
-
-                            <!-- Nombre -->
-                            <div class="col-12 col-md-6">
-                                <label class="form-label">Nombre</label>
-                                <input class="form-control" type="text" name="NombresCongresista" value="@Model.Accion.NombresCongresista" required />
-                                <span class="text-danger">@Html.ValidationMessage("NombresCongresista")</span>
-                            </div>
-
-                            <!-- Profesión -->
-                            <div class="col-12">
-                                <label class="form-label">Profesión</label>
-                                <input class="form-control" type="text" name="ProfesionConferencista" value="@Model.Accion.ProfesionConferencista" required />
-                                <span class="text-danger">@Html.ValidationMessage("ProfesionConferencista")</span>
-                            </div>
-
-                            <!-- Biografía -->
-                            <div class="col-12">
-                                <label class="form-label">Biografía</label>
-                                <textarea class="form-control" rows="4" name="BiografiaCongresista">@Model.Accion.BiografiaCongresista</textarea>
-                                <span class="text-danger">@Html.ValidationMessage("BiografiaCongresista")</span>
-                            </div>
-
-                            <!-- Foto -->
-                            <div class="col-12 col-md-6 text-center">
-                                <label class="form-label">Foto</label>
-                                <input class="form-control mb-2" type="file" name="FotoArchivo" />
-                                @if (Model.Accion.FotoCongresista != null && Model.Accion.FotoCongresista.Length > 0)
-                                {
-                                    <img src="data:image/png;base64,@Convert.ToBase64String(Model.Accion.FotoCongresista)"
-                                         style="max-height:150px;" class="img-thumbnail" />
-                                }
-                            </div>
-
-                        </div>
-                    </div>
-
-                    <div class="modal-footer justify-content-between">
-                        <a class="btn btn-secondary" asp-action="Congresista">Cancelar</a>
-                        <button class="btn btn-success" type="submit">Guardar Cambios</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-}
-
-<script src="~/js/DesactivarRegistro.js"></script>
-<script src="~/js/ConfirmDelete.js"></script>
-<script src="~/js/RestablecerPassword.js"></script>
-<script src="~/js/ActivarRegistro.js"></script>
+        <script src="~/js/DesactivarRegistro.js"></script>
+        <script src="~/js/ConfirmDelete.js"></script>
+        <script src="~/js/RestablecerPassword.js"></script>
+        <script src="~/js/ActivarRegistro.js"></script>
