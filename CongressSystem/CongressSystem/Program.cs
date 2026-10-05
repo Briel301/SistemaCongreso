@@ -55,6 +55,49 @@ using (var scope = app.Services.CreateScope())
         {
             context.Database.Migrate();
         }
+
+        if (!context.Rols.Any())
+        {
+            context.Rols.Add(new Rol { NombreRol = "Administrador" });
+            context.Rols.Add(new Rol { NombreRol = "Catedrático" });
+            context.Rols.Add(new Rol { NombreRol = "Staff" });
+            context.Rols.Add(new Rol { NombreRol = "Alumno" });
+            context.SaveChanges();
+        }
+
+        // Solo crear credenciales dummy si estamos en entorno de Desarrollo local
+        if (app.Environment.IsDevelopment())
+        {
+            if (!context.Tickets.Any(t => t.Ticket1 == "ADMIN-TICKET"))
+            {
+                context.Tickets.Add(new Ticket
+                {
+                    Ticket1 = "ADMIN-TICKET",
+                    EstadoTicket = true,
+                    FechaRegistro = DateTime.Now
+                });
+                context.SaveChanges();
+            }
+
+            var adminTicket = context.Tickets.FirstOrDefault(t => t.Ticket1 == "ADMIN-TICKET");
+
+            if (!context.Personas.Any(p => p.UsuarioPersona == "admin"))
+            {
+                context.Personas.Add(new Persona
+                {
+                    NombresPersona = "Admin",
+                    ApellidosPersona = "Local",
+                    CorreoPersona = "admin@local.com",
+                    UsuarioPersona = "admin",
+                    PasswordPersona = CongressSystem.Utils.PasswordUtil.ConvertSHA3_512("admin"),
+                    IdRol = 1, // Administrador
+                    EstadoPersona = true,
+                    CodigoTicket = adminTicket.CodigoTicket
+                });
+                context.SaveChanges();
+            }
+        }
+        // --------------------------------
     }
     catch (Exception ex)
     {
