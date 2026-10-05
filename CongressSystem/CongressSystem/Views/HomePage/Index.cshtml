@@ -1,4 +1,4 @@
-﻿@model CongressSystem.ViewModels.HomePageVM
+@model CongressSystem.ViewModels.HomePageVM
 
 @using CongressSystem.Models
 @inject CongressSystemContext _context
@@ -109,17 +109,24 @@
             }
         </div>
         <div class="row text-center mt-5 fs-4 fw-normal">
-
-            @foreach (var parrafo in Model.Congreso.SubtituloCongreso.Split(new[] { "\r\n", "\r", "\n" },
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    StringSplitOptions.None))
+            @if (Model.Congreso != null && !string.IsNullOrEmpty(Model.Congreso.SubtituloCongreso))
             {
-                <p>@parrafo</p>
+                @foreach (var parrafo in Model.Congreso.SubtituloCongreso.Split(new[] { "\r\n", "\r", "\n" }, StringSplitOptions.None))
+                {
+                    <p>@parrafo</p>
+                }
+            }
+            else
+            {
+                <p>Próximamente más información.</p>
             }
         </div>
     </div>
 </div>
 
 <!--Fecha y Lugar-->
+@if (Model.Congreso != null)
+{
 <div class="container-fluid ">
     <div class="row">
         <div class="col-md-6 ladoIzquierdo p-4">
@@ -200,16 +207,18 @@
                 </h2>
             </div>
             <div class="row">
-                @foreach (var parrafo in Model.Congreso.DescripcionCongreso.Split(new[] { "\r\n", "\r", "\n" },
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                StringSplitOptions.None))
+                @if (!string.IsNullOrEmpty(Model.Congreso.DescripcionCongreso))
                 {
-                    <p class="fs-5" style="text-align:justify;">@parrafo</p>
+                    @foreach (var parrafo in Model.Congreso.DescripcionCongreso.Split(new[] { "\r\n", "\r", "\n" }, StringSplitOptions.None))
+                    {
+                        <p class="fs-5" style="text-align:justify;">@parrafo</p>
+                    }
                 }
-
             </div>
         </div>
     </div>
 </div>
+}
 
 <!--Division para cambiar de seccion-->
 
