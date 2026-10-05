@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: congress-system
+    env: docker
+    region: oregon # Puedes cambiar a ohio, frankfurt, singapore según prefieras
+    plan: free # Puedes cambiar a standard, pro, etc.
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: ConnectionStrings__cadenaSQL
+        sync: false # Debes configurar este valor manualmente en el panel de Render
