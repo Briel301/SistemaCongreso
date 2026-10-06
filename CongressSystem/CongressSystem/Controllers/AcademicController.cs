@@ -404,7 +404,7 @@ namespace CongressSystem.Controllers
             };
 
             var facultadesActivas = _DBContext.Facultads.Where(f => f.EstadoFacultad).ToList();
-            ViewBag.Facultades = new SelectList(facultadesActivas, "IdFacultad", "NombreFacultad");
+            ViewBag.Facultades = new SelectList(facultadesActivas, "IdFacultad", "NombreFacultad", eCarrera?.IdFacultad);
 
             return View(model);
         }
@@ -432,7 +432,7 @@ namespace CongressSystem.Controllers
                 };
                 
                 var facultadesActivas = _DBContext.Facultads.Where(f => f.EstadoFacultad).ToList();
-                ViewBag.Facultades = new SelectList(facultadesActivas, "IdFacultad", "NombreFacultad");
+                ViewBag.Facultades = new SelectList(facultadesActivas, "IdFacultad", "NombreFacultad", model.IdFacultad);
 
                 return View("Carrera", vm);
             }

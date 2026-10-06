@@ -209,14 +209,14 @@
                     <div class="modal-body justify-content-center">
                         <div class="mb-3">
                             <label class="form-label">Facultad:</label>
-                            <select class="form-select text-center" name="IdFacultad" asp-items="ViewBag.Facultades">
+                            <select class="form-select text-center" name="IdFacultad" required asp-items="ViewBag.Facultades">
                                 <option value="" disabled selected>Seleccione una facultad...</option>
                             </select>
                             <span class="text-danger">@Html.ValidationMessage("IdFacultad")</span>
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Nombre carrera:</label>
-                            <input class="text-center form-control" type="text" name="NombreCarrera"
+                            <input class="text-center form-control" type="text" name="NombreCarrera" required
                                    value="@Model.Accion.NombreCarrera" />
                             <span class="text-danger">@Html.ValidationMessage("NombreCarrera")</span>
                         </div>

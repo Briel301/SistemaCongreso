@@ -63,13 +63,13 @@ namespace CongressSystem.Controllers
             };
 
             var carrerasActivas = _DBContext.Carreras.Where(c => c.EstadoCarrera).ToList();
-            ViewBag.CarrerasList = new SelectList(carrerasActivas, "IdCarrera", "NombreCarrera");
+            ViewBag.CarrerasList = new SelectList(carrerasActivas, "IdCarrera", "NombreCarrera", ePensum?.IdCarrera);
             
             var jornadasActivas = _DBContext.Jornada.Where(j => j.EstadoJornada).ToList();
-            ViewBag.JornadasList = new SelectList(jornadasActivas, "IdJornada", "NombreJornada");
+            ViewBag.JornadasList = new SelectList(jornadasActivas, "IdJornada", "NombreJornada", ePensum?.IdJornada);
             
             var semestresActivos = _DBContext.Semestres.Where(s => s.EstadoSemestre).ToList();
-            ViewBag.SemestresList = new SelectList(semestresActivos, "IdSemestre", "NombreSemestre");
+            ViewBag.SemestresList = new SelectList(semestresActivos, "IdSemestre", "NombreSemestre", ePensum?.IdSemestre);
 
             // For the custom modal
             ViewBag.Carreras = carrerasActivas;

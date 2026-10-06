@@ -281,21 +281,21 @@
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Carrera:</label>
-                            <select class="form-select text-center" name="IdCarrera" asp-items="ViewBag.CarrerasList">
+                            <select class="form-select text-center" name="IdCarrera" required asp-items="ViewBag.CarrerasList">
                                 <option value="" disabled selected>Seleccione una carrera...</option>
                             </select>
                             <span class="text-danger">@Html.ValidationMessage("IdCarrera")</span>
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Semestre:</label>
-                            <select class="form-select text-center" name="IdSemestre" asp-items="ViewBag.SemestresList">
+                            <select class="form-select text-center" name="IdSemestre" required asp-items="ViewBag.SemestresList">
                                 <option value="" disabled selected>Seleccione un semestre...</option>
                             </select>
                             <span class="text-danger">@Html.ValidationMessage("IdSemestre")</span>
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Jornada:</label>
-                            <select class="form-select text-center" name="IdJornada" asp-items="ViewBag.JornadasList">
+                            <select class="form-select text-center" name="IdJornada" required asp-items="ViewBag.JornadasList">
                                 <option value="" disabled selected>Seleccione una jornada...</option>
                             </select>
                             <span class="text-danger">@Html.ValidationMessage("IdJornada")</span>
