@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 
@@ -184,7 +184,7 @@ public partial class CongressSystemContext : DbContext
         {
             entity.HasKey(e => e.IdCongreso).HasName("PK__Congreso__E55C334DCFB1C568");
 
-            entity.ToTable("Congreso");
+            entity.ToTable("Congreso", tb => tb.HasTrigger("UpdateTicket"));
 
             entity.Property(e => e.IdCongreso).HasColumnName("id_congreso");
             entity.Property(e => e.DescripcionCongreso)
@@ -291,7 +291,7 @@ public partial class CongressSystemContext : DbContext
         {
             entity.HasKey(e => e.CodigoExpoCarrera).HasName("PK__Exposici__71AAF154994FF7B6");
 
-            entity.ToTable("ExposicionCarrera");
+            entity.ToTable("ExposicionCarrera", tb => tb.HasTrigger("Nueva_Exposicion"));
 
             entity.Property(e => e.CodigoExpoCarrera).HasColumnName("codigo_expo_carrera");
             entity.Property(e => e.CodigoExposicion).HasColumnName("codigo_exposicion");
