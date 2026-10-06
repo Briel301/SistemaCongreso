@@ -6,23 +6,6 @@ using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Cargar .env manualmente
-var envFilePath = Path.Combine(Directory.GetCurrentDirectory(), ".env");
-if (File.Exists(envFilePath))
-{
-    foreach (var line in File.ReadAllLines(envFilePath))
-    {
-        var parts = line.Split('=', 2, StringSplitOptions.RemoveEmptyEntries);
-        if (parts.Length == 2)
-        {
-            var key = parts[0].Trim();
-            var val = parts[1].Trim().Trim('"');
-            Environment.SetEnvironmentVariable(key, val);
-        }
-    }
-}
-builder.Configuration.AddEnvironmentVariables();
-
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
