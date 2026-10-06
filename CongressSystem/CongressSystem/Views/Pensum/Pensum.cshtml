@@ -1,10 +1,21 @@
-﻿@using X.PagedList
+@using X.PagedList
 @using X.PagedList.Mvc.Core
-@model IPagedList<CongressSystem.Models.Pensum>
+@using CongressSystem.ViewModels
+@model PensumVM.listaVM
 
 @{
     ViewData["Title"] = "Pensum";
     Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/OrdenTabla.js"></script>
+}
+
+@if (TempData["AlertTitle"] != null)
+{
+    @await Html.PartialAsync("_SweetAlert")
 }
 
 <div class="container py-4">
@@ -31,7 +42,7 @@
 <div class="row justify-content-center mt-3 mb-3">
     <label class="form-label text-center">
         Cantidad de pensums:
-        <strong class="form-label" style="color:red"> @Model.TotalItemCount</strong>
+        <strong class="form-label" style="color:red"> @Model.oPensum.TotalItemCount</strong>
     </label>
 </div>
 
@@ -41,7 +52,7 @@
     <div class="row justify-content-center mt-3 mb-3">
         <div class="col">
             Haz click en este icono para editar el pensum
-            <button disabled class="btn btn-sm btn-warning" type="submit">
+            <button disabled class="btn btn-sm btn-warning" type="button">
                 <i class="bi bi-pencil-square"></i>
             </button>
         </div>
@@ -50,7 +61,7 @@
     <div class="row justify-content-center mt-3 mb-3">
         <div class="col">
             Haz click en este icono para desactivar el pensum
-            <button disabled class="btn btn-sm btn-secondary" type="submit">
+            <button disabled class="btn btn-sm btn-secondary" type="button">
                 <i class="bi bi-watch"></i>
             </button>
         </div>
@@ -59,7 +70,7 @@
     <div class="row justify-content-center mt-3 mb-3">
         <div class="col">
             Haz click en este icono para activar el pensum
-            <button disabled class="btn btn-sm btn-success" type="submit">
+            <button disabled class="btn btn-sm btn-success" type="button">
                 <i class="bi bi-watch"></i>
             </button>
         </div>
@@ -70,7 +81,7 @@
         <div class="row justify-content-center mt-3 mb-3">
             <div class="col">
                 Haz click en este icono para eliminar permanentemente el pensum
-                <button disabled class="btn btn-sm btn-danger" type="submit">
+                <button disabled class="btn btn-sm btn-danger" type="button">
                     <i class="bi bi-trash"></i>
                 </button>
             </div>
@@ -79,7 +90,7 @@
 
     <!-- Tabla de Pensums -->
     <div class="table-responsive">
-        <table class="table table-hover table-striped table-bordered text-center">
+        <table class="table table-hover table-striped table-bordered text-center" id="OrdenTabla">
             <thead>
                 <tr>
                     <th>ID</th>
@@ -94,7 +105,7 @@
                 </tr>
             </thead>
             <tbody>
-                @foreach (var pensum in Model)
+                @foreach (var pensum in Model.oPensum)
                 {
                     <tr>
                         <td>@pensum.IdPensum</td>
@@ -118,23 +129,44 @@
 
                         <td>
                             <div class="btn-group btn-group-sm">
-                                <button class="btn btn-sm btn-warning me-1" title="Editar Pensum">
+                                <a title="Editar Pensum" class="btn btn-sm btn-warning me-1" asp-action="Pensum"
+                                   asp-route-idPensum="@pensum.IdPensum">
                                     <i class="bi bi-pencil-square"></i>
-                                </button>
+                                </a>
 
-                                <button class="btn btn-sm btn-secondary me-1" title="Desactivar Pensum">
-                                    <i class="bi bi-watch"></i>
-                                </button>
-
-                                <button class="btn btn-sm btn-success me-1" title="Activar Pensum">
-                                    <i class="bi bi-watch"></i>
-                                </button>
+                                @if (pensum.EstadoPensum)
+                                {
+                                    <form asp-controller="Pensum" asp-action="CambioEstadoPensum"
+                                          asp-route-idPensum="@pensum.IdPensum" id="ConfirmDes-@pensum.IdPensum" method="post"
+                                          style="display:inline;">
+                                        @Html.AntiForgeryToken()
+                                        <button title="Desactivar Pensum" class="btn btn-sm btn-secondary me-1" type="submit">
+                                            <i class="bi bi-watch"></i>
+                                        </button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <form asp-controller="Pensum" asp-action="CambioEstadoPensum"
+                                          asp-route-idPensum="@pensum.IdPensum" id="ConfirmAct-@pensum.IdPensum" method="post"
+                                          style="display:inline;">
+                                        @Html.AntiForgeryToken()
+                                        <button title="Activar Pensum" class="btn btn-sm btn-success me-1" type="submit">
+                                            <i class="bi bi-watch"></i>
+                                        </button>
+                                    </form>
+                                }
 
                                 @if (User.IsInRole("1"))
                                 {
-                                    <button class="btn btn-sm btn-danger me-1" title="Eliminar Pensum">
-                                        <i class="bi bi-trash"></i>
-                                    </button>
+                                    <form asp-controller="Pensum" asp-action="EliminarPensum"
+                                          asp-route-idPensum="@pensum.IdPensum" id="ConfirmDelet-@pensum.IdPensum" method="post"
+                                          style="display:inline;">
+                                        @Html.AntiForgeryToken()
+                                        <button title="Eliminar Pensum" class="btn btn-sm btn-danger me-1" type="submit">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
                                 }
                             </div>
                         </td>
@@ -147,7 +179,7 @@
     <!-- Paginación -->
     <div class="d-flex justify-content-center">
         @Html.PagedListPager(
-                 Model,
+                 Model.oPensum,
                  page => Url.Action("Pensum", new { page }),
                  new PagedListRenderOptions
                  {
@@ -161,7 +193,7 @@
                  })
     </div>
 
-    <!-- Modal -->
+    <!-- Modal Nuevo Registro Completo (Custom Existente) -->
     <div class="modal fade" id="modalConfiguracion" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
@@ -223,3 +255,63 @@
         </div>
     </div>
 </div>
+
+<!-- MODAL EDICIÓN PENSUM -->
+@if (Model.Accion != null)
+{
+    <div class="modal fade show" style="display:block; background-color: rgba(0,0,0,0.5);">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form method="post" asp-action="AccionPensum">
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden" name="IdPensum" value="@Model.Accion.IdPensum" />
+
+                    <div class="modal-header justify-content-center">
+                        <h5 class="modal-title">Editar Pensum</h5>
+                        <a href="@Url.Action("Pensum")" class="btn-close"></a>
+                    </div>
+
+                    <div class="modal-body justify-content-center">
+                        <div class="mb-3">
+                            <label class="form-label">Nombre Opcional:</label>
+                            <input class="text-center form-control" type="text" name="NombrePensum"
+                                   value="@Model.Accion.NombrePensum" />
+                            <span class="text-danger">@Html.ValidationMessage("NombrePensum")</span>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Carrera:</label>
+                            <select class="form-select text-center" name="IdCarrera" asp-items="ViewBag.CarrerasList">
+                                <option value="" disabled selected>Seleccione una carrera...</option>
+                            </select>
+                            <span class="text-danger">@Html.ValidationMessage("IdCarrera")</span>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Semestre:</label>
+                            <select class="form-select text-center" name="IdSemestre" asp-items="ViewBag.SemestresList">
+                                <option value="" disabled selected>Seleccione un semestre...</option>
+                            </select>
+                            <span class="text-danger">@Html.ValidationMessage("IdSemestre")</span>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Jornada:</label>
+                            <select class="form-select text-center" name="IdJornada" asp-items="ViewBag.JornadasList">
+                                <option value="" disabled selected>Seleccione una jornada...</option>
+                            </select>
+                            <span class="text-danger">@Html.ValidationMessage("IdJornada")</span>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <a class="btn btn-secondary" asp-action="Pensum">Cancelar</a>
+                        <button class="btn btn-success" type="submit">Guardar Cambios</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+}
+
+<script src="~/js/DesactivarRegistro.js"></script>
+<script src="~/js/ConfirmDelete.js"></script>
+<script src="~/js/ActivarRegistro.js"></script>
