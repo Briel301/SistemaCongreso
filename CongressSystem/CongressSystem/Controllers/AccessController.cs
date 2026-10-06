@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 
 using CongressSystem.Models;
 using CongressSystem.Utils;
@@ -216,8 +216,50 @@ namespace CongressSystem.Controllers
 
                     HttpContext.Session.Remove("TicketIngresado");
 
+                    // Determinar facultad (Ciencias Económicas vs Ingeniería)
+                    int? facultadId = model.IdFacultad;
+                    if (!facultadId.HasValue && model.IdCarrera.HasValue)
+                    {
+                        facultadId = await _DBContext.Carreras
+                            .Where(c => c.IdCarrera == model.IdCarrera.Value)
+                            .Select(c => (int?)c.IdFacultad)
+                            .FirstOrDefaultAsync();
+                    }
+
+                    string templateFileName = "Credentials_Template.html";
+                    string emailSubject = "Credenciales de acceso";
+                    Dictionary<string, string>? linkedResources = null;
+                    string imagesDir = Path.Combine(_env.WebRootPath, "EmailTemplates", "images");
+
+                    if (facultadId == 2) // Ciencias Económicas
+                    {
+                        templateFileName = "Credentials_Template_Economicas.html";
+                        emailSubject = "Credenciales de acceso - Ciencias Económicas";
+                        linkedResources = new Dictionary<string, string>
+                        {
+                            { "header_img", Path.Combine(imagesDir, "economicas_header.png") },
+                            { "footer_img", Path.Combine(imagesDir, "economicas_footer.png") }
+                        };
+                    }
+                    else if (facultadId == 1) // Ingeniería
+                    {
+                        templateFileName = "Credentials_Template_Ingenieria.html";
+                        emailSubject = "Credenciales de acceso - Ingeniería";
+                        linkedResources = new Dictionary<string, string>
+                        {
+                            { "header_img", Path.Combine(imagesDir, "ingenieria_header.png") },
+                            { "footer_img", Path.Combine(imagesDir, "ingenieria_footer.png") }
+                        };
+                    }
+
                     // Ruta segura en wwwroot
-                    string path = Path.Combine(_env.WebRootPath, "EmailTemplates", "Credentials_Template.html");
+                    string path = Path.Combine(_env.WebRootPath, "EmailTemplates", templateFileName);
+
+                    if (!System.IO.File.Exists(path))
+                    {
+                        path = Path.Combine(_env.WebRootPath, "EmailTemplates", "Credentials_Template.html");
+                        linkedResources = null;
+                    }
 
                     if (!System.IO.File.Exists(path))
                     {
@@ -235,8 +277,9 @@ namespace CongressSystem.Controllers
                     var emailDTO = new EmailDTO
                     {
                         To = persona.CorreoPersona,
-                        Subject = "Credenciales de acceso",
-                        Body = htmlBody
+                        Subject = emailSubject,
+                        Body = htmlBody,
+                        LinkedResources = linkedResources
                     };
 
                     bool emailSent = _emailService.Enviar(emailDTO);

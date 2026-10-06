@@ -1,4 +1,4 @@
-﻿using CongressSystem.Models;
+using CongressSystem.Models;
 
 namespace CongressSystem.ViewModels
 {
@@ -9,6 +9,11 @@ namespace CongressSystem.ViewModels
         public List<Exposicion> Congresistas { get; set; }
         public List<ExposicionCarrera> ExposicionCarreras { get; set; }
         public List<ExposicionCarrera> Exposiciones { get; set; }
+
+        public int TotalConferencias { get; set; }
+        public int TotalConferencistas { get; set; }
+        public int TotalDias { get; set; }
+        public int TotalCarreras { get; set; }
 
     }
 }

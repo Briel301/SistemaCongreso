@@ -206,7 +206,7 @@ public partial class CongressSystemContext : DbContext
                 .HasColumnType("image")
                 .HasColumnName("logo_congreso");
             entity.Property(e => e.LugarCongreso)
-                .HasMaxLength(50)
+                .HasMaxLength(80)
                 .HasColumnName("lugar_congreso");
             entity.Property(e => e.SubtituloCongreso)
                 .HasColumnType("text")
@@ -270,10 +270,10 @@ public partial class CongressSystemContext : DbContext
                 .HasColumnName("fecha_exposicion");
             entity.Property(e => e.IdCongreso).HasColumnName("id_congreso");
             entity.Property(e => e.NombreExposicion)
-                .HasMaxLength(50)
+                .HasMaxLength(150)
                 .HasColumnName("nombre_exposicion");
             entity.Property(e => e.SalaExposicion)
-                .HasMaxLength(30)
+                .HasMaxLength(100)
                 .HasColumnName("sala_exposicion");
 
             entity.HasOne(d => d.CodigoCongresistaNavigation).WithMany(p => p.Exposicions)
@@ -291,7 +291,12 @@ public partial class CongressSystemContext : DbContext
         {
             entity.HasKey(e => e.CodigoExpoCarrera).HasName("PK__Exposici__71AAF154994FF7B6");
 
-            entity.ToTable("ExposicionCarrera", tb => tb.HasTrigger("Nueva_Exposicion"));
+            entity.ToTable("ExposicionCarrera", tb => 
+            {
+                tb.HasTrigger("Nueva_Exposicion");
+                // Cambios de logica de Alan, quitar comentario si la logica se rompe
+                // tb.UseSqlOutputClause(false);
+            });
 
             entity.Property(e => e.CodigoExpoCarrera).HasColumnName("codigo_expo_carrera");
             entity.Property(e => e.CodigoExposicion).HasColumnName("codigo_exposicion");
@@ -457,7 +462,7 @@ public partial class CongressSystemContext : DbContext
                 .HasColumnName("fecha_registro");
             entity.Property(e => e.IdCongreso).HasColumnName("id_congreso");
             entity.Property(e => e.Ticket1)
-                .HasMaxLength(15)
+                .HasMaxLength(30)
                 .HasColumnName("ticket");
 
             entity.HasOne(d => d.IdCongresoNavigation).WithMany(p => p.Tickets)

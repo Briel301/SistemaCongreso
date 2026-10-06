@@ -1,4 +1,4 @@
-﻿using CongressSystem.Models;
+using CongressSystem.Models;
 using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 using System.ComponentModel.DataAnnotations;
 using X.PagedList;

@@ -80,23 +80,23 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
             </div>
             <div class="modal-body">
-                <img src="~/imagenes/ticket_ejemplo_Modulor.png" alt="Ejemplo ticket" width="100%">
-                    Tu número de ticket se encuentra ariiba del logo de tu ticket, así como lo muestra la imágen.
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
-                </div>
+                <img src="~/imagenes/instrucciones.png" alt="Ejemplo ticket" width="100%">
+                Tu número de ticket se encuentra en el papel que se te entregó cuando pagaste tu entrada.
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
             </div>
         </div>
     </div>
+</div>
 
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            const btn = document.getElementById("btnAccion");
-            if (btn) {
-                btn.removeAttribute("disabled");
-            }
-        });
-    </script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const btn = document.getElementById("btnAccion");
+        if (btn) {
+            btn.removeAttribute("disabled");
+        }
+    });
+</script>
 
-    <script src="~/js/ValidationTicket.js"></script>
+<script src="~/js/ValidationTicket.js"></script>

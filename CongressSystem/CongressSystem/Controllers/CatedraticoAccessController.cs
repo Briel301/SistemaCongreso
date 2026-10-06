@@ -1,4 +1,4 @@
-﻿using CongressSystem.Models;
+using CongressSystem.Models;
 using CongressSystem.Services;
 using CongressSystem.Utils;
 using CongressSystem.ViewModels;
@@ -111,8 +111,22 @@ namespace CongressSystem.Controllers
 
                 HttpContext.Session.Remove("TicketIngresado");
 
-                // Ruta segura en wwwroot
-                string path = Path.Combine(_env.WebRootPath, "EmailTemplates", "Credentials_Template.html");
+                // Ruta de plantilla e imágenes para Catedráticos
+                string imagesDir = Path.Combine(_env.WebRootPath, "EmailTemplates", "images");
+                string templateFileName = "Credentials_Template_Catedraticos.html";
+                var linkedResources = new Dictionary<string, string>
+                {
+                    { "header_img", Path.Combine(imagesDir, "profesores_header.png") },
+                    { "footer_img", Path.Combine(imagesDir, "profesores_footer.png") }
+                };
+
+                string path = Path.Combine(_env.WebRootPath, "EmailTemplates", templateFileName);
+
+                if (!System.IO.File.Exists(path))
+                {
+                    path = Path.Combine(_env.WebRootPath, "EmailTemplates", "Credentials_Template.html");
+                    linkedResources = null;
+                }
 
                 if (!System.IO.File.Exists(path))
                 {
@@ -127,12 +141,12 @@ namespace CongressSystem.Controllers
                     persona.UsuarioPersona,
                     password);
 
-
                 var emailDTO = new EmailDTO
                 {
                     To = persona.CorreoPersona,
-                    Subject = "Credenciales de acceso",
-                    Body = htmlBody
+                    Subject = "Credenciales de acceso - Catedrático",
+                    Body = htmlBody,
+                    LinkedResources = linkedResources
                 };
 
                 bool emailSent = _emailService.Enviar(emailDTO);

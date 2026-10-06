@@ -1,4 +1,4 @@
-﻿* {
+* {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -104,9 +104,13 @@ header {
   transform: scale(1.2);
 }
 
+:root {
+  --sidebar-width: 20rem;
+}
+
 /* Sidebar (Estado para Desktop) */
 .sidebar {
-  width: 16.5rem;
+  width: var(--sidebar-width);
   height: calc(100dvh - 53px);
   position: fixed;
   top: 53px;
@@ -119,6 +123,25 @@ header {
   box-shadow: 4px 0 6px rgba(0, 0, 0, 0.2);
   overflow-x: hidden;
   z-index: 1000;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+}
+
+.sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
 }
 
 .sidebar.collapsed {
@@ -131,7 +154,7 @@ header {
 }
 
 .sidebar a {
-  width: 100%;
+  width: calc(100% - 1rem);
   display: flex;
   align-items: center;
   gap: 1.2rem;
@@ -144,7 +167,13 @@ header {
   color: white !important;
   font-size: 1.12rem;
   font-weight: normal;
-  transition: all 0.1s ease;
+  transition: background-color 0.1s ease, color 0.1s ease;
+}
+
+.sidebar a span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .sidebar a:hover {
@@ -160,6 +189,7 @@ header {
   padding-left: 0;
   padding-right: 0;
   margin: 0;
+  width: 100%;
   gap: 0;
 }
 
@@ -177,7 +207,7 @@ header {
 
 /* Contenedor de contenido (Desktop) */
 .content-container {
-  padding-left: 18rem;
+  padding-left: calc(var(--sidebar-width) + 1.5rem);
   height: calc(100dvh - 53px);
   overflow: hidden;
   transition: padding-left 0.3s ease;
@@ -230,6 +260,7 @@ header {
 @media (max-width: 768px) {
   /* El sidebar por defecto está oculto fuera de la pantalla */
   .sidebar {
+    width: min(var(--sidebar-width, 19.5rem), 85vw);
     transform: translateX(-100%);
     box-shadow: 2px 0 10px rgba(0, 0, 0, 0.3);
     /* La transición en móvil solo afecta el transform */
