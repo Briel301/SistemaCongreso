@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Configuration;
 using MailKit.Net.Smtp;
 using MailKit.Security;
 using MimeKit;
@@ -33,7 +33,24 @@ namespace CongressSystem.Services
                 email.From.Add(new MailboxAddress(senderName, senderEmail));
                 email.To.Add(MailboxAddress.Parse(correo.To));
                 email.Subject = correo.Subject;
-                email.Body = new TextPart(TextFormat.Html) { Text = correo.Body };
+
+                if (correo.LinkedResources != null && correo.LinkedResources.Count > 0)
+                {
+                    var builder = new BodyBuilder { HtmlBody = correo.Body };
+                    foreach (var resource in correo.LinkedResources)
+                    {
+                        if (System.IO.File.Exists(resource.Value))
+                        {
+                            var linked = builder.LinkedResources.Add(resource.Value);
+                            linked.ContentId = resource.Key;
+                        }
+                    }
+                    email.Body = builder.ToMessageBody();
+                }
+                else
+                {
+                    email.Body = new TextPart(TextFormat.Html) { Text = correo.Body };
+                }
 
                 using var smtp = new SmtpClient();
                 smtp.Connect(server, port, SecureSocketOptions.StartTls);

@@ -8,6 +8,9 @@
 
   <ItemGroup>
     <None Include="wwwroot\EmailTemplates\Credentials_Template.html" />
+    <None Include="wwwroot\EmailTemplates\Credentials_Template_Economicas.html" />
+    <None Include="wwwroot\EmailTemplates\Credentials_Template_Ingenieria.html" />
+    <None Include="wwwroot\EmailTemplates\Credentials_Template_Catedraticos.html" />
     <None Include="wwwroot\EmailTemplates\PasswordReset_Template.html" />
   </ItemGroup>
 

@@ -1,4 +1,4 @@
-﻿@model CongressSystem.ViewModels.HomePageVM
+@model CongressSystem.ViewModels.HomePageVM
 
 @using CongressSystem.Models
 @inject CongressSystemContext _context
@@ -94,7 +94,7 @@
 
     <!-- Texto central -->
     <div class="container-fluid p-4 text-center z-1 d-flex flex-column align-items-center justify-content-center h-100">
-        <div class="row text-center fs-4 mb-3 fw-normal">
+        <div class="row text-center fs-3 fw-normal">
             Un espacio para aprender
         </div>
         <div class="row text-center fs-1 fw-bold">
@@ -108,7 +108,7 @@
                      alt="Logo Congreso">
             }
         </div>
-        <div class="row text-center mt-5 fs-4 fw-normal">
+        <div class="row text-center mt-3 fs-4 fw-normal">
 
             @foreach (var parrafo in Model.Congreso.SubtituloCongreso.Split(new[] { "\r\n", "\r", "\n" },
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     StringSplitOptions.None))
@@ -133,7 +133,7 @@
                 </div>
                 <div class="col-md-6 text-white text-center">
                     <div class="row">
-                        <h3 class="text-center fs-3">
+                        <h3 class="text-center fs-4">
                             Cuando
                         </h3>
                     </div>
@@ -156,14 +156,37 @@
             <div class="row justify-content-md-start justify-content-center text-center align-items-center">
                 <div class="col-md-6 text-white text-center">
                     <div class="row">
-                        <h3 class="text-center fs-3">
+                        <h3 class="text-center fs-4">
                             Donde
                         </h3>
                     </div>
                     <div class="row fs-2 fw-bold">
-                        <h2>
-                            @Model.Congreso.LugarCongreso
-                        </h2>
+                        @if (!string.IsNullOrEmpty(Model?.Congreso?.LugarCongreso))
+                        {
+                            var textoLugar = Model.Congreso.LugarCongreso;
+                            string[] lineasLugar;
+                            if (textoLugar.Contains("\n") || textoLugar.Contains("\r"))
+                            {
+                                lineasLugar = textoLugar.Split(new[] { "\r\n", "\r", "\n" },
+                        StringSplitOptions.RemoveEmptyEntries);
+                            }
+                            else if (textoLugar.StartsWith("- ") && textoLugar.IndexOf(" - ", 2) > 0)
+                            {
+                                lineasLugar = textoLugar.Split(new[] { " - " }, StringSplitOptions.RemoveEmptyEntries)
+                                    .Select(s => s.StartsWith("- ") ? s : "- " + s).ToArray();
+                            }
+                            else
+                            {
+                                lineasLugar = new[] { textoLugar };
+                            }
+
+                            foreach (var linea in lineasLugar)
+                            {
+                                <h4 class="mb-1 fs-4 fw-bold">
+                                    @linea.Trim()
+                                </h4>
+                            }
+                        }
                     </div>
                 </div>
                 <div class="col-md-6 text-black fondoIcono my-2 justify-content-center align-content-center">
@@ -177,35 +200,117 @@
     </div>
 </div>
 
-<!--Sobre el Congreso-->
-<div id="sobreElCongreso" class="container p-5">
-    <div class="row">
-        <div class="col-lg-6 text-center">
+<!--Métricas y Estadísticas del Congreso (Colores del degradado del Hero)-->
+<section id="estadisticasCongreso" class="seccion-estadisticas py-5">
+    <div class="container">
+        <div class="row g-4 justify-content-center">
+            <!-- Conferencias -->
+            <div class="col-6 col-lg-3">
+                <div class="tarjeta-stat text-center h-100 p-4">
+                    <div class="icono-stat-wrapper mb-3 mx-auto">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor"
+                             class="bi bi-easel2-fill" viewBox="0 0 16 16">
+                            <path
+                            d="M8.447.276a.5.5 0 0 0-.894 0L7.19 1H2.5A1.5 1.5 0 0 0 1 2.5V10h14V2.5A1.5 1.5 0 0 0 13.5 1H8.809z" />
+                            <path fill-rule="evenodd"
+                                  d="M.5 11a.5.5 0 0 0 0 1h2.86l-.845 3.379a.5.5 0 0 0 .97.242L3.89 14h8.22l.405 1.621a.5.5 0 0 0 .97-.242L12.64 12h2.86a.5.5 0 0 0 0-1zm3.665 2 .75-3h6.17l.75 3z" />
+                        </svg>
+                    </div>
+                    <div class="stat-numero-container">
+                        <span class="stat-contador" data-target="@Model.TotalConferencias">0</span>
+                        <span class="stat-plus">+</span>
+                    </div>
+                    <div class="stat-etiqueta">Conferencias</div>
+                    <div class="stat-descripcion">Magistrales</div>
+                </div>
+            </div>
 
+            <!-- Conferencistas -->
+            <div class="col-6 col-lg-3">
+                <div class="tarjeta-stat text-center h-100 p-4">
+                    <div class="icono-stat-wrapper mb-3 mx-auto">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor"
+                             class="bi bi-people-fill" viewBox="0 0 16 16">
+                            <path
+                            d="M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1zm4-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6m-5.784 6A2.24 2.24 0 0 1 5 13c0-1.355.68-2.75 1.936-3.72A6.3 6.3 0 0 0 5 9c-4 0-5 3-5 4s1 1 1 1zM4.5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5" />
+                        </svg>
+                    </div>
+                    <div class="stat-numero-container">
+                        <span class="stat-contador" data-target="@Model.TotalConferencistas">0</span>
+                        <span class="stat-plus">+</span>
+                    </div>
+                    <div class="stat-etiqueta">Conferencistas</div>
+                    <div class="stat-descripcion">Expertos destacados</div>
+                </div>
+            </div>
 
-            @if (Model.Congreso.FotoDescripcion == null)
-            {
-                <img class="imagenConfe img-fluid" src="/Imagenes/ImagenSenior.JPG" />
-            }
-            else
-            {
-                <img class="imagenConfe img-fluid"
-                     src="data:image/png;base64,@Convert.ToBase64String(Model.Congreso.FotoDescripcion)" alt="Emprendetec">
-            }
+            <!-- Días de Congreso -->
+            <div class="col-6 col-lg-3">
+                <div class="tarjeta-stat text-center h-100 p-4">
+                    <div class="icono-stat-wrapper mb-3 mx-auto">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor"
+                             class="bi bi-calendar2-week-fill" viewBox="0 0 16 16">
+                            <path
+                            d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5m9.954 3H2.545c-.3 0-.545.224-.545.5v1c0 .276.244.5.545.5h10.91c.3 0 .545-.224.545-.5v-1c0-.276-.244-.5-.546-.5M8.5 7a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm3 0a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zM4 10.5a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5zm3.5.5a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5z" />
+                        </svg>
+                    </div>
+                    <div class="stat-numero-container">
+                        <span class="stat-contador" data-target="@Model.TotalDias">0</span>
+                    </div>
+                    <div class="stat-etiqueta">Días de Evento</div>
+                    <div class="stat-descripcion">Jornadas intensivas</div>
+                </div>
+            </div>
+
+            <!-- Carreras Participantes -->
+            <div class="col-6 col-lg-3">
+                <div class="tarjeta-stat text-center h-100 p-4">
+                    <div class="icono-stat-wrapper mb-3 mx-auto">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor"
+                             class="bi bi-diagram-3-fill" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd"
+                                  d="M6 3.5A1.5 1.5 0 0 1 7.5 2h1A1.5 1.5 0 0 1 10 3.5v1A1.5 1.5 0 0 1 8.5 6v1H14a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-1 0V8h-5v.5a.5.5 0 0 1-1 0V8h-5v.5a.5.5 0 0 1-1 0v-1A.5.5 0 0 1 2 7h5.5V6A1.5 1.5 0 0 1 6 4.5zm-3 8A1.5 1.5 0 0 1 4.5 10h1A1.5 1.5 0 0 1 7 11.5v1A1.5 1.5 0 0 1 5.5 14h-1A1.5 1.5 0 0 1 3 12.5zm6 0a1.5 1.5 0 0 1 1.5-1.5h1a1.5 1.5 0 0 1 1.5 1.5v1a1.5 1.5 0 0 1-1.5 1.5h-1A1.5 1.5 0 0 1 9 12.5z" />
+                        </svg>
+                    </div>
+                    <div class="stat-numero-container">
+                        <span class="stat-contador" data-target="@Model.TotalCarreras">0</span>
+                    </div>
+                    <div class="stat-etiqueta">Carreras Unidas</div>
+                    <div class="stat-descripcion">Comunidad académica</div>
+                </div>
+            </div>
         </div>
-        <div class="col-lg-6">
+    </div>
+</section>
+
+<!--Sobre el Congreso-->
+<div id="sobreElCongreso" class="container py-5 seccion-sobre-congreso d-flex align-items-center">
+    <div class="row align-items-center justify-content-center w-100 mx-auto">
+        <div class="col-lg-6 col-md-10 d-flex justify-content-center align-items-center mb-4 mb-lg-0 text-center">
+            <div class="contenedor-imagen-sobre">
+                @if (Model.Congreso.FotoDescripcion == null)
+                {
+                    <img class="imagenConfe" src="/Imagenes/ImagenSenior.JPG" alt="Congreso" />
+                }
+                else
+                {
+                    <img class="imagenConfe"
+                         src="data:image/png;base64,@Convert.ToBase64String(Model.Congreso.FotoDescripcion)" alt="Emprendetec" />
+                }
+            </div>
+        </div>
+        <div class="col-lg-6 col-md-10 d-flex flex-column justify-content-center">
             <div class="row mt-md-4 mt-4 mt-lg-0">
-                <h2 class="fs-1">
+                <h2 class="fs-1 fw-bold">
                     Sobre el congreso
                 </h2>
             </div>
             <div class="row">
                 @foreach (var parrafo in Model.Congreso.DescripcionCongreso.Split(new[] { "\r\n", "\r", "\n" },
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                StringSplitOptions.None))
+                                                                                  StringSplitOptions.None))
                 {
                     <p class="fs-5" style="text-align:justify;">@parrafo</p>
                 }
-
             </div>
         </div>
     </div>
@@ -236,45 +341,133 @@
 
 <!--Fechas de las conferencias-->
 @{
-    var clasesColor = new List<string> { "cartaSistemas", "cartaIndustrial", "cartaEconomicas" };
+    var clasesColor = new List<string> { "cartaSistemas", "cartaCivil", "cartaIndustrial", "cartaEconomicas" };
     int colorIndex = 0;
 }
 
 <div id="horarioConfencias" class="container mt-5">
     @foreach (var carreraAgrupada in Model.ExposicionCarreras)
     {
-        string claseColor = clasesColor[colorIndex % clasesColor.Count];
-        colorIndex++;
+        var nombreCarrera = carreraAgrupada.IdCarreraNavigation?.NombreCarrera ?? "";
+        string claseColor;
+        if (nombreCarrera.Contains("Civil", StringComparison.OrdinalIgnoreCase))
+        {
+            claseColor = "cartaCivil";
+        }
+        else if (nombreCarrera.Contains("Sistema", StringComparison.OrdinalIgnoreCase) ||
+                 nombreCarrera.Contains("Tele", StringComparison.OrdinalIgnoreCase) ||
+                 nombreCarrera.Contains("Electr", StringComparison.OrdinalIgnoreCase))
+        {
+            claseColor = "cartaSistemas";
+        }
+        else if (nombreCarrera.Contains("Industr", StringComparison.OrdinalIgnoreCase))
+        {
+            claseColor = "cartaIndustrial";
+        }
+        else if (nombreCarrera.Contains("Económ", StringComparison.OrdinalIgnoreCase) || nombreCarrera.Contains("Econom", StringComparison.OrdinalIgnoreCase))
+        {
+            claseColor = "cartaEconomicas";
+        }
+        else
+        {
+            claseColor = clasesColor[colorIndex % clasesColor.Count];
+            colorIndex++;
+        }
 
         <div class="row">
             <div class="row mb-3">
                 <h2>@carreraAgrupada.IdCarreraNavigation.NombreCarrera</h2>
             </div>
 
-            <div class="mb-5 d-flex" style="overflow-x: auto;">
-                @foreach (var expo in Model.Exposiciones.Where(e => e.IdCarrera == carreraAgrupada.IdCarrera))
-                {
-                    var exposicion = expo.CodigoExposicionNavigation;
-                    var congresista = exposicion.CodigoCongresistaNavigation;
-                    var abreviatura = congresista.CodigoAbreviaturaNavigation;
+            <div class="carrusel-conferencias-contenedor mb-5">
+                <!-- Botón Desplazar Izquierda -->
+                <button type="button" class="btn-carrusel-nav btn-carrusel-prev" aria-label="Conferencia anterior">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-chevron-left" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708z"/>
+                    </svg>
+                </button>
 
-                    <div class="card me-3 text-white @claseColor"
-                         style="flex: 0 0 400px; display: flex; flex-direction: column; height: 100%;">
-                        <div class="card-header fs-6">
-                            @exposicion.FechaExposicion.ToString("dd MMMM hh:mm tt", new
-                    System.Globalization.CultureInfo("es-ES"))
+                <div class="scroll-conferencias">
+                    @foreach (var expo in Model.Exposiciones.Where(e => e.IdCarrera == carreraAgrupada.IdCarrera))
+                    {
+                        var exposicion = expo.CodigoExposicionNavigation;
+                        var congresista = exposicion.CodigoCongresistaNavigation;
+                        var abreviatura = congresista.CodigoAbreviaturaNavigation;
+
+                        <div class="tarjeta-minimalista borde-@claseColor me-4 mb-3">
+                            <!-- Fila superior: Fecha/Hora y Badge -->
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div class="d-flex align-items-center">
+                                    <span class="punto-fecha me-2"></span>
+                                    <span class="texto-fecha">
+                                        @exposicion.FechaExposicion.ToString("dd MMMM '|' hh:mm tt", new System.Globalization.CultureInfo("es-ES")).ToUpper()
+                                    </span>
+                                </div>
+                                <span class="badge-guatemala-tech">
+                                    @(Model.Congreso?.TituloCongreso ?? "EMPRENDETEC 2026")
+                                </span>
+                            </div>
+
+                            <!-- Cuerpo: Título, Datos del Expositor y Fotografía -->
+                            <div class="d-flex justify-content-between align-items-start flex-grow-1">
+                                <div class="pe-3 flex-grow-1">
+                                    <h3 class="titulo-conferencia-minimal" title="@exposicion.NombreExposicion">
+                                        @exposicion.NombreExposicion
+                                    </h3>
+                                    <div class="nombre-expositor-minimal">
+                                        @((string.IsNullOrWhiteSpace(abreviatura?.Abreviatura1) ? "" : abreviatura.Abreviatura1 + " ") + congresista.NombresCongresista)
+                                    </div>
+                                    <div class="cargo-expositor-minimal">
+                                        @(string.IsNullOrEmpty(congresista.ProfesionConferencista) ? "Expositor Principal" : congresista.ProfesionConferencista)
+                                    </div>
+                                </div>
+
+                                <div class="foto-expositor-wrapper flex-shrink-0">
+                                    @if (congresista.FotoCongresista != null && congresista.FotoCongresista.Length > 0)
+                                    {
+                                        var base64 = Convert.ToBase64String(congresista.FotoCongresista);
+                                        <img src="data:image/jpeg;base64,@base64" alt="@congresista.NombresCongresista" class="foto-expositor-img" />
+                                    }
+                                    else
+                                    {
+                                        <div class="foto-expositor-placeholder">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" class="bi bi-person-fill text-muted" viewBox="0 0 16 16">
+                                                <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/>
+                                            </svg>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+
+                            <hr class="divisor-minimalista my-3" />
+
+                            <!-- Fila inferior: Lugar registrado y Enlace a biografía -->
+                            <div class="d-flex justify-content-between align-items-center mt-auto pt-1 gap-3">
+                                <div class="lugar-conferencia-minimal d-flex align-items-center pe-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8500e7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="me-2 flex-shrink-0">
+                                        <path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"/>
+                                        <circle cx="12" cy="10" r="3"/>
+                                    </svg>
+                                    <span>@(string.IsNullOrEmpty(exposicion.SalaExposicion) ? Model.Congreso.LugarCongreso : exposicion.SalaExposicion)</span>
+                                </div>
+
+                                <button type="button" 
+                                        class="btn-acerca-expositor flex-shrink-0" 
+                                        data-bs-toggle="modal" 
+                                        data-bs-target="#modalConferencista_@congresista.CodigoCongresista">
+                                    Acerca del expositor &rarr;
+                                </button>
+                            </div>
                         </div>
-                        <div class="card-body" style="flex-grow: 1;">
-                            <h5 class="card-title fs-3 fw-bold" style="overflow-wrap: break-word; white-space: normal;">
-                                @exposicion.NombreExposicion
-                            </h5>
-                        </div>
-                        <div class="card-footer">
-                            @abreviatura.Abreviatura1
-                            @congresista.NombresCongresista
-                        </div>
-                    </div>
-                }
+                    }
+                </div>
+
+                <!-- Botón Desplazar Derecha -->
+                <button type="button" class="btn-carrusel-nav btn-carrusel-next" aria-label="Siguiente conferencia">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-chevron-right" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z"/>
+                    </svg>
+                </button>
             </div>
         </div>
     }
@@ -335,8 +528,7 @@
 
                 <div class="subtituloConferencista mt-2">
                     <p>
-                        @c.CodigoCongresistaNavigation.CodigoAbreviaturaNavigation.Abreviatura1
-                        @c.CodigoCongresistaNavigation.NombresCongresista
+                        @((string.IsNullOrWhiteSpace(c.CodigoCongresistaNavigation.CodigoAbreviaturaNavigation?.Abreviatura1) ? "" : c.CodigoCongresistaNavigation.CodigoAbreviaturaNavigation.Abreviatura1 + " ") + c.CodigoCongresistaNavigation.NombresCongresista)
                     </p>
                     <p>@c.CodigoCongresistaNavigation.ProfesionConferencista</p>
                 </div>
@@ -349,8 +541,7 @@
                     <div class="modal-content">
                         <div class="modal-header">
                             <h1 class="modal-title fs-5" id="tituloModal_@c.CodigoCongresistaNavigation.CodigoCongresista">
-                                @c.CodigoCongresistaNavigation.CodigoAbreviaturaNavigation.Abreviatura1
-                                @c.CodigoCongresistaNavigation.NombresCongresista
+                                @((string.IsNullOrWhiteSpace(c.CodigoCongresistaNavigation.CodigoAbreviaturaNavigation?.Abreviatura1) ? "" : c.CodigoCongresistaNavigation.CodigoAbreviaturaNavigation.Abreviatura1 + " ") + c.CodigoCongresistaNavigation.NombresCongresista)
                             </h1>
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
@@ -434,7 +625,7 @@
         <div class="col-md-4 mb-md-0 mb-3 text-center">
             <h3>Redes sociales UDEO</h3>
             <a href="https://www.facebook.com/UdeoCentral" target="_blank" rel="noopener noreferrer"
-                   class="text-decoration-none">
+               class="text-decoration-none">
                 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="white" class="bi bi-facebook"
                      viewBox="0 0 16 16">
                     <path
@@ -442,7 +633,7 @@
                 </svg>
             </a>
             <a href="https://www.instagram.com/udeocentral/" target="_blank" rel="noopener noreferrer"
-                   class="text-decoration-none">
+               class="text-decoration-none">
                 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="white" class="bi bi-instagram mx-1"
                      viewBox="0 0 16 16">
                     <path
@@ -450,7 +641,7 @@
                 </svg>
             </a>
             <a href="https://www.udeo.edu.gt/?fbclid=PAZXh0bgNhZW0CMTEAAacXW5qiax1AyORBYKykdcGvYTdoykzjXc9psqHd1K2gf5UDFwCRLMSvOtSkWA_aem_mqaFf8VsTiIEPeG7SxIRbA"
-                   target="_blank" rel="noopener noreferrer" class="text-decoration-none">
+               target="_blank" rel="noopener noreferrer" class="text-decoration-none">
                 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="white" class="bi bi-globe-americas"
                      viewBox="0 0 16 16">
                     <path
@@ -536,4 +727,119 @@
             }
         });
     });
+
+    // Animación de conteo para la barra de estadísticas
+    (function () {
+        const contadores = document.querySelectorAll('.stat-contador');
+        if (!contadores.length) return;
+
+        let ejecutado = false;
+
+        function iniciarContadores() {
+            if (ejecutado) return;
+            ejecutado = true;
+
+            contadores.forEach(contador => {
+                const objetivo = parseInt(contador.getAttribute('data-target'), 10) || 0;
+                if (objetivo <= 0) {
+                    contador.textContent = '0';
+                    return;
+                }
+
+                const duracion = 1600;
+                const frames = 40;
+                const incremento = objetivo / frames;
+                let actual = 0;
+                let paso = 0;
+
+                const intervalo = setInterval(() => {
+                    paso++;
+                    actual += incremento;
+                    if (paso >= frames) {
+                        contador.textContent = objetivo;
+                        clearInterval(intervalo);
+                    } else {
+                        contador.textContent = Math.floor(actual);
+                    }
+                }, duracion / frames);
+            });
+        }
+
+        const seccionEstadisticas = document.getElementById('estadisticasCongreso');
+        if ('IntersectionObserver' in window && seccionEstadisticas) {
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        iniciarContadores();
+                        obs.disconnect();
+                    }
+                });
+            }, { threshold: 0.25 });
+
+            observer.observe(seccionEstadisticas);
+        } else {
+            iniciarContadores();
+        }
+    })();
+
+    // Control de carrusel de conferencias con flechas a los extremos
+    (function () {
+        const contenedores = document.querySelectorAll('.carrusel-conferencias-contenedor');
+        contenedores.forEach(contenedor => {
+            const scrollArea = contenedor.querySelector('.scroll-conferencias');
+            const btnPrev = contenedor.querySelector('.btn-carrusel-prev');
+            const btnNext = contenedor.querySelector('.btn-carrusel-next');
+
+            if (!scrollArea || !btnPrev || !btnNext) return;
+
+            function actualizarBotones() {
+                const maxScroll = scrollArea.scrollWidth - scrollArea.clientWidth;
+                // Si todo el contenido cabe en pantalla, ocultar ambos botones
+                if (maxScroll <= 5) {
+                    btnPrev.classList.add('deshabilitado');
+                    btnNext.classList.add('deshabilitado');
+                    return;
+                }
+
+                if (scrollArea.scrollLeft <= 5) {
+                    btnPrev.classList.add('deshabilitado');
+                } else {
+                    btnPrev.classList.remove('deshabilitado');
+                }
+
+                if (scrollArea.scrollLeft >= maxScroll - 5) {
+                    btnNext.classList.add('deshabilitado');
+                } else {
+                    btnNext.classList.remove('deshabilitado');
+                }
+            }
+
+            function calcularPasoScroll() {
+                const primeraTarjeta = scrollArea.querySelector('.tarjeta-minimalista');
+                if (primeraTarjeta) {
+                    // Ancho de la tarjeta + margen derecho
+                    const estilo = window.getComputedStyle(primeraTarjeta);
+                    const marginRight = parseFloat(estilo.marginRight) || 24;
+                    return primeraTarjeta.offsetWidth + marginRight;
+                }
+                return scrollArea.clientWidth * 0.8;
+            }
+
+            btnPrev.addEventListener('click', () => {
+                const paso = calcularPasoScroll();
+                scrollArea.scrollBy({ left: -paso, behavior: 'smooth' });
+            });
+
+            btnNext.addEventListener('click', () => {
+                const paso = calcularPasoScroll();
+                scrollArea.scrollBy({ left: paso, behavior: 'smooth' });
+            });
+
+            scrollArea.addEventListener('scroll', actualizarBotones, { passive: true });
+            window.addEventListener('resize', actualizarBotones);
+
+            // Verificación inicial
+            setTimeout(actualizarBotones, 150);
+        });
+    })();
 </script>

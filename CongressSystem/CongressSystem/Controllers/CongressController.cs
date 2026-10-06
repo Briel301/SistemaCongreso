@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 
 using CongressSystem.Models;
 using CongressSystem.Services;
@@ -17,10 +17,13 @@ namespace CongressSystem.Controllers
     public class CongressController : Controller
     {
         public readonly CongressSystemContext _DBContext;
+        private readonly DbMetadataService _metadataService;
 
-        public CongressController(CongressSystemContext context)
+        [ActivatorUtilitiesConstructor]
+        public CongressController(CongressSystemContext context, DbMetadataService metadataService)
         {
             _DBContext = context;
+            _metadataService = metadataService;
         }
         
 
@@ -291,6 +294,7 @@ namespace CongressSystem.Controllers
 
             ViewBag.Promedios = promedios;
             ViewBag.Busqueda = busqueda;
+            ViewBag.ColumnLimits = _metadataService.GetColumnLengths("Congreso");
 
             return View(model);
         }
@@ -300,13 +304,62 @@ namespace CongressSystem.Controllers
         [Authorize(Roles = "1,2")]
         public IActionResult AccionCongreso(CongresoVM.AccionCongreso model)
         {
+            var limits = _metadataService.GetColumnLengths("Congreso");
+            int maxTitulo = limits.GetValueOrDefault("titulo_congreso", 50);
+            int maxLugar = limits.GetValueOrDefault("lugar_congreso", 80);
+            int maxSubtitulo = limits.GetValueOrDefault("subtitulo_congreso", 200);
+            int maxDescripcion = limits.GetValueOrDefault("descripcion_congreso", 500);
+
+            if (model.LugarCongreso != null && model.LugarCongreso.Length > maxLugar)
+            {
+                ModelState.AddModelError("LugarCongreso", $"El lugar no puede superar los {maxLugar} caracteres.");
+            }
+
+            if (model.TituloCongreso != null && model.TituloCongreso.Length > maxTitulo)
+            {
+                ModelState.AddModelError("TituloCongreso", $"El título no puede superar los {maxTitulo} caracteres.");
+            }
+
+            if (model.SubtituloCongreso != null && model.SubtituloCongreso.Length > maxSubtitulo)
+            {
+                ModelState.AddModelError("SubtituloCongreso", $"El subtítulo no puede superar los {maxSubtitulo} caracteres.");
+            }
+
+            if (model.DescripcionCongreso != null && model.DescripcionCongreso.Length > maxDescripcion)
+            {
+                ModelState.AddModelError("DescripcionCongreso", $"La descripción no puede superar los {maxDescripcion} caracteres.");
+            }
+
             if (!ModelState.IsValid)
             {
+                var primerError = ModelState.Values.SelectMany(v => v.Errors).FirstOrDefault()?.ErrorMessage ?? "Revise los campos ingresados.";
+                AlertUtil.SetAlert(this, "¡Error de validación!", primerError, "error");
+
+                ViewBag.ColumnLimits = limits;
                 ViewBag.Ciclos = _DBContext.Ciclos.Where(c => c.EstadoCiclo)
                     .Select(r => new SelectListItem { Value = r.IdCiclo.ToString(), Text = r.NombreCiclo }).ToList();
 
                 var lista = _DBContext.Congresos.Include(c => c.IdCicloNavigation).AsQueryable();
                 var pagedList = lista.ToPagedList(1, 5);
+
+                var congresosIds = pagedList.Select(c => c.IdCongreso).ToList();
+                var promedios = _DBContext.Asistencia
+                    .Where(a => a.Calificacion.HasValue && congresosIds.Contains(a.CodigoExpoCarreraNavigation.CodigoExposicionNavigation.IdCongreso))
+                    .GroupBy(a => a.CodigoExpoCarreraNavigation.CodigoExposicionNavigation.IdCongreso)
+                    .Select(g => new
+                    {
+                        CongresoId = g.Key,
+                        Promedio = g.Average(a => a.Calificacion.Value)
+                    })
+                    .ToDictionary(x => x.CongresoId, x => (decimal)x.Promedio);
+
+                foreach (var id in congresosIds)
+                {
+                    if (!promedios.ContainsKey(id))
+                        promedios[id] = 0;
+                }
+
+                ViewBag.Promedios = promedios;
 
                 var vm = new CongresoVM.listaVM
                 {
@@ -317,65 +370,72 @@ namespace CongressSystem.Controllers
                 return View("Congreso", vm);
             }
 
-            if (model.IdCongreso == 0)
+            try
             {
-                // Crear nuevo congreso
-                var nuevoCongreso = new Congreso
+                if (model.IdCongreso == 0)
                 {
-                    IdCiclo = model.IdCiclo,
-                    TituloCongreso = model.TituloCongreso,
-                    SubtituloCongreso = model.SubtituloCongreso,
-                    FechaInicio = model.FechaInicio,
-                    FechaFin = model.FechaFin,
-                    DescripcionCongreso = model.DescripcionCongreso,
-                    LugarCongreso = model.LugarCongreso,
-                    EstadoCongreso = true,
-                    DetalleFecha = model.DetalleFecha,
-                    LogoCongreso = model.LogoArchivo != null ? ConvertirABytes(model.LogoArchivo) : null,
-                    FotoDescripcion = model.FotoDescripcionArchivo != null ? ConvertirABytes(model.FotoDescripcionArchivo) : null
-                };
-
-                _DBContext.Congresos.Add(nuevoCongreso);
-                _DBContext.SaveChanges();
-                AlertUtil.SetAlert(this, "¡Éxito!", "Se ha creado un congreso nuevo", "success");
-            }
-            else
-            {
-                // Editar congreso existente
-                var congresoEncontrado = _DBContext.Congresos.FirstOrDefault(c => c.IdCongreso == model.IdCongreso);
-                if (congresoEncontrado != null)
-                {
-                    congresoEncontrado.IdCiclo = model.IdCiclo;
-                    congresoEncontrado.TituloCongreso = model.TituloCongreso;
-                    congresoEncontrado.SubtituloCongreso = model.SubtituloCongreso;
-                    congresoEncontrado.FechaInicio = model.FechaInicio;
-                    congresoEncontrado.FechaFin = model.FechaFin;
-                    congresoEncontrado.DescripcionCongreso = model.DescripcionCongreso;
-                    congresoEncontrado.LugarCongreso = model.LugarCongreso;
-                    congresoEncontrado.DetalleFecha = model.DetalleFecha;
-
-                    if (model.LogoArchivo != null && model.LogoArchivo.Length > 0)
+                    // Crear nuevo congreso
+                    var nuevoCongreso = new Congreso
                     {
-                        using (var ms = new MemoryStream())
-                        {
-                            model.LogoArchivo.CopyTo(ms);
-                            congresoEncontrado.LogoCongreso = ms.ToArray();
-                        }
-                    }
+                        IdCiclo = model.IdCiclo,
+                        TituloCongreso = model.TituloCongreso,
+                        SubtituloCongreso = model.SubtituloCongreso,
+                        FechaInicio = model.FechaInicio,
+                        FechaFin = model.FechaFin,
+                        DescripcionCongreso = model.DescripcionCongreso,
+                        LugarCongreso = model.LugarCongreso,
+                        EstadoCongreso = true,
+                        DetalleFecha = model.DetalleFecha,
+                        LogoCongreso = model.LogoArchivo != null ? ConvertirABytes(model.LogoArchivo) : null,
+                        FotoDescripcion = model.FotoDescripcionArchivo != null ? ConvertirABytes(model.FotoDescripcionArchivo) : null
+                    };
 
-                    if (model.FotoDescripcionArchivo != null && model.FotoDescripcionArchivo.Length > 0)
-                    {
-                        using (var ms = new MemoryStream())
-                        {
-                            model.FotoDescripcionArchivo.CopyTo(ms);
-                            congresoEncontrado.FotoDescripcion = ms.ToArray();
-                        }
-                    }
-
-                    _DBContext.Congresos.Update(congresoEncontrado);
+                    _DBContext.Congresos.Add(nuevoCongreso);
                     _DBContext.SaveChanges();
-                    AlertUtil.SetAlert(this, "¡Éxito!", "Se ha editado el congreso.", "success");
+                    AlertUtil.SetAlert(this, "¡Éxito!", "Se ha creado un congreso nuevo", "success");
                 }
+                else
+                {
+                    // Editar congreso existente
+                    var congresoEncontrado = _DBContext.Congresos.FirstOrDefault(c => c.IdCongreso == model.IdCongreso);
+                    if (congresoEncontrado != null)
+                    {
+                        congresoEncontrado.IdCiclo = model.IdCiclo;
+                        congresoEncontrado.TituloCongreso = model.TituloCongreso;
+                        congresoEncontrado.SubtituloCongreso = model.SubtituloCongreso;
+                        congresoEncontrado.FechaInicio = model.FechaInicio;
+                        congresoEncontrado.FechaFin = model.FechaFin;
+                        congresoEncontrado.DescripcionCongreso = model.DescripcionCongreso;
+                        congresoEncontrado.LugarCongreso = model.LugarCongreso;
+                        congresoEncontrado.DetalleFecha = model.DetalleFecha;
+
+                        if (model.LogoArchivo != null && model.LogoArchivo.Length > 0)
+                        {
+                            using (var ms = new MemoryStream())
+                            {
+                                model.LogoArchivo.CopyTo(ms);
+                                congresoEncontrado.LogoCongreso = ms.ToArray();
+                            }
+                        }
+
+                        if (model.FotoDescripcionArchivo != null && model.FotoDescripcionArchivo.Length > 0)
+                        {
+                            using (var ms = new MemoryStream())
+                            {
+                                model.FotoDescripcionArchivo.CopyTo(ms);
+                                congresoEncontrado.FotoDescripcion = ms.ToArray();
+                            }
+                        }
+
+                        _DBContext.Congresos.Update(congresoEncontrado);
+                        _DBContext.SaveChanges();
+                        AlertUtil.SetAlert(this, "¡Éxito!", "Se ha editado el congreso.", "success");
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                AlertUtil.SetAlert(this, "¡Error al guardar!", "No se pudo guardar la información. Verifique que los campos no excedan la longitud máxima.", "error");
             }
 
             return RedirectToAction("Congreso");

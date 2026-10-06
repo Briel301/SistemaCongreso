@@ -1,5 +1,6 @@
 using CongressSystem.Models;
 using CongressSystem.Services;
+using CongressSystem.Utils;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 
@@ -42,7 +43,43 @@ builder.Services.AddAntiforgery(options =>
 // Servicio de correos
 builder.Services.AddSingleton<EmailService>();
 
+// Servicio de metadata de base de datos
+builder.Services.AddSingleton<DbMetadataService>();
+
 var app = builder.Build();
+
+if (args.Contains("--simulate-registration"))
+{
+    using (var scope = app.Services.CreateScope())
+    {
+        var services = scope.ServiceProvider;
+        var db = services.GetRequiredService<CongressSystemContext>();
+        var emailService = services.GetRequiredService<EmailService>();
+        var env = services.GetRequiredService<IWebHostEnvironment>();
+        
+        await SimulationRunner.RunAsync(db, emailService, env);
+    }
+    return;
+}
+
+if (args.Contains("--simulate-catedratico"))
+{
+    using (var scope = app.Services.CreateScope())
+    {
+        var services = scope.ServiceProvider;
+        var db = services.GetRequiredService<CongressSystemContext>();
+        var emailService = services.GetRequiredService<EmailService>();
+        var env = services.GetRequiredService<IWebHostEnvironment>();
+        string targetEmail = "alanstyb@gmail.com";
+        int emailIdx = Array.IndexOf(args, "--simulate-catedratico") + 1;
+        if (emailIdx < args.Length && !args[emailIdx].StartsWith("--"))
+        {
+            targetEmail = args[emailIdx];
+        }
+        await SimulationRunner.RunCatedraticoAsync(db, emailService, env, targetEmail);
+    }
+    return;
+}
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())

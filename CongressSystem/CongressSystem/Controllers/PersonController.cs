@@ -1,4 +1,4 @@
-﻿using CongressSystem.Models;
+using CongressSystem.Models;
 using CongressSystem.Utils;
 using CongressSystem.ViewModels;
 using CongressSystem.Services;
@@ -128,9 +128,59 @@ namespace CongressSystem.Controllers
                 persona.PasswordPersona = passwordHash;
                 _DBContext.SaveChanges();
 
+                int? facultadId = null;
+                if (persona.IdCarrera.HasValue)
+                {
+                    facultadId = _DBContext.Carreras
+                        .Where(c => c.IdCarrera == persona.IdCarrera.Value)
+                        .Select(c => (int?)c.IdFacultad)
+                        .FirstOrDefault();
+                }
+
+                string templateFileName = "Credentials_Template.html";
+                string emailSubject = "Restablecimiento de credenciales";
+                Dictionary<string, string>? linkedResources = null;
+                string imagesDir = Path.Combine(_env.WebRootPath, "EmailTemplates", "images");
+
+                if (persona.IdRol == 3) // Catedrático
+                {
+                    templateFileName = "Credentials_Template_Catedraticos.html";
+                    emailSubject = "Restablecimiento de credenciales - Catedrático";
+                    linkedResources = new Dictionary<string, string>
+                    {
+                        { "header_img", Path.Combine(imagesDir, "profesores_header.png") },
+                        { "footer_img", Path.Combine(imagesDir, "profesores_footer.png") }
+                    };
+                }
+                else if (facultadId == 2) // Ciencias Económicas
+                {
+                    templateFileName = "Credentials_Template_Economicas.html";
+                    emailSubject = "Restablecimiento de credenciales - Ciencias Económicas";
+                    linkedResources = new Dictionary<string, string>
+                    {
+                        { "header_img", Path.Combine(imagesDir, "economicas_header.png") },
+                        { "footer_img", Path.Combine(imagesDir, "economicas_footer.png") }
+                    };
+                }
+                else if (facultadId == 1) // Ingeniería
+                {
+                    templateFileName = "Credentials_Template_Ingenieria.html";
+                    emailSubject = "Restablecimiento de credenciales - Ingeniería";
+                    linkedResources = new Dictionary<string, string>
+                    {
+                        { "header_img", Path.Combine(imagesDir, "ingenieria_header.png") },
+                        { "footer_img", Path.Combine(imagesDir, "ingenieria_footer.png") }
+                    };
+                }
+
                 // Ruta segura en wwwroot
-                
-                string path = Path.Combine(_env.WebRootPath, "EmailTemplates", "Credentials_Template.html");
+                string path = Path.Combine(_env.WebRootPath, "EmailTemplates", templateFileName);
+
+                if (!System.IO.File.Exists(path))
+                {
+                    path = Path.Combine(_env.WebRootPath, "EmailTemplates", "Credentials_Template.html");
+                    linkedResources = null;
+                }
 
                 if (!System.IO.File.Exists(path))
                 {
@@ -148,8 +198,9 @@ namespace CongressSystem.Controllers
                 var emailDTO = new EmailDTO
                 {
                     To = persona.CorreoPersona,
-                    Subject = "Restablecimiento de credenciales",
-                    Body = htmlBody
+                    Subject = emailSubject,
+                    Body = htmlBody,
+                    LinkedResources = linkedResources
                 };
 
                 bool emailSent = _emailService.Enviar(emailDTO);

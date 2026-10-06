@@ -1,4 +1,4 @@
-﻿@using X.PagedList
+@using X.PagedList
 @using X.PagedList.Mvc.Core
 @using CongressSystem.ViewModels
 @model CongresoVM.listaVM
@@ -66,7 +66,15 @@
 
                                 <!-- PROMEDIO -->
                                 @{
-                                    decimal promedio = ViewBag.Promedios[congreso.IdCongreso];
+                                    decimal promedio = 0m;
+                                    if (ViewBag.Promedios != null)
+                                    {
+                                        var promediosDict = ViewBag.Promedios as Dictionary<int, decimal>;
+                                        if (promediosDict != null && promediosDict.ContainsKey(congreso.IdCongreso))
+                                        {
+                                            promedio = promediosDict[congreso.IdCongreso];
+                                        }
+                                    }
                                     int estrellasLlenas = (int)Math.Floor(promedio);
                                     bool mediaEstrella = (promedio - estrellasLlenas) >= 0.5m;
                                     int estrellasVacias = 5 - estrellasLlenas - (mediaEstrella ? 1 : 0);
@@ -128,7 +136,7 @@
                                     </div>
 
                                     <p class="mb-1"><strong>Ciclo:</strong> @congreso.IdCicloNavigation.NombreCiclo</p>
-                                    <p class="mb-1"><strong>Lugar:</strong> @congreso.LugarCongreso</p>
+                                    <p class="mb-1" style="white-space: pre-line;"><strong>Lugar:</strong> @congreso.LugarCongreso</p>
                                     <p class="mb-1"><strong>Fechas:</strong> @congreso.FechaInicio.ToString("dd/MM/yyyy") al
                                         @congreso.FechaFin.ToString("dd/MM/yyyy")</p>
 
@@ -216,10 +224,16 @@
 
     @if (Model.Accion != null)
     {
+        var colLimits = ViewBag.ColumnLimits as Dictionary<string, int> ?? new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+        int limTitulo = colLimits.GetValueOrDefault("titulo_congreso", 50);
+        int limLugar = colLimits.GetValueOrDefault("lugar_congreso", 80);
+        int limSubtitulo = colLimits.GetValueOrDefault("subtitulo_congreso", 200);
+        int limDescripcion = colLimits.GetValueOrDefault("descripcion_congreso", 500);
+
         <div class="modal fade show" style="display:block; background-color: rgba(0,0,0,0.5);">
             <div class="modal-dialog modal-xl">
                 <div class="modal-content">
-                    <form method="post" asp-action="AccionCongreso" enctype="multipart/form-data">
+                    <form method="post" asp-action="AccionCongreso" id="formAccionCongreso" enctype="multipart/form-data">
                         @Html.AntiForgeryToken()
                         <input type="hidden" name="IdCongreso" value="@Model.Accion.IdCongreso" />
 
@@ -254,28 +268,54 @@
 
                                     <!-- Título -->
                                     <div class="col-12 col-md-6">
-                                        <label class="form-label">Título</label>
-                                        <input class="form-control text-center" type="text" name="TituloCongreso"
-                                               value="@Model.Accion.TituloCongreso" />
+                                        <div class="d-flex justify-content-between align-items-center mb-1">
+                                            <label class="form-label mb-0">Título</label>
+                                            <span class="badge rounded-pill bg-light text-secondary border char-counter-pill" id="counter-TituloCongreso">0 / @limTitulo</span>
+                                        </div>
+                                        <div class="position-relative">
+                                            <input class="form-control text-center input-limit-check" type="text" name="TituloCongreso" id="inputTituloCongreso"
+                                                   data-max="@limTitulo" data-label="Título"
+                                                   value="@Model.Accion.TituloCongreso" />
+                                            <div class="char-limit-tab" id="tab-TituloCongreso">
+                                                <i class="bi bi-exclamation-triangle-fill me-1"></i> Máx. @limTitulo car. (<span class="chars-over">0</span>/@limTitulo)
+                                            </div>
+                                        </div>
                                         <span class="text-danger">@Html.ValidationMessage("TituloCongreso")</span>
                                     </div>
 
                                     <!-- Subtítulo largo con scroll -->
                                     <div class="col-12">
-                                        <label class="form-label">Subtítulo</label>
-                                        <div
-                                            style="max-height:100px; overflow-y:auto; border:1px solid #dee2e6; border-radius:4px; padding:5px;">
-                                            <textarea class="form-control border-0" rows="2"
-                                                      name="SubtituloCongreso">@Model.Accion.SubtituloCongreso</textarea>
+                                        <div class="d-flex justify-content-between align-items-center mb-1">
+                                            <label class="form-label mb-0">Subtítulo</label>
+                                            <span class="badge rounded-pill bg-light text-secondary border char-counter-pill" id="counter-SubtituloCongreso">0 / @limSubtitulo</span>
+                                        </div>
+                                        <div class="position-relative">
+                                            <div class="textarea-wrapper" id="wrapper-SubtituloCongreso"
+                                                 style="max-height:100px; overflow-y:auto; border:1px solid #dee2e6; border-radius:4px; padding:5px; transition: border-color 0.2s, box-shadow 0.2s;">
+                                                <textarea class="form-control border-0 input-limit-check" rows="2"
+                                                          name="SubtituloCongreso" id="inputSubtituloCongreso"
+                                                          data-max="@limSubtitulo" data-label="Subtítulo">@Model.Accion.SubtituloCongreso</textarea>
+                                            </div>
+                                            <div class="char-limit-tab" id="tab-SubtituloCongreso">
+                                                <i class="bi bi-exclamation-triangle-fill me-1"></i> Máx. @limSubtitulo car. (<span class="chars-over">0</span>/@limSubtitulo)
+                                            </div>
                                         </div>
                                         <span class="text-danger">@Html.ValidationMessage("SubtituloCongreso")</span>
                                     </div>
 
                                     <!-- Lugar -->
                                     <div class="col-12 col-md-6">
-                                        <label class="form-label">Lugar</label>
-                                        <input class="form-control text-center" type="text" name="LugarCongreso"
-                                               value="@Model.Accion.LugarCongreso" />
+                                        <div class="d-flex justify-content-between align-items-center mb-1">
+                                            <label class="form-label mb-0">Lugar</label>
+                                            <span class="badge rounded-pill bg-light text-secondary border char-counter-pill" id="counter-LugarCongreso">0 / @limLugar</span>
+                                        </div>
+                                        <div class="position-relative">
+                                            <textarea class="form-control text-center input-limit-check" rows="2" name="LugarCongreso" id="inputLugarCongreso"
+                                                      data-max="@limLugar" data-label="Lugar">@Model.Accion.LugarCongreso</textarea>
+                                            <div class="char-limit-tab" id="tab-LugarCongreso">
+                                                <i class="bi bi-exclamation-triangle-fill me-1"></i> Máx. @limLugar car. (<span class="chars-over">0</span>/@limLugar)
+                                            </div>
+                                        </div>
                                         <span class="text-danger">@Html.ValidationMessage("LugarCongreso")</span>
                                     </div>
 
@@ -304,11 +344,20 @@
 
                                     <!-- Descripción largo con scroll -->
                                     <div class="col-12">
-                                        <label class="form-label">Descripción</label>
-                                        <div
-                                            style="max-height:150px; overflow-y:auto; border:1px solid #dee2e6; border-radius:4px; padding:5px;">
-                                            <textarea class="form-control border-0" rows="5"
-                                                      name="DescripcionCongreso">@Model.Accion.DescripcionCongreso</textarea>
+                                        <div class="d-flex justify-content-between align-items-center mb-1">
+                                            <label class="form-label mb-0">Descripción</label>
+                                            <span class="badge rounded-pill bg-light text-secondary border char-counter-pill" id="counter-DescripcionCongreso">0 / @limDescripcion</span>
+                                        </div>
+                                        <div class="position-relative">
+                                            <div class="textarea-wrapper" id="wrapper-DescripcionCongreso"
+                                                 style="max-height:150px; overflow-y:auto; border:1px solid #dee2e6; border-radius:4px; padding:5px; transition: border-color 0.2s, box-shadow 0.2s;">
+                                                <textarea class="form-control border-0 input-limit-check" rows="5"
+                                                          name="DescripcionCongreso" id="inputDescripcionCongreso"
+                                                          data-max="@limDescripcion" data-label="Descripción">@Model.Accion.DescripcionCongreso</textarea>
+                                            </div>
+                                            <div class="char-limit-tab" id="tab-DescripcionCongreso">
+                                                <i class="bi bi-exclamation-triangle-fill me-1"></i> Máx. @limDescripcion car. (<span class="chars-over">0</span>/@limDescripcion)
+                                            </div>
                                         </div>
                                         <span class="text-danger">@Html.ValidationMessage("DescripcionCongreso")</span>
                                     </div>
@@ -355,3 +404,146 @@
     <script src="~/js/ConfirmDelete.js"></script>
     <script src="~/js/RestablecerPassword.js"></script>
     <script src="~/js/ActivarRegistro.js"></script>
+
+    <style>
+        .char-limit-tab {
+            display: none;
+            position: absolute;
+            top: -14px;
+            right: 12px;
+            background: linear-gradient(135deg, #e63946, #d90429);
+            color: #ffffff;
+            font-size: 0.73rem;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 6px 6px 0 0;
+            box-shadow: 0 -2px 6px rgba(217, 4, 41, 0.35);
+            z-index: 10;
+            letter-spacing: 0.2px;
+            animation: tabPopIn 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .input-limit-check.is-exceeded {
+            border-color: #d90429 !important;
+            box-shadow: 0 0 0 0.2rem rgba(217, 4, 41, 0.25) !important;
+            border-top-right-radius: 0 !important;
+        }
+
+        .textarea-wrapper.is-exceeded {
+            border-color: #d90429 !important;
+            box-shadow: 0 0 0 0.2rem rgba(217, 4, 41, 0.25) !important;
+            border-top-right-radius: 0 !important;
+        }
+
+        .char-counter-pill {
+            font-size: 0.72rem;
+            transition: all 0.2s ease;
+        }
+
+        .char-counter-pill.exceeded {
+            background-color: #ffe3e3 !important;
+            color: #d90429 !important;
+            border-color: #d90429 !important;
+            font-weight: bold;
+        }
+
+        @@keyframes tabPopIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const form = document.getElementById("formAccionCongreso");
+            const inputs = document.querySelectorAll(".input-limit-check");
+
+            function updateInputLimit(input, showToastOnExceed) {
+                const max = parseInt(input.getAttribute("data-max") || "0", 10);
+                const label = input.getAttribute("data-label") || "Este campo";
+                const currentLen = input.value ? input.value.length : 0;
+                const counter = document.getElementById("counter-" + input.name);
+                const tab = document.getElementById("tab-" + input.name);
+                const wrapper = input.closest(".position-relative")?.querySelector(".textarea-wrapper");
+
+                if (counter) {
+                    counter.textContent = `${currentLen} / ${max}`;
+                }
+
+                if (currentLen > max) {
+                    input.classList.add("is-exceeded");
+                    if (wrapper) wrapper.classList.add("is-exceeded");
+                    if (counter) counter.classList.add("exceeded");
+                    if (tab) {
+                        const spanOver = tab.querySelector(".chars-over");
+                        if (spanOver) spanOver.textContent = currentLen;
+                        tab.style.display = "inline-flex";
+                    }
+
+                    if (showToastOnExceed && typeof Swal !== 'undefined') {
+                        Swal.fire({
+                            toast: true,
+                            position: 'top-end',
+                            icon: 'warning',
+                            title: `¡Has superado el límite de ${max} caracteres en ${label}!`,
+                            showConfirmButton: false,
+                            timer: 2500,
+                            timerProgressBar: true
+                        });
+                    }
+                } else {
+                    input.classList.remove("is-exceeded");
+                    if (wrapper) wrapper.classList.remove("is-exceeded");
+                    if (counter) counter.classList.remove("exceeded");
+                    if (tab) {
+                        tab.style.display = "none";
+                    }
+                }
+            }
+
+            inputs.forEach(input => {
+                updateInputLimit(input, false);
+
+                let wasOver = input.value ? input.value.length > parseInt(input.getAttribute("data-max") || "0", 10) : false;
+                input.addEventListener("input", function () {
+                    const max = parseInt(input.getAttribute("data-max") || "0", 10);
+                    const isOver = input.value && input.value.length > max;
+                    updateInputLimit(input, isOver && !wasOver);
+                    wasOver = isOver;
+                });
+            });
+
+            if (form) {
+                form.addEventListener("submit", function (e) {
+                    for (let input of inputs) {
+                        const max = parseInt(input.getAttribute("data-max") || "0", 10);
+                        const label = input.getAttribute("data-label") || "este campo";
+                        const currentLen = input.value ? input.value.length : 0;
+
+                        if (currentLen > max) {
+                            e.preventDefault();
+                            input.focus();
+                            if (typeof Swal !== 'undefined') {
+                                Swal.fire({
+                                    icon: 'error',
+                                    title: '¡Límite de caracteres excedido!',
+                                    html: `El campo <b>${label}</b> contiene <b>${currentLen}</b> caracteres, pero el máximo permitido es de <b>${max}</b>.<br><br>Por favor, reduce el texto antes de guardar para evitar errores en el sistema.`,
+                                    confirmButtonText: 'Entendido',
+                                    confirmButtonColor: '#d33'
+                                });
+                            } else {
+                                alert(`El campo ${label} excede el máximo de ${max} caracteres.`);
+                            }
+                            return false;
+                        }
+                    }
+                });
+            }
+        });
+    </script>
