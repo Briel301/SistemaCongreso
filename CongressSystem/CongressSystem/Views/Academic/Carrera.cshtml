@@ -1,10 +1,21 @@
-﻿@using X.PagedList
+@using X.PagedList
 @using X.PagedList.Mvc.Core
-@model IPagedList<CongressSystem.Models.Carrera>
+@using CongressSystem.ViewModels
+@model CarreraVM.listaVM
 
 @{
     ViewData["Title"] = "Carrera";
     Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/OrdenTabla.js"></script>
+}
+
+@if (TempData["AlertTitle"] != null)
+{
+    @await Html.PartialAsync("_SweetAlert")
 }
 
 <div class="container py-4">
@@ -19,14 +30,14 @@
 
 <div class="row justify-content-center">
     <div class="col-sm-12 col-md-3 col-lg-3">
-        <button class="btn btn-outline-success w-100" disabled>Nuevo Carrera</button>
+        <a class="btn btn-outline-success w-100" asp-action="Carrera" asp-route-idCarrera="0">Nueva Carrera</a>
     </div>
 </div>
 
 <div class="row justify-content-center mt-3 mb-3">
     <label class="form-label text-center">
         Cantidad de carreras:
-        <strong class="form-label" style="color:red"> @Model.TotalItemCount</strong>
+        <strong class="form-label" style="color:red"> @Model.oCarrera.TotalItemCount</strong>
     </label>
 </div>
 
@@ -35,7 +46,7 @@
     <div class="row justify-content-center mt-3 mb-3">
         <div class="col">
             Haz click en este icono para editar la carrera
-            <button disabled class="btn btn-sm btn-warning" type="submit">
+            <button disabled class="btn btn-sm btn-warning" type="button">
                 <i class="bi bi-pencil-square"></i>
             </button>
         </div>
@@ -44,7 +55,7 @@
     <div class="row justify-content-center mt-3 mb-3">
         <div class="col">
             Haz click en este icono para desactivar la carrera
-            <button disabled class="btn btn-sm btn-secondary" type="submit">
+            <button disabled class="btn btn-sm btn-secondary" type="button">
                 <i class="bi bi-watch"></i>
             </button>
         </div>
@@ -53,7 +64,7 @@
     <div class="row justify-content-center mt-3 mb-3">
         <div class="col">
             Haz click en este icono para activar la carrera
-            <button disabled class="btn btn-sm btn-success" type="submit">
+            <button disabled class="btn btn-sm btn-success" type="button">
                 <i class="bi bi-watch"></i>
             </button>
         </div>
@@ -64,7 +75,7 @@
         <div class="row justify-content-center mt-3 mb-3">
             <div class="col">
                 Haz click en este icono para eliminar permanentemente la carrera
-                <button disabled class="btn btn-sm btn-danger" type="submit">
+                <button disabled class="btn btn-sm btn-danger" type="button">
                     <i class="bi bi-trash"></i>
                 </button>
             </div>
@@ -72,7 +83,7 @@
     }
 
     <div class="table-responsive">
-        <table class="table table-hover table-striped table-bordered text-center">
+        <table class="table table-hover table-striped table-bordered text-center" id="OrdenTabla">
             <thead>
                 <tr>
                     <th>ID</th>
@@ -86,7 +97,7 @@
                 </tr>
             </thead>
             <tbody>
-                @foreach (var carrera in Model)
+                @foreach (var carrera in Model.oCarrera)
                 {
                     <tr>
                         <td>@carrera.IdCarrera</td>
@@ -109,23 +120,44 @@
 
                         <td>
                             <div class="btn-group btn-group-sm">
-                                <button class="btn btn-sm btn-warning me-1" disabled title="Editar Carrera">
+                                <a title="Editar Carrera" class="btn btn-sm btn-warning me-1" asp-action="Carrera"
+                                   asp-route-idCarrera="@carrera.IdCarrera">
                                     <i class="bi bi-pencil-square"></i>
-                                </button>
+                                </a>
 
-                                <button class="btn btn-sm btn-secondary me-1" disabled title="Desactivar Carrera">
-                                    <i class="bi bi-watch"></i>
-                                </button>
-
-                                <button class="btn btn-sm btn-success me-1" disabled title="Activar Carrera">
-                                    <i class="bi bi-watch"></i>
-                                </button>
+                                @if (carrera.EstadoCarrera)
+                                {
+                                    <form asp-controller="Academic" asp-action="CambioEstadoCarrera"
+                                          asp-route-idCarrera="@carrera.IdCarrera" id="ConfirmDes-@carrera.IdCarrera" method="post"
+                                          style="display:inline;">
+                                        @Html.AntiForgeryToken()
+                                        <button title="Desactivar Carrera" class="btn btn-sm btn-secondary me-1" type="submit">
+                                            <i class="bi bi-watch"></i>
+                                        </button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <form asp-controller="Academic" asp-action="CambioEstadoCarrera"
+                                          asp-route-idCarrera="@carrera.IdCarrera" id="ConfirmAct-@carrera.IdCarrera" method="post"
+                                          style="display:inline;">
+                                        @Html.AntiForgeryToken()
+                                        <button title="Activar Carrera" class="btn btn-sm btn-success me-1" type="submit">
+                                            <i class="bi bi-watch"></i>
+                                        </button>
+                                    </form>
+                                }
 
                                 @if (User.IsInRole("1"))
                                 {
-                                    <button class="btn btn-sm btn-danger me-1" disabled title="Eliminar Carrera">
-                                        <i class="bi bi-trash"></i>
-                                    </button>
+                                    <form asp-controller="Academic" asp-action="EliminarCarrera"
+                                          asp-route-idCarrera="@carrera.IdCarrera" id="ConfirmDelet-@carrera.IdCarrera" method="post"
+                                          style="display:inline;">
+                                        @Html.AntiForgeryToken()
+                                        <button title="Eliminar Carrera" class="btn btn-sm btn-danger me-1" type="submit">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
                                 }
                             </div>
                         </td>
@@ -136,10 +168,15 @@
     </div>
 
     <!--Paginación-->
-    <div class="d-flex justify-content-center">
+    <div class="d-flex justify-content-center mt-3">
         @Html.PagedListPager(
-                 Model,
-                 page => Url.Action("Carrera", new { page }),
+                 Model.oCarrera,
+                 page => Url.Action("Carrera", new
+                 {
+                     page,
+                     opcion = ViewBag.OpcionSeleccionada,
+                     busqueda = ViewBag.Busqueda
+                 }),
                  new PagedListRenderOptions
                  {
                      LiElementClasses = new[] { "page-item" },
@@ -152,3 +189,49 @@
                  })
     </div>
 </div>
+
+<!--MODAL-->
+@if (Model.Accion != null)
+{
+    <div class="modal fade show" style="display:block; background-color: rgba(0,0,0,0.5);">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form method="post" asp-action="AccionCarrera">
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden" name="IdCarrera" value="@Model.Accion.IdCarrera" />
+
+                    <div class="modal-header justify-content-center">
+                        <h5 class="modal-title">@(Model.Accion.IdCarrera == 0 ? "Nueva Carrera" : "Editar Carrera")</h5>
+                        <a href="@Url.Action("Carrera")" class="btn-close"></a>
+                    </div>
+
+                    <div class="modal-body justify-content-center">
+                        <div class="mb-3">
+                            <label class="form-label">Facultad:</label>
+                            <select class="form-select text-center" name="IdFacultad" asp-items="ViewBag.Facultades">
+                                <option value="" disabled selected>Seleccione una facultad...</option>
+                            </select>
+                            <span class="text-danger">@Html.ValidationMessage("IdFacultad")</span>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Nombre carrera:</label>
+                            <input class="text-center form-control" type="text" name="NombreCarrera"
+                                   value="@Model.Accion.NombreCarrera" />
+                            <span class="text-danger">@Html.ValidationMessage("NombreCarrera")</span>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <a class="btn btn-secondary" asp-action="Carrera">Cancelar</a>
+                        <button class="btn btn-success" type="submit">Guardar Cambios</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+}
+
+<script src="~/js/DesactivarRegistro.js"></script>
+<script src="~/js/ConfirmDelete.js"></script>
+<script src="~/js/ActivarRegistro.js"></script>

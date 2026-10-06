@@ -1,4 +1,4 @@
-﻿using CongressSystem.Models;
+using CongressSystem.Models;
 using CongressSystem.Services;
 using CongressSystem.Utils;
 using CongressSystem.ViewModels;
@@ -361,16 +361,180 @@ namespace CongressSystem.Controllers
 
         [HttpGet]
         [Authorize(Roles = "1,2")]
-        public IActionResult Carrera(int? page)
+        public IActionResult Carrera(int? page, int? opcion, string busqueda, int? idCarrera)
         {
             int pageNumber = page ?? 1;
             int pageSize = 10;
 
             var lista = _DBContext.Carreras.Include(c => c.IdFacultadNavigation).AsQueryable();
+
+            if (User.IsInRole("2"))
+                lista = lista.Where(c => c.EstadoCarrera).AsQueryable();
+
             var pagedList = lista.ToPagedList(pageNumber, pageSize);
 
+            CarreraVM.AccionCarrera eCarrera = null;
 
-            return View(pagedList);
+            if (idCarrera.HasValue)
+            {
+                if (idCarrera != 0)
+                {
+                    var carrera = _DBContext.Carreras.FirstOrDefault(c => c.IdCarrera == idCarrera.Value);
+
+                    if (carrera != null)
+                    {
+                        eCarrera = new CarreraVM.AccionCarrera
+                        {
+                            IdCarrera = carrera.IdCarrera,
+                            NombreCarrera = carrera.NombreCarrera,
+                            IdFacultad = carrera.IdFacultad
+                        };
+                    }
+                }
+                else
+                {
+                    eCarrera = new CarreraVM.AccionCarrera();
+                }
+            }
+
+            var model = new CarreraVM.listaVM
+            {
+                oCarrera = pagedList,
+                Accion = eCarrera
+            };
+
+            var facultadesActivas = _DBContext.Facultads.Where(f => f.EstadoFacultad).ToList();
+            ViewBag.Facultades = new SelectList(facultadesActivas, "IdFacultad", "NombreFacultad");
+
+            return View(model);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [Authorize(Roles = "1,2")]
+        public IActionResult AccionCarrera(CarreraVM.AccionCarrera model)
+        {
+            if (!ModelState.IsValid)
+            {
+                var lista = _DBContext.Carreras.Include(c => c.IdFacultadNavigation).AsQueryable();
+
+                if (User.IsInRole("2"))
+                {
+                    lista = lista.Where(c => c.EstadoCarrera).AsQueryable();
+                }
+
+                var pagedList = lista.ToPagedList(1, 10);
+
+                var vm = new CarreraVM.listaVM
+                {
+                    oCarrera = pagedList,
+                    Accion = model
+                };
+                
+                var facultadesActivas = _DBContext.Facultads.Where(f => f.EstadoFacultad).ToList();
+                ViewBag.Facultades = new SelectList(facultadesActivas, "IdFacultad", "NombreFacultad");
+
+                return View("Carrera", vm);
+            }
+
+            if (model.IdCarrera == 0) // Guardar
+            {
+                try
+                {
+                    var nuevaCarrera = new Carrera
+                    {
+                        NombreCarrera = model.NombreCarrera,
+                        IdFacultad = model.IdFacultad,
+                        EstadoCarrera = true
+                    };
+
+                    _DBContext.Carreras.Add(nuevaCarrera);
+                    _DBContext.SaveChanges();
+
+                    AlertUtil.SetAlert(this, "¡Éxito!", "Se ha creado una nueva carrera", "success");
+                }
+                catch (Exception ex)
+                {
+                    AlertUtil.SetAlert(this, "¡Error!", $"Ocurrió un error: {ex.Message}", "error");
+                }
+            }
+            else // Editar
+            {
+                try
+                {
+                    var carreraEncontrada = _DBContext.Carreras.FirstOrDefault(c => c.IdCarrera == model.IdCarrera);
+
+                    if (carreraEncontrada != null)
+                    {
+                        carreraEncontrada.NombreCarrera = model.NombreCarrera;
+                        carreraEncontrada.IdFacultad = model.IdFacultad;
+                        _DBContext.Carreras.Update(carreraEncontrada);
+                        _DBContext.SaveChanges();
+
+                        AlertUtil.SetAlert(this, "¡Éxito!", "Se ha editado la carrera", "success");
+                    }
+                }
+                catch (Exception ex)
+                {
+                    AlertUtil.SetAlert(this, "¡Error!", $"Ocurrió un error: {ex.Message}", "error");
+                }
+            }
+
+            return RedirectToAction("Carrera");
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [Authorize(Roles = "1,2")]
+        public IActionResult CambioEstadoCarrera(int idCarrera)
+        {
+            try
+            {
+                var carreraEncontrada = _DBContext.Carreras.FirstOrDefault(c => c.IdCarrera == idCarrera);
+                if (carreraEncontrada != null)
+                {
+                    carreraEncontrada.EstadoCarrera = !carreraEncontrada.EstadoCarrera;
+                    _DBContext.Carreras.Update(carreraEncontrada);
+                    _DBContext.SaveChanges();
+
+                    string mensaje = carreraEncontrada.EstadoCarrera
+                        ? "La carrera ha sido activada." : "La carrera ha sido desactivada.";
+                    AlertUtil.SetAlert(this, "¡Éxito!", mensaje, "success", true);
+                }
+            }
+            catch (Exception ex)
+            {
+                AlertUtil.SetAlert(this, "¡Error!", $"Ocurrió un error: {ex.Message}", "error");
+            }
+            return RedirectToAction("Carrera");
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [Authorize(Roles = "1")]
+        public IActionResult EliminarCarrera(int idCarrera)
+        {
+            try
+            {
+                var carreraEncontrada = _DBContext.Carreras.FirstOrDefault(c => c.IdCarrera == idCarrera);
+                if (carreraEncontrada != null)
+                {
+                    _DBContext.Carreras.Remove(carreraEncontrada);
+                    _DBContext.SaveChanges();
+
+                    AlertUtil.SetAlert(this, "¡Éxito!", $"Se ha eliminado de forma definitiva la carrera de la Base de Datos.", "success", true);
+                }
+            }
+            catch (Microsoft.EntityFrameworkCore.DbUpdateException)
+            {
+                AlertUtil.SetAlert(this, "¡Error!", $"No se puede eliminar la carrera porque está relacionada con otros registros.", "error", true);
+            }
+            catch (Exception ex)
+            {
+                AlertUtil.SetAlert(this, "¡Error!", $"Ocurrió un error: {ex.Message}", "error");
+            }
+
+            return RedirectToAction("Carrera");
         }
 
         [HttpGet]
